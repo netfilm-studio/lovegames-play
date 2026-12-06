@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Артём и Аня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#120a16;color:#fff4dc;font-family:'Pixelify Sans',system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;background:radial-gradient(ellipse at top,#3a1a3a 0%,#120a16 70%)}
+h1{font-size:clamp(34px,8vw,56px);margin:6px 0 2px;letter-spacing:2px;text-shadow:0 4px 0 #0008}h1 span{color:#f472b6}
+.sub{opacity:.75;margin-bottom:26px;font-size:18px;text-align:center}
+.wrap{width:100%;max-width:980px}
+.list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+a.ch{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#24142a;border:3px solid #4a2a50;border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s;position:relative}
+a.ch:hover{transform:translateY(-4px);border-color:#ffd166}
+a.ch img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;image-rendering:pixelated}
+.b{padding:14px 16px 18px;display:flex;flex-direction:column;flex:1}.n{color:#ffd166;font-size:15px;letter-spacing:2px}.t{font-size:24px;font-weight:700;margin:4px 0 6px}.d{font-size:15px;opacity:.8;line-height:1.4;flex:1}
+.ok{position:absolute;top:10px;right:10px;background:#22c55e;color:#06210f;font-weight:700;border-radius:20px;padding:4px 10px;font-size:14px;display:none}
+.play{align-self:flex-start;margin-top:12px;background:#ffd166;color:#2a1626;font-weight:700;border-radius:10px;padding:8px 16px}
+/* блоки снизу */
+.sec{margin-top:34px;background:#1c1022;border:3px solid #3a2240;border-radius:16px;padding:18px 18px 20px}
+.sec h2{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h2 .cnt{font-size:15px;background:#ffd166;color:#2a1626;border-radius:20px;padding:3px 10px}
+.sec .hint{opacity:.65;font-size:14px;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.ph{position:relative;background:#fff8ec;padding:6px 6px 0;border-radius:3px;box-shadow:0 6px 16px #000a;cursor:pointer;transition:transform .15s}
+.ph:nth-child(odd){transform:rotate(-1.5deg)}.ph:nth-child(even){transform:rotate(1.5deg)}
+.ph:hover{transform:rotate(0) scale(1.05)}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ph .c{color:#2a1626;font-size:12px;text-align:center;padding:5px 2px 7px;line-height:1.2;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.ph.lock{background:#2a1a30;cursor:default;box-shadow:none;border:2px dashed #5a3a62}
+.ph.lock:hover{transform:none}
+.ph.lock .q{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;color:#5a3a62}
+.ph.lock .c{color:#8a6a90}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:#24142a;border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 10px;color:#ffd166;font-size:18px}
+.row{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:15px;line-height:1.3}
+.keys{display:flex;gap:4px;flex-shrink:0;width:128px;flex-wrap:wrap}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;background:#fff4dc;color:#2a1626;border-radius:6px;box-shadow:0 3px 0 #a08a70;font:700 14px 'Pixelify Sans',sans-serif}
+.ico{width:128px;flex-shrink:0;display:flex}
+.joy{width:40px;height:40px;border-radius:50%;border:3px solid #fff4dc88;display:flex;align-items:center;justify-content:center}.joy i{width:16px;height:16px;border-radius:50%;background:#fff4dc}
+.actb{background:#f472b6;color:#fff;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700}
+.spark{color:#ffd166;font-size:24px}
+/* просмотр фото */
+#lb{position:fixed;inset:0;background:#0b0610ee;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:9;padding:20px;cursor:pointer}
+#lb img{max-width:min(92vw,560px);max-height:72vh;border:10px solid #fff8ec;border-bottom-width:40px;box-shadow:0 10px 40px #000}
+#lb div{font-size:20px;text-align:center}
+</style>
+<h1>Артём <span>и</span> Аня</h1>
+<div class="sub">Наша история в трёх главах 💛</div>
+<div class="wrap">
+<div class="list">
+ <a class="ch" href="ch1/"><img src="c1.jpg" alt=""><div class="ok" id="ok1">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 1</div><div class="t">Костанай</div><div class="d">Беседка у дома, «Золотой фазан» и летний лес.</div><div class="play">Играть ▶</div></div></a>
+ <a class="ch" href="ch2/"><img src="c2.jpg" alt=""><div class="ok" id="ok2">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 2</div><div class="t">Боровое</div><div class="d">Подъём на гору, камень с нашей датой, велосипеды и катамаран на закате.</div><div class="play">Играть ▶</div></div></a>
+ <a class="ch" href="ch3/"><img src="c3.jpg" alt=""><div class="ok" id="ok3">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 3</div><div class="t">Державинск</div><div class="d">Зимняя рыбалка с родителями Ани, улов и квиз о нас.</div><div class="play">Играть ▶</div></div></a>
+</div>
+
+<div class="sec">
+ <h2>📸 Галерея воспоминаний <span class="cnt" id="gc">0 / 12</span></h2>
+ <div class="hint">Фото появляются здесь, когда находишь их в игре. Нажми на фото, чтобы рассмотреть.</div>
+ <div class="gal" id="gal"></div>
+</div>
+
+<div class="sec">
+ <h2>🎮 Управление</h2>
+ <div class="hint">Подходи к светящимся местам и людям — там начинается история.</div>
+ <div class="ctl">
+  <div class="box"><h3>💻 Компьютер</h3>
+   <div class="row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>или стрелки — ходить</div>
+   <div class="row"><span class="keys"><kbd>E</kbd><kbd>Пробел</kbd></span>говорить, действовать, листать диалог</div>
+   <div class="row"><span class="keys"><kbd>Мышь</kbd></span>выбор ответа и мини-игры (подсказка на экране)</div>
+   <div class="row"><span class="ico"><span class="spark">✦</span></span>искорка — здесь можно что-то сделать</div>
+  </div>
+  <div class="box"><h3>📱 Телефон</h3>
+   <div class="row"><span class="ico"><span class="joy"><i></i></span></span>джойстик слева внизу — ходить</div>
+   <div class="row"><span class="ico"><span class="actb">Поговорить</span></span>кнопка справа — действие</div>
+   <div class="row"><span class="ico"><span class="spark">👆</span></span>тап — диалоги и мини-игры</div>
+   <div class="row"><span class="ico"><span class="spark">🔄</span></span>лучше держать телефон горизонтально</div>
+  </div>
+ </div>
+</div>
+</div>
+<div id="lb"><img alt=""><div></div></div>
+<script>
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+for(const i of [1,2,3])if(LS('aa_done_'+i))document.getElementById('ok'+i).style.display='block';
+const PH=[['ph_ch1_1','Наша первая встреча 💛',1],['ph_ch1_4','Сердечко на закате 🫶',1],['ph_ch1_5','Тот самый вечер 🌲',1],
+ ['ph_ch2_1','На вершине 💋',2],['ph_ch2_2','Вид, ради которого стоило подниматься 🏞️',2],['ph_ch2_3','08.08 — наша дата ❤️',2],['ph_ch2_5','Мы и озеро 🌊',2],['ph_ch2_4','Посреди озера вдвоём 💛',2],
+ ['ph_ch3_2','Мама, Аня и Бруно ❄️',3],['ph_ch3_3','Бруно в своей курточке 🐾',3],['ph_ch3_4','Замёрз, но доволен 🥶',3],['ph_ch3_1','Рыбалка всей семьёй 🎣',3]];
+const gal=document.getElementById('gal'),lb=document.getElementById('lb');let got=0;
+for(const [k,cap,ch] of PH){const d=document.createElement('div');
+ if(LS('aa_ph_'+k)){got++;d.className='ph';d.innerHTML=`<img src="p/${k}.jpg" alt="" loading="lazy"><div class="c"></div>`;d.querySelector('.c').textContent=cap;
+  d.onclick=()=>{lb.querySelector('img').src='p/'+k+'.jpg';lb.querySelector('div').textContent=cap;lb.style.display='flex';};}
+ else{d.className='ph lock';d.innerHTML=`<div class="q">?</div><div class="c">Глава ${ch}</div>`;}
+ gal.appendChild(d);}
+document.getElementById('gc').textContent=got+' / '+PH.length;
+lb.onclick=()=>lb.style.display='none';
+</script>
