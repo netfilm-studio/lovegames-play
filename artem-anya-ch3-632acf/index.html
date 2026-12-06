@@ -831,7 +831,7 @@ function fishGame(from,goal){let mamaSaid=0;return stage({title:from?'РЫБАЛ
       S.ten=clamp(S.ten,0,1.2);S.prog=Math.max(0,S.prog);
       if(S.ten>=1){S.st='wait';S.w=rnd(1,2);S.lost++;shake(.3);sfx('hit');pop('Сорвалась! 🐟💨',W/2,H*.3,'#fca5a5',30);}
       else if(S.prog>=1){S.n++;S.st='wait';S.w=rnd(.9,1.9);S.fish={t:0,big:Math.random()<.2};sfx('win');pop(S.fish.big?'Крупный окунь!':'Окунь! +1',W/2,H*.28,'#ffd166',30);
-        if(S.n>=goal){S.end=2.2;pop(goal>=15?'ПОЙМАЛИ 15! ПОБЕДА!':'Отличный клёв!',W/2,H*.2,'#ffd166',38);}}}},
+        if(S.n>=goal){S.end=2.2;pop(from>0?'ПОЙМАЛИ '+goal+'! ПОБЕДА!':'Отличный клёв!',W/2,H*.2,'#ffd166',38);}}}},
   draw(W,H,S){cover('dz_tent_in',.5,.5);const hx=W*.5,hy=H*.68;
     // леска и поплавок
     const bob=S.st==='bite'?Math.sin(GT*30)*PX(10)+PX(14):S.st==='reel'?-S.prog*PX(140):Math.sin(GT*2)*PX(2);
@@ -847,7 +847,7 @@ function fishGame(from,goal){let mamaSaid=0;return stage({title:from?'РЫБАЛ
     mText('🐟 '+S.n+' / '+goal,W/2,PX(34),20,'#fff4dc');if(S.lost)mText('сорвалось: '+S.lost,W/2,PX(60),12,'#fecaca');}});}
 
 // ---------- Мини-игра 4: грузим рыбу в пакет ----------
-function bagGame(N=15){return stage({title:'УЛОВ В ПАКЕТ',sub:N+' рыб — все в пакет!',hint:(TOUCH?'Тапай':'Кликай')+' по рыбе',
+function bagGame(N=6){return stage({title:'УЛОВ В ПАКЕТ',sub:N+' рыб — все в пакет!',hint:(TOUCH?'Тапай':'Кликай')+' по рыбе',
   state:{f:null,n:0,fly:[],end:0,bt:0},
   upd(dt,S){const W=cv.width,H=cv.height;if(!S.f){S.f=[];for(let i=0;i<N;i++)S.f.push({x:W*(.12+Math.random()*.76),y:H*(.32+Math.random()*.38),r:rnd(-.8,.8),in:0});}
     if(S.end){S.end-=dt;if(S.end<=0)S.done=true;}
@@ -886,16 +886,16 @@ async function partDrill(){G.lock++;await fade(1,500);fade(0,300);await drillGam
   const P=G.scene.pts;quest('Залезай в палатку');
   addHot({x:P.door[0],y:P.door[1],label:'Залезть в палатку',spark:true,r:80,act:async()=>{quest('');G.hots=[];await fade(1,600);setTimeout(partFish,0);}});}
 async function partFish(){const back=G.scene;G.lock++;fade(0,300);
-  await fishGame(0,7);
+  await fishGame(0,3);
   await talk([[PN,'Погода классная сегодня, да, Артём?'],[HN,'Да.'],[PN,'Чё, нравится тебе рыбалка?'],[HN,'Да.'],[PN,'Отлично?'],[HN,'Да.'],[PN,'А ещё что-нибудь сказать можешь?'],[HN,'Да.'],[PN,'Да-да… Что-то разболтался ты сегодня 😄'],[SN,'Пап, он просто сосредоточен 😂']]);
-  await fishGame(7,15);
+  await fishGame(3,6);
   await photo('ph_ch3_1','Рыбалка всей семьёй 🎣');
   await talk([[MN,'Вот это улов! Складывайте в пакет.'],[HN,'Сейчас всё уберём.']]);
-  await fade(1,400);fade(0,300);await bagGame(15);G.lock=Math.max(0,G.lock-1);
+  await fade(1,400);fade(0,300);await bagGame(6);G.lock=Math.max(0,G.lock-1);
   await fade(1,500);setTimeout(partEnd,0);}
 async function partEnd(){if(!G.scene){heroIn('dz_ice','outA');follow(sheAt(0,0));}const d=G.ctrl,P=G.scene.pts,she=G.follower||G.chars[SHE];G.follower=null;G.lock++;
   d.x=P.outA[0];d.y=P.outA[1];d.dir='east';she.x=P.outA[0]+44;she.y=P.outA[1];she.dir='west';camSnap();await fade(0,600);G.lock=Math.max(0,G.lock-1);
-  await talk([[PN,'Пятнадцать штук! Артём, рыбак что надо.'],[MN,'Дома уху сварим 🍲'],[DN,'Гав! 🐶'],[SN,'Темик, ты у меня лучший 💛'],[HN,'Для тебя, Пингвинёнок, хоть всю реку выловлю 🐧']]);
+  await talk([[PN,'Шесть окуней! Артём, рыбак что надо.'],[MN,'Дома уху сварим 🍲'],[DN,'Гав! 🐶'],[SN,'Темик, ты у меня лучший 💛'],[HN,'Для тебя, Пингвинёнок, хоть всю реку выловлю 🐧']]);
   G.lock++;she.x=d.x+15;play(she,'kiss',{dir:'west',fps:7,keep:true});await wait(600);hearts((d.x+she.x)/2,d.y,12);sfx('win');await wait(1600);she.anim=null;she.x=d.x+44;G.lock--;
   await fade(1,900);await titleCard('Державинск','самая тёплая зимняя рыбалка',2600);
   setTimeout(quiz,0);}
@@ -916,6 +916,6 @@ async function finale(){music('finale');const c=$('#card');
   c.innerHTML='<h1>Конец</h1><h2>Артём и Аня 💛</h2>';await wait(3000);c.style.display='none';showLobby();}
 async function startGame(){$('#controls').classList.add('on');await ch3();}
 (async()=>{resize();await loadAll();$('#load').style.display='none';lbInit();showLobby();requestAnimationFrame(loop);
-  const s=QS.get('sc');if(s){await leaveLobby();fade(0,300);G.lock=0;({ch3,partTent,partDrill,partFish,partEnd,quiz,finale,tentGame,drillGame,fishGame:()=>fishGame(0,15),bagGame})[s]();}else if(QS.has('auto')){await leaveLobby();startGame();}})();
+  const s=QS.get('sc');if(s){await leaveLobby();fade(0,300);G.lock=0;({ch3,partTent,partDrill,partFish,partEnd,quiz,finale,tentGame,drillGame,fishGame:()=>fishGame(0,6),bagGame})[s]();}else if(QS.has('auto')){await leaveLobby();startGame();}})();
 
 </script>
