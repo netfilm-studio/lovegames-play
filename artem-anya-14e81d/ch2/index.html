@@ -768,21 +768,23 @@ function hearts(x,y,n=10){for(let i=0;i<n;i++)setTimeout(()=>{G.particles.push({
 function sprayGame(){return stage({title:'ПАМЯТЬ НА КАМНЕ',sub:'Баллончик с красной краской',hint:(TOUCH?'Веди пальцем':'Зажми мышь и веди')+' — напиши 08.08.2024 · отпусти, когда закончишь',
   state:{pts:[],strokes:[],cur:null,cov:0,end:0,botI:0,guide:null},
   upd(dt,S){const W=cv.width,H=cv.height;if(S.end){S.end-=dt;if(S.end<=0)S.done=true;return;}
+    if(S.t>20&&S.strokes.length&&!S.cur){S.end=2.2;sfx('win');pop('ГОТОВО!',W/2,H*.25,'#ffd166',42);return;}
     const box={x:W*.32,y:H*.6,w:W*.4,h:H*.17};S.box=box;
     if(!S.guide){S.guide=[];const g=document.createElement('canvas');g.width=600;g.height=140;const c=g.getContext('2d');c.font='bold 120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('08.08.2024',300,75);const d=c.getImageData(0,0,600,140).data;for(let y=0;y<140;y+=10)for(let x=0;x<600;x+=10)if(d[(y*600+x)*4+3]>128)S.guide.push([x/600,y/140]);S.hit=new Set();}
     const inBox=(x,y)=>x>box.x-PX(40)&&x<box.x+box.w+PX(40)&&y>box.y-PX(40)&&y<box.y+box.h+PX(40);
     let px=PTR.x,py=PTR.y,down=PTR.down;
     if(BOT){const g=S.guide[S.botI%S.guide.length];S.botI+=3;px=box.x+g[0]*box.w;py=box.y+g[1]*box.h;down=S.botI<S.guide.length*2.2;if(!down&&S.cur===null&&S.strokes.length)down=false;}
     if(down&&px!=null&&inBox(px,py)){if(!S.cur){S.cur=[];S.strokes.push(S.cur);}const l=S.cur[S.cur.length-1];if(!l||Math.hypot(l[0]-px,l[1]-py)>PX(3)){S.cur.push([px,py]);if(Math.random()<.5)sfx('blip');
-        S.guide.forEach((g,i)=>{if(Math.hypot(box.x+g[0]*box.w-px,box.y+g[1]*box.h-py)<PX(34))S.hit.add(i);});S.cov=S.hit.size/S.guide.length;if(S.cov>=.38&&!S.end){S.cur=null;S.end=2.2;sfx('win');pop(S.cov>.6?'КРАСИВО!':'ГОТОВО!',W/2,H*.25,'#ffd166',42);}}}
-    else if(S.cur){S.cur=null;if(S.cov>.3||(S.strokes.length>=4&&S.cov>.18)){S.end=2.2;sfx('win');pop(S.cov>.7?'КРАСИВО!':'ГОТОВО!',W/2,H*.25,'#ffd166',42);}}},
+        S.guide.forEach((g,i)=>{if(Math.hypot(box.x+g[0]*box.w-px,box.y+g[1]*box.h-py)<PX(52))S.hit.add(i);});S.cov=S.hit.size/S.guide.length;if(S.cov>=.26&&!S.end){S.cur=null;S.end=2.2;sfx('win');pop(S.cov>.6?'КРАСИВО!':'ГОТОВО!',W/2,H*.25,'#ffd166',42);}}}
+    else if(S.cur){S.cur=null;if(S.cov>.16||(S.strokes.length>=3&&S.cov>.1)){S.end=2.2;sfx('win');pop(S.cov>.7?'КРАСИВО!':'ГОТОВО!',W/2,H*.25,'#ffd166',42);}}},
   draw(W,H,S){cover('bo_rock',.5,.5);const b=S.box;if(!b)return;
     if(!S.end&&S.guide){ctx.fillStyle='rgba(255,255,255,.6)';for(const g of S.guide){ctx.beginPath();ctx.arc(b.x+g[0]*b.w,b.y+g[1]*b.h,PX(3),0,7);ctx.fill();}}
     ctx.lineCap='round';ctx.lineJoin='round';
-    for(const s of S.strokes){if(s.length<1)continue;for(const [w,a] of [[PX(26),.18],[PX(14),.9]]){ctx.strokeStyle=`rgba(214,22,46,${a})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);for(const p of s)ctx.lineTo(p[0],p[1]);if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke();}}
+    if(S.end)ctx.globalAlpha=Math.max(.12,1-(2.2-S.end)/.7);for(const s of S.strokes){if(s.length<1)continue;for(const [w,a] of [[PX(40),.2],[PX(22),.92]]){ctx.strokeStyle=`rgba(214,22,46,${a})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);for(const p of s)ctx.lineTo(p[0],p[1]);if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke();}}ctx.globalAlpha=1;
+    if(S.end){const al=Math.min(1,(2.2-S.end)/.7);ctx.save();ctx.globalAlpha=al;let fs=Math.round(b.h*.7);ctx.font=`900 ${fs}px sans-serif`;const mw=ctx.measureText('08.08.2024').width;if(mw>b.w*.92){fs=Math.floor(fs*b.w*.92/mw);ctx.font=`900 ${fs}px sans-serif`;}ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(214,22,46,.7)';ctx.shadowBlur=PX(14);ctx.fillStyle='#d6162e';ctx.fillText('08.08.2024',b.x+b.w/2,b.y+b.h/2);ctx.restore();}
     const h=H*.42;hero(HE,'spray','east',W*.11,H*.98,h,PTR.down||BOT?4+GT*8%4:0);
     if(PTR.x!=null&&!TOUCH){ctx.font=`${PX(34)}px sans-serif`;ctx.textAlign='center';ctx.fillText('🥫',PTR.x+PX(14),PTR.y-PX(12));}
-    mBar(W*.3,PX(14),W*.4,PX(10),Math.min(1,S.cov/.38),'#ef4444');mText('Надпись: '+Math.round(Math.min(1,S.cov/.38)*100)+'%',W/2,PX(42),14);}});}
+    mBar(W*.3,PX(14),W*.4,PX(10),Math.min(1,S.cov/.26),'#ef4444');mText('Надпись: '+Math.round(Math.min(1,S.cov/.26)*100)+'%',W/2,PX(42),14);}});}
 
 // ---------- Мини-игра 2: велосипеды, 3 полосы ----------
 function bikeGame(){let said=0;return stage({title:'ПО ДОРОЖКЕ БОРОВОГО',sub:'Два велосипеда · объезжай людей, деревья и чаек',hint:TOUCH?'Тап слева / справа — сменить полосу':'← → — сменить полосу',
