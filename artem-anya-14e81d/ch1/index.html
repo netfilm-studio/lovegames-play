@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><script>window.NEXT_CH='../ch2/'</script>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><script>window.NEXT_CH='../ch2/';window.TRACKS={lobby:'../music/crapiva.mp3',husky:'../music/husky.mp3'};</script>
 <title>Артём и Аня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
@@ -313,7 +313,7 @@ function auInit(){if(AU.ctx)return;try{AU.ctx=new (window.AudioContext||window.w
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{auInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();},{passive:true}));
 try{AU.on=localStorage.getItem('summer_snd')!=='0'}catch(e){}
 $('#snd').textContent=AU.on?'🔊':'🔈';
-$('#snd').addEventListener('pointerdown',e=>{e.stopPropagation();AU.on=!AU.on;$('#snd').textContent=AU.on?'🔊':'🔈';try{localStorage.setItem('summer_snd',AU.on?'1':'0')}catch(_){}if(AU.gain)AU.gain.gain.value=AU.on?.5:0;});
+$('#snd').addEventListener('pointerdown',e=>{e.stopPropagation();AU.on=!AU.on;$('#snd').textContent=AU.on?'🔊':'🔈';try{localStorage.setItem('summer_snd',AU.on?'1':'0')}catch(_){}if(AU.gain)AU.gain.gain.value=AU.on?.5:0;if(AU.trk)AU.trk.volume=AU.on?.6:0;});
 function tone(f,t0,dur,type='square',vol=.08,slide=0){const c=AU.ctx;if(!c||!AU.on)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t0+dur);
   g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.connect(g);g.connect(AU.gain);o.start(t0);o.stop(t0+dur+.02);}
 function sfx(k){if(!AU.ctx||!AU.on)return;const t=AU.ctx.currentTime;
@@ -331,7 +331,8 @@ const SONGS={
  fight:{bpm:160,lead:[64,0,64,67,0,64,62,0,64,0,67,69,0,67,64,0,64,0,64,67,0,69,71,0,72,71,69,67,0,64,0,0],bass:[40,40,43,43,45,45,47,47]},
  finale:{bpm:72,lead:[76,0,0,74,72,0,74,76,79,0,0,0,76,0,0,0,72,0,0,74,76,0,79,81,79,0,0,76,74,0,0,0],bass:[48,48,45,45,41,41,43,43],noDrum:1},
  village:{bpm:104,lead:[72,0,76,79,0,76,74,72,0,69,72,74,76,0,0,0,72,0,76,79,81,79,76,74,72,0,71,0,72,0,0,0],bass:[48,48,55,55,45,45,52,52]}};
-function music(name){if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(!name){AU.music=null;return;}
+function music(name){if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
+  const src=window.TRACKS&&window.TRACKS[name];if(src){const a=new Audio(src);a.loop=true;a.volume=AU.on?.6:0;AU.trk=a;AU.music={name,iv:0};const go=()=>{if(AU.trk===a&&a.paused)a.play().catch(()=>{});};go();addEventListener('pointerdown',go);addEventListener('keydown',go);return;}
   const s=SONGS[name];const st=60/s.bpm/2;let i=0;const m={name,iv:0};AU.music=m;
   m.iv=setInterval(()=>{if(!AU.ctx||!AU.on||document.hidden)return;const t=AU.ctx.currentTime+.05;const n=s.lead[i%s.lead.length];if(n)tone(NOTE(n),t,st*1.8,'triangle',.05);
     if(i%4===0){const b=s.bass[(i/4|0)%s.bass.length];tone(NOTE(b),t,st*3.5,'triangle',.06);}if(!s.noDrum&&i%2===0)tone(i%8===4?180:90,t,.04,'square',.01,.3);i++;},st*1000);}
