@@ -864,8 +864,10 @@ async function ch1(){const {P,d}=heroIn('rn_bill','spawn','north');music('love')
   const she=npc('nurs',SHE,P.door[0],P.door[1]+30,{name:SN,dir:'north'});she.key=SHE;she.visible=false;
   await fade(0,800);await titleCard('Глава 1','Бильярд · 17 января 2026',2600);
   caption('Алия позвала свою компанию поиграть в бильярд.',3000);await wait(1200);
-  await talk([[AN,'Руслан, сейчас ещё моя подруга подойдёт — Нурсулу. Будь милым 😏'],[HN,'Я всегда милый.'],[AN,'Ага, конечно 😂']]);
-  setTimeout(partEnter,0);}
+  quest('Подойди к Алие');
+  al.onTalk=async()=>{al.onTalk=null;quest('');face(al,G.ctrl);face(G.ctrl,al);
+    await talk([[HN,'Привет, Алия! Спасибо, что позвала 🎱'],[AN,'Руслан, сейчас ещё моя подруга подойдёт — Нурсулу. Будь милым 😏'],[HN,'Я всегда милый.'],[AN,'Ага, конечно 😂']]);
+    setTimeout(partEnter,0);};}
 // она заходит в зал — его взгляд
 async function partEnter(){const d=G.ctrl,P=G.scene.pts,she=G.chars['nurs'],al=G.chars['aliya'];G.lock++;
   she.visible=true;she.x=P.door[0];she.y=P.door[1]+30;G.cutMove=1;camTo(P.door[0],P.door[1]-80,1.4);sfx('pick');
