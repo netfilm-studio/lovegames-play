@@ -827,7 +827,7 @@ function skydive(){const FREE=22,CHUTE=12;return stage({title:'ПРЫЖОК!',su
     mText('🪙 '+S.got,PX(16),PX(40),26,'#ffd166','left');mText(Math.round(S.alt)+' м',PX(16),PX(72),22,'#fff4dc','left');}});}
 
 async function ch4(){outfit4();const {P,d}=heroIn('rn_air','spawn','north',R4);music('love');
-  const she=npcAt('nurs',N4,'nurs',SN,'north'),sa=npcAt('sanya','saniya','sanya',SAN,'north'),ins=npcAt('instr',I4,'instr',INS,'south');if(ins)ins.key=null;
+  const she=npcAt('nurs',N4,'nurs',SN,'south'),sa=npcAt('sanya','saniya','sanya',SAN,'south'),ins=npcAt('instr',I4,'instr',INS,'south');if(ins)ins.key=null;
   await fade(0,800);await titleCard('Глава 4','Прыжок с парашютом · Байсерке · 8 августа 2026',2800);
   caption('Утром на машине с сестрой Санией поехали в Байсерке.',3200);await wait(3400);
   await talk([[SAN,'Руууус, может, закажешь нам покушать? 😋'],[HN,'После прыжка — обязательно!'],[SN,'Как ты? Страшно?'],[HN,'Нет! Круто!']]);
