@@ -798,33 +798,42 @@ function SP(k,f){return A.spr&&A.spr[k]?k:f;}
 const SAN='Сания',INS='Инструктор Крис';
 let R4=HE,N4=SHE,I4='courier';function outfit4(){R4=SP('ruslan_c4',HE);N4=SP('nursulu_c4',SHE);I4=SP('instructor','courier');}
 // ---------- Мини-игра: свободное падение, собери монетки ----------
-function skydive(){const FREE=22,CHUTE=12;return stage({title:'ПРЫЖОК!',sub:'Лети вниз и собирай монетки',hint:TOUCH?'Веди пальцем влево-вправо':'A / D или ← / → — лететь влево-вправо',
+function skydive(){const FREE=22,CHUTE=12,NEED=10;return stage({title:'ПРЫЖОК!',sub:'Ой… стропы перекрутило! Собери 10 монеток, чтобы раскрыть купол',hint:TOUCH?'Веди пальцем влево-вправо':'A / D или ← / → — лететь влево-вправо',
   state:{x:.5,tx:.5,coins:[],cl:[],sp:0,csp:0,got:0,alt:900,chute:0,land:0,tilt:0},
-  bot(S){const H=cv.height;let b=null;for(const c of S.coins)if(c.y>H*.32&&(!b||c.y<b.y))b=c;if(b)S.tx=b.x;},
+  bot(S){const H=cv.height;let b=null;for(const c of S.coins)if(c.y>H*.42&&(!b||c.y<b.y))b=c;if(b)S.tx=b.x;},
   upd(dt,S){const W=cv.width,H=cv.height,t=S.lt;
     if(!BOT){const kl=S.keys['arrowleft']||S.keys['a']||S.keys['ф'],kr=S.keys['arrowright']||S.keys['d']||S.keys['в'];if(kl)S.tx=Math.max(.06,S.x-.12);else if(kr)S.tx=Math.min(.94,S.x+.12);else if(TOUCH&&PTR.down&&PTR.x!=null)S.tx=clamp(PTR.x/W,.06,.94);else S.tx=S.x;}
     const ox=S.x;S.x+=(S.tx-S.x)*Math.min(1,dt*(S.chute?2.5:5));S.tilt=clamp((S.x-ox)/dt*2,-.5,.5);
-    if(t>FREE&&!S.chute){S.chute=1;pop('Парашют раскрыт! 🪂',W/2,H*.18,'#fff4dc',30);sfx('pick');}
-    const v=(S.chute?H*.2:H*.6);S.alt=Math.max(0,t<FREE?900-t/FREE*200:700-(t-FREE)/CHUTE*700);
-    S.sp-=dt;if(S.sp<=0&&t<FREE+CHUTE-2){S.sp=S.chute?.55:.32;S.coins.push({x:rnd(.1,.9),y:H+PX(30)});}
+    if(!S.chute&&((S.got>=NEED&&t>3)||t>FREE+14)){S.chute=1;S.ct=t;S.calt=S.alt;AFX.flash=.5;AFX.fcol='#ffffff';pop('Выпрямил! Купол раскрыт 🪂',W/2,H*.18,'#fff4dc',30);sfx('win');}
+    const v=(S.chute?H*.2:H*.6);S.alt=!S.chute?Math.max(380,900-t*22):Math.max(0,S.calt-(t-S.ct)/CHUTE*S.calt);
+    S.sp-=dt;if(S.sp<=0&&(!S.chute||t<S.ct+CHUTE-2)){S.sp=S.chute?.55:.32;S.coins.push({x:rnd(.1,.9),y:H+PX(30)});}
     S.csp-=dt;if(S.csp<=0){S.csp=rnd(.5,1.1);S.cl.push({x:rnd(-.1,1),y:H+PX(80),w:rnd(.12,.3),k:rnd(.5,1)});}
     for(const c of S.coins)c.y-=v*dt;for(const c of S.cl)c.y-=v*c.k*1.3*dt;
-    const px=S.x*W,py=H*.32;S.coins=S.coins.filter(c=>{if(Math.hypot(c.x*W-px,c.y-py)<PX(46)){S.got++;sfx('pick');pop('+1',c.x*W,c.y,'#ffd166',24);return false;}return c.y>-PX(40);});
+    const px=S.x*W,py=H*.42;S.coins=S.coins.filter(c=>{if(Math.hypot(c.x*W-px,c.y-py)<PX(46)){S.got++;sfx('pick');pop('+1',c.x*W,c.y,'#ffd166',24);return false;}return c.y>-PX(40);});
     S.cl=S.cl.filter(c=>c.y>-PX(200));
-    if(t>FREE+CHUTE&&!S.land){S.land=1;pop('Приземлился! 🎉',W/2,H*.2,'#ffd166',34);sfx('win');}
-    if(t>FREE+CHUTE+2.2)S.done=S.got;},
-  draw(W,H,S){const t=S.lt,g=clamp((t-FREE-CHUTE+5)/5,0,1);
+    if(S.chute&&t>S.ct+CHUTE&&!S.land){S.land=1;pop('Приземлился! 🎉',W/2,H*.2,'#ffd166',34);sfx('win');}
+    if(S.land&&t>S.ct+CHUTE+2.2)S.done=S.got;},
+  draw(W,H,S){const t=S.lt,g=S.chute?clamp((t-S.ct-CHUTE+5)/5,0,1):0;
     const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2563eb');gr.addColorStop(1,'#bfdbfe');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
     // земля снизу подходит к концу
     if(g>0){const gy=H-H*.45*g;R(0,gy,W,H-gy,'#c9a55a');for(let i=0;i<8;i++)R(((i*173)%W),gy+PX(10)+i*PX(9)*g,PX(120),PX(6),'#a3a04a');R(0,gy,W,PX(6),'#8aa34a');}
     for(const c of S.cl){ctx.globalAlpha=.8;ctx.fillStyle='#fff';const cx=c.x*W,cw=c.w*W;ctx.beginPath();ctx.ellipse(cx,c.y,cw/2,cw/6,0,0,7);ctx.ellipse(cx-cw*.2,c.y-cw*.06,cw/4,cw/7,0,0,7);ctx.ellipse(cx+cw*.18,c.y-cw*.05,cw/4.5,cw/7,0,0,7);ctx.fill();}ctx.globalAlpha=1;
     for(const c of S.coins){const x=c.x*W,r=PX(15);ctx.fillStyle='#b45309';ctx.beginPath();ctx.arc(x,c.y,r+PX(3),0,7);ctx.fill();ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(x,c.y,r,0,7);ctx.fill();ctx.fillStyle='#fde68a';ctx.fillRect(x-r*.35,c.y-r*.55,r*.3,r*1.1);}
-    const px=S.x*W,py=H*.32,h=PX(150);
-    if(S.chute){const ch=Math.min(1,(t-FREE)*3),cw=PX(190)*ch,cy=py-h*1.05;ctx.strokeStyle='#33333399';ctx.lineWidth=PX(2);
+    const px=S.x*W,py=H*.42,h=PX(150);
+    if(S.chute){const ch=Math.min(1,(t-S.ct)*3),cw=PX(190)*ch,cy=py-h*1.05;ctx.strokeStyle='#33333399';ctx.lineWidth=PX(2);
       for(const k of[-1,-.4,.4,1]){ctx.beginPath();ctx.moveTo(px+k*cw/2,cy);ctx.lineTo(px+k*PX(14),py-h*.68);ctx.stroke();}
       const cols=['#ef4444','#1d4ed8','#ef4444','#1d4ed8','#ef4444'];for(let i=0;i<5;i++){ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(px,cy);ctx.ellipse(px,cy,cw/2,cw/3.2,0,Math.PI+i*Math.PI/5,Math.PI+(i+1)*Math.PI/5);ctx.closePath();ctx.fill();}}
+    else{// перекрут строп: купол почти раскрыт, стропы над головой скручены в жгут
+      const wob=Math.sin(t*5),cw=PX(150)*(.8+.06*wob),cy=py-h*1.55,bt=py-h*1.02,tp=py-h*1.3,sx=Math.sin(t*3)*PX(6);
+      ctx.strokeStyle='#33333399';ctx.lineWidth=PX(2);
+      for(const k of[-1,1]){ctx.beginPath();ctx.moveTo(px+k*PX(14),py-h*.68);ctx.lineTo(px+k*PX(3),bt);ctx.stroke();}
+      for(const k of[-1,-.4,.4,1]){ctx.beginPath();ctx.moveTo(px+sx+k*cw/2,cy);ctx.lineTo(px+sx*.6+k*PX(3),tp);ctx.stroke();}
+      ctx.strokeStyle='#2b2b2b';ctx.lineWidth=PX(2.5);for(const ph of[0,Math.PI]){ctx.beginPath();for(let q=0;q<=20;q++){const y=bt+(tp-bt)*q/20,x=px+sx*.6*q/20+Math.sin(q*1.3+ph+t*10)*PX(4.5);q?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+      ctx.save();ctx.translate(px+sx,cy);ctx.rotate(wob*.08);const cols=['#ef4444','#1d4ed8','#ef4444','#1d4ed8','#ef4444'];
+      for(let i=0;i<5;i++){ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(0,0);ctx.ellipse(0,0,cw/2,cw/4.2,0,Math.PI+i*Math.PI/5,Math.PI+(i+1)*Math.PI/5);ctx.closePath();ctx.fill();}ctx.restore();}
     if(S.chute){ctx.fillStyle='#111827';ctx.fillRect(px-PX(20),py-h*.72,PX(40),PX(26));}hero(R4,'idle','south',px,py,h,0,{rot:S.chute?S.tilt*.3:S.tilt});ctx.strokeStyle='#111827';ctx.lineWidth=PX(4);ctx.beginPath();ctx.moveTo(px-PX(14),py-h*.68);ctx.lineTo(px-PX(12),py-h*.38);ctx.moveTo(px+PX(14),py-h*.68);ctx.lineTo(px+PX(12),py-h*.38);ctx.moveTo(px-PX(14),py-h*.5);ctx.lineTo(px+PX(14),py-h*.5);ctx.stroke();
-    mText('🪙 '+S.got,PX(16),PX(40),26,'#ffd166','left');mText(Math.round(S.alt)+' м',PX(16),PX(72),22,'#fff4dc','left');}});}
+    mText('🪙 '+S.got+(S.chute?'':' / '+NEED),PX(16),PX(40),26,'#ffd166','left');
+    if(!S.chute&&t>.3){const bw=Math.min(W*.5,PX(380)),bx=PX(26),by=PX(92);ctx.globalAlpha=.92;R(bx-PX(10),by,bw+PX(20),PX(58),'#2a1626');ctx.globalAlpha=1;mText((Math.sin(t*6)>0?'⚠️ ':'')+'Стропы перекручены! Собери '+NEED+' 🪙',bx+bw/2,by+PX(24),Math.min(20,W/DPR/22),'#ffd166');R(bx,by+PX(36),bw,PX(12),'#ffffff33');R(bx,by+PX(36),bw*Math.min(1,S.got/NEED),PX(12),'#4ade80');}mText(Math.round(S.alt)+' м',PX(16),PX(72),22,'#fff4dc','left');}});}
 
 async function ch4(){outfit4();const {P,d}=heroIn('rn_air','spawn','north',R4);music('love');
   const she=npcAt('nurs',N4,'nurs',SN,'south'),sa=npcAt('sanya','saniya','sanya',SAN,'south'),ins=npcAt('instr',I4,'instr',INS,'south');if(ins)ins.key=null;
@@ -867,7 +876,7 @@ async function partJump(){G.lock++;await fade(1,700);
   music('rush');fade(0,300);const got=await skydive();music('love');G.lock=Math.max(0,G.lock-1);
   const {P,d}=heroIn('rn_air','sanya','east',R4);d.x=P.sanya[0]+150;d.y=P.sanya[1]+30;camSnap();
   const she=npcAt('nurs',N4,'nurs',SN,'east'),sa=npcAt('sanya','saniya','sanya',SAN,'east'),ins=npcAt('instr',I4,'instr',INS,'south');if(ins)ins.key=null;await fade(0,600);
-  await talk([[SN,'Ты сделал это!!! 🪂'],[HN,'Это было круто! И ещё '+(got||0)+' монеток по пути собрал 😎'],[INS,'Чистое приземление, молодец!'],[SAN,'Блииин, я тоже хочууу!']]);
+  await talk([[SN,'Ты сделал это!!! 🪂'],[HN,'Это было круто! Представляешь, стропы перекрутило — купол не раскрывался!'],[SN,'Чтооо?! 😱'],[HN,'Ну я их выпрямил, как Крис учил. И ещё '+(got||0)+' монеток по пути собрал 😎'],[INS,'Чистое приземление, молодец!'],[SAN,'Блииин, я тоже хочууу!']]);
   await embrace(d,she);
   await photo('ph_rn4_1','Приземление 🪂');
   await photo('ph_rn4_4','8 августа 2026 💛');
