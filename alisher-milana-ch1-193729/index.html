@@ -1253,3 +1253,13 @@ boot(ch1,{ch1,partHall,partDance,partShy,partEnd,danceGame},s=>{
   if(s==='ch1')return;const {lv,m}=enter('am_dombyra','danceA','danceM','leva');lv.dir='south';m.dir='south';});
 
 </script>
+<script>/*dblguard*/// ---- защита от двойного нажатия: второй тап/клик/пробел быстрее 350 мс игнорируется (кроме джойстика и мини-игр) ----
+(()=>{const GAP=350;let lp=0,lc=0,lk=0;
+  if(typeof mini==='function'){const _m=mini;mini=function(s){window.__miniOn=(window.__miniOn||0)+1;return _m(s).finally(()=>{window.__miniOn--;});};}
+  const free=e=>window.__miniOn>0||(e.target&&e.target.closest&&e.target.closest('#joy'));
+  const kill=e=>{e.stopImmediatePropagation();e.preventDefault();};
+  addEventListener('pointerdown',e=>{if(free(e))return;const n=performance.now();if(n-lp<GAP)return kill(e);lp=n;},true);
+  addEventListener('click',e=>{if(free(e))return;const n=performance.now();if(n-lc<GAP)return kill(e);lc=n;},true);
+  addEventListener('keydown',e=>{if(window.__miniOn>0)return;if(![' ','Enter'].includes(e.key))return;const n=performance.now();if(e.repeat||n-lk<GAP)return kill(e);lk=n;},true);
+  addEventListener('dblclick',e=>e.preventDefault(),true);})();
+</script>
