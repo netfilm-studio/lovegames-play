@@ -916,15 +916,23 @@ async function partNumber(){const d=G.ctrl,P=G.scene.pts,al=G.chars['aliya'];
     await talk([[HN,'Алия, слушай… дашь мне номер Нурсулу?'],[AN,'Ооо 😏 Кеширим сура менен, но — держи! Только не теряй.'],[HN,'Не потеряю 💛']]);
     await savedNumber();await chatNext();await photo('ph_rn1_1','18 января 💛');setTimeout(partEnd,0);};}
 // переписка на следующий день — приглашение на свидание
-function chatNext(){const M=[[1,'R','Привет! Это Руслан, с бильярда 🎱'],[2.6,'N','Привет 🙂 Ооо, взял всё-таки номер 😄'],[4.2,'R','Взял. Реванш в бильярд — потом. А сначала — свидание?'],[6,'R','Сегодня, 19:00, Tangiers lounge, Сатпаева 30/7'],[7.8,'N','Давай 😊'],[9,'R','Жду 💛']];
+function chatNext(){const RAW=[['R','Здравствуйте, это психолог Нурсулу? Мне ваши контакты дал знакомый. Вы можете мне помочь?'],['N','Эээ… здравствуйте, вы кто?'],['R','Ну вот, мне дали ваши контакты, сказали — хороший специалист.'],['N','Окееей… что хотели?'],['R','Я недавно встретил очень давнюю знакомую. Хотел ей написать, пригласить куда-то. Но стесняюсь и боюсь. Что мне делать?'],['N','Вот как мне позвонили и написали — так же сделайте ей. До свидания!'],['R','СТОЙ, СТОЙ! 😅'],['R','Хаха, это я, Руслан, узнала? Мне тут психолог сказал не бояться и открыто сказать.'],['R','Так вот — хотел тебя пригласить вечером встретиться, поближе познакомиться. Как на это смотришь?'],['N','О, привет, хаха! А я понять не могу — думала, меня пранкуют 😂'],['N','Блин, давай я тебе позже отвечу, вечером были дела… Напишу, если смогу.'],['R','Хорошо, жду'],['S','· · · позже · · ·'],['N','Это я )'],['R','Привет привет'],['N','Во сколько планировал встретиться?'],['N','Мне, оказывается, ещё Алия писала насчёт кино'],['N','Писала в тг, вот и не увидела 🥴'],['R','Забронировал стол на 20:00 в Tangiers, если свободна'],['N','Это возле цирка?'],['R','Да, по Сатпаева'],['R','📍 Tangiers lounge, Сатпаева 30/7'],['N','Может, пораньше? Хотелось бы после пораньше домой приехать, к 10-ти 😅'],['R','Хорошо, ко скольки тебе удобно?'],['N','Давай к 7-ми'],['R','Хорошо ❤️'],['S','· · · 18:55 · · ·'],['R','Я на втором этаже'],['N','Хорошоо) Я задерживаюсь минут на 5']];
+  let t=.8;const M=[],ev={};for(const [who,tx] of RAW){M.push([t,who,tx]);if(who!=='S')ev[t.toFixed(2)]=()=>sfx('blip');t+=who==='S'?1.2:1.1+tx.length/34;}const dur=t+2.2;
   return cut((W,H,S)=>{cover('bg_rn_bill',.5,.5);ctx.fillStyle='rgba(8,6,14,.78)';ctx.fillRect(0,0,W,H);
-    const pw=Math.min(W*.42,H*.5),ph=Math.min(H*.92,pw*2),x=W/2-pw/2,y=H/2-ph/2;R(x-PX(6),y-PX(6),pw+PX(12),ph+PX(12),'#111');R(x,y,pw,ph,'#0f172a');R(x,y,pw,ph*.1,'#1e293b');
-    mText('Нурсулу 💛',W/2,y+ph*.065,15,'#e5e7eb');mText('18 января',W/2,y+ph*.15,12,'#94a3b8');let yy=y+ph*.2;
+    const pw=Math.min(W*.42,H*.5),ph=Math.min(H*.92,pw*2),x=W/2-pw/2,y=H/2-ph/2;R(x-PX(6),y-PX(6),pw+PX(12),ph+PX(12),'#111');R(x,y,pw,ph,'#0f172a');
     ctx.font=`700 ${PX(13)}px 'Pixelify Sans',sans-serif`;
-    for(const [t,who,tx] of M){if(S.lt<t)break;const k=clamp((S.lt-t)*4,0,1);const lines=[];let cur='';for(const w of tx.split(' ')){const tt=cur?cur+' '+w:w;if(ctx.measureText(tt).width>pw*.62&&cur){lines.push(cur);cur=w;}else cur=tt;}lines.push(cur);
-      const bw=Math.max(...lines.map(l=>ctx.measureText(l).width))+PX(18),bh=lines.length*PX(17)+PX(10),bx=who==='R'?x+pw-bw-PX(8):x+PX(8);ctx.globalAlpha=k;
-      R(bx,yy,bw,bh,who==='R'?'#e0457b':'#334155');ctx.fillStyle='#fff';ctx.textAlign='left';lines.forEach((l,i)=>ctx.fillText(l,bx+PX(9),yy+PX(18)+i*PX(17)));ctx.globalAlpha=1;yy+=bh+PX(8);}
-    },11,{1:()=>sfx('blip'),2.6:()=>sfx('blip'),4.2:()=>sfx('blip'),6:()=>sfx('blip'),7.8:()=>sfx('win'),9:()=>sfx('blip')});}
+    const vis=[];for(const [mt,who,tx] of M){if(S.lt<mt)break;const k=clamp((S.lt-mt)*4,0,1);let lines=[];if(who==='S')lines=[tx];else{let cur='';for(const w of tx.split(' ')){const tt=cur?cur+' '+w:w;if(ctx.measureText(tt).width>pw*.62&&cur){lines.push(cur);cur=w;}else cur=tt;}lines.push(cur);}
+      const bh=who==='S'?PX(20):lines.length*PX(17)+PX(10);vis.push({who,lines,k,bh});}
+    const top=y+ph*.2,bot=y+ph-PX(10);let total=0;for(const v of vis)total+=v.bh+PX(8);
+    const want=Math.max(0,total-(bot-top));S.sc=S.sc==null?want:S.sc+(want-S.sc)*.12;
+    ctx.save();ctx.beginPath();ctx.rect(x,y+ph*.1,pw,ph*.9);ctx.clip();let yy=top-S.sc;
+    for(const v of vis){ctx.globalAlpha=v.k;
+      if(v.who==='S'){ctx.font=`700 ${PX(11)}px 'Pixelify Sans',sans-serif`;ctx.fillStyle='#94a3b8';ctx.textAlign='center';ctx.fillText(v.lines[0],W/2,yy+PX(14));ctx.font=`700 ${PX(13)}px 'Pixelify Sans',sans-serif`;}
+      else{const bw=Math.max(...v.lines.map(l=>ctx.measureText(l).width))+PX(18),bx=v.who==='R'?x+pw-bw-PX(8):x+PX(8);
+        R(bx,yy,bw,v.bh,v.who==='R'?'#e0457b':'#334155');ctx.fillStyle='#fff';ctx.textAlign='left';v.lines.forEach((l,i)=>ctx.fillText(l,bx+PX(9),yy+PX(18)+i*PX(17)));}
+      ctx.globalAlpha=1;yy+=v.bh+PX(8);}
+    ctx.restore();R(x,y,pw,ph*.1,'#1e293b');R(x,y+ph*.1,pw,ph*.1,'#0f172a');mText('Нурсулу 💛',W/2,y+ph*.065,15,'#e5e7eb');mText('18 января',W/2,y+ph*.15,12,'#94a3b8');
+    },dur,ev);}
 // анимация «номер сохранён» на телефоне
 function savedNumber(){return cut((W,H,S)=>{cover('bg_rn_bill',.5,.5);ctx.fillStyle='rgba(8,6,14,.7)';ctx.fillRect(0,0,W,H);
   const k=clamp(S.lt*2,0,1),pw=Math.min(W*.34,H*.36),ph=pw*1.9,x=W/2-pw/2,y=H/2-ph/2+(1-k)*PX(60);ctx.globalAlpha=k;
