@@ -1230,13 +1230,13 @@ async function partTea(){const {d,m}=enterMD('md_tea','dseat','mstop','diora',SD
 // эпизод 3: ссора, автобус
 async function partBus(){const {d}=enterMD('md_bus','stand',null,'diora',SD);d.dir='south';ambient('rain');music(null);await fade(0,1000);G.lock++;
   await capTap('Но наша история не была идеальной.');
-  await phoneChat(MN,'23:14',[['me','Ты можешь просто выслушать?','23:12'],['him','Всё, хватит.','23:13'],['him','📞 Звонок завершён','23:14']]);
-  await capTap('Он бросил трубку.');
-  await closeUp([[d.spr,TN,'','Перезвонит… Сейчас перезвонит…',{bg:'#ece3ff'}]]);
-  camTo(d.x,d.y-120,1.6);await wait(800);
-  await capTap('Она ехала в ночном автобусе и смотрела на телефон.');
+  camTo(d.x,d.y-120,1.6);await wait(600);
+  await capTap('Она ехала в ночном автобусе. Телефон зазвонил.');
+  await phoneChat(MN,'23:12',[['him','📞 Входящий звонок…','23:12'],['me','📵 Сброшен','23:12'],['him','📞 Входящий звонок…','23:13'],['me','📵 Сброшен','23:13'],['him','📞 Входящий звонок…','23:14'],['me','Всё, не звони','23:14']]);
+  await capTap('Он звонил. Она сбрасывала.');
+  await capTap('Она ехала дальше и смотрела в окно.');
   for(let i=0;i<3;i++){fxText('z',d.x+30+i*18,d.y-210-i*22,'#bfe3ff',18+i*4);await wait(500);}
-  await capTap('Так и уснула. Он не перезвонил.');
+  await capTap('Так и уснула.');
   await fade(1,1400);ambient(null);
   await quote('Ссора. Потом тишина. Потом — расставание.',3600);
   unlock();setTimeout(partBooth,0);}
@@ -1253,14 +1253,14 @@ async function partBooth(){const {d,m}=enterMD('md_booth','spawn','spawn','diora
   for(let i=0;i<3;i++){fxText('☎ дзынь!',P().boothv[0],P().boothv[1]-260,'#ffd166',22);sfx('blip2');await wait(700);}
   camTo(d.x,d.y-100,1.3);
   await closeUp([[d.spr,TN,'','Телефонная будка… звонит?',{bg:'#ece3ff'}]]);
-  unlock();await freeWalk(d,P().booth[0],P().booth[1],'Подойди к телефонной будке',45);G.lock++;d.dir='north';
+  camTo(null,null,1);unlock();await freeWalk(d,P().booth[0],P().booth[1],'Подойди к телефонной будке',45);G.lock++;d.dir='north';
   camTo(d.x,d.y-120,1.8);sfx('pick');await capTap('Она снимает трубку. И слышит его голос.');
   for(let i=0;i<VOICE.length;i++)await letter(VOICE[i],'☎ ЕГО ГОЛОС','',i<VOICE.length-1?'Слушать дальше':'…');
   await fade(1,1600);
   await quote('«Некоторые истории невозможно пройти заново.<br>Но иногда у них появляется продолжение…»',5200);
   camTo(d.x-150,d.y-100,1.4);d.dir='west';await fade(0,1400);
   await capTap('Шаги за спиной.');
-  m.visible=true;G.cutMove=1;await walkTo(m,d.x-110,d.y+4,110);G.cutMove=0;face(m,d);face(d,m);camTo((d.x+m.x)/2,d.y-90,1.6);await wait(900);
+  m.x=Math.max(-60,d.x-720);m.y=d.y+4;m.dir='east';m.visible=true;G.cutMove=1;await walkTo(m,d.x-110,d.y+4,160);G.cutMove=0;face(m,d);face(d,m);camTo((d.x+m.x)/2,d.y-90,1.6);await wait(900);
   await closeUp([[SM,MN,'','Я не знаю, каким будет следующий уровень. Не знаю, встретимся ли мы ещё на одном пути.',{bg:'#e6f0ff'}],
     [SM,MN,'','Но я точно знаю одно: я не хочу оставаться человеком, который совершал ошибки.',{bg:'#e6f0ff'}],
     [SM,MN,'','Я хочу стать человеком, рядом с которым спокойно, надёжно и по-настоящему счастливо.',{bg:'#e6f0ff'}],
