@@ -1002,6 +1002,15 @@ function jingle(){if(!AU.ctx||!AU.on)return;const t=AU.ctx.currentTime,q=.14;con
 // ===== Мендыбай и Диора — Глава 1: Знакомство =====
 const MN='Мендыбай',DN='Диора',TN='Мысли';
 NAMECLS[DN]='y';
+// защита от увеличения двойным тапом / щипком (телефон)
+(()=>{let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}
+  m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';
+  const st=document.createElement('style');st.textContent='html,body,*{touch-action:manipulation}html,body{-webkit-text-size-adjust:100%;overscroll-behavior:none}#screen,canvas{touch-action:none}';document.head.appendChild(st);
+  const no=e=>e.preventDefault();document.addEventListener('dblclick',no,{passive:false});document.addEventListener('gesturestart',no,{passive:false});document.addEventListener('gesturechange',no,{passive:false});
+  let lt=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-lt<350&&!(e.target.closest&&e.target.closest('input,textarea,select')))e.preventDefault();lt=t;},{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});})();
+// крупный план не должен закрывать текст диалога внизу (телефон)
+(()=>{const st=document.createElement('style');st.textContent='#cu .fr{width:min(78vw,560px,calc((100vh - 150px)*1.42))}';document.head.appendChild(st);})();
 const SM='mend',SD='diora',SDJ='dioraJ';
 if(typeof FACE!=='undefined'){FACE.mend={crop:[58,34,76,56]};FACE.diora={crop:[58,30,76,56]};FACE.dioraJ=FACE.diora;}
 const P=()=>G.scene.pts;const CSK=()=>(G.scene&&G.scene.cs||1);
@@ -1092,8 +1101,10 @@ function sandalGame(){return mini({state:{walk:[],sp:0,found:0,msg:'',mt:0,n:0,f
       const lane=S.n%2;S.walk.push({x:lane?1.12:-.12,v:(lane?-1:1)*(.16+Math.random()*.05),lane,t,ph:Math.random()*6});S.sp=.85+Math.random()*.5;}
     for(const w of S.walk){w.x+=w.v*dt;w.ph+=dt*9;}S.walk=S.walk.filter(w=>w.x>-.25&&w.x<1.25);
     if(BOT&&S.t>2){S.found=1;S.msg='Синие сандалии! Нашла его!';sfx('pick');}
-    for(const tp of S.taps){if(typeof tp!=='object')continue;const W=cv.width,H=cv.height;let hit=null;
-      for(const w of S.walk){const [cx,cy]=laneXY(W,H,w);if(Math.abs(tp.x-cx)<PX(70)&&Math.abs(tp.y-cy)<PX(70))hit=w;}
+    for(const tp of S.taps){if(typeof tp!=='object')continue;const W=cv.width,H=cv.height;let hit=null,best=1e9,him=null;
+      for(const w of S.walk){const [cx,cy]=laneXY(W,H,w),q=PX(w.lane?7:6),dx=Math.abs(tp.x-cx),dy=tp.y-cy;
+        if(dx<q*12&&dy>-q*28&&dy<q*6){const dd=dx+Math.abs(dy+q*4)*.5;if(dd<best){best=dd;hit=w;}if(w.t.him)him=w;}}
+      if(him)hit=him;
       if(hit&&hit.t.him){S.found=1;S.msg='Синие сандалии! Нашла его!';sfx('pick');S.fx.push({x:tp.x,y:tp.y,t:0,ok:1});}
       else if(hit){S.msg=pick(['Не он…','Не те…','Не сандалии…','Мимо. Ищи синие сандалии']);S.mt=1.2;sfx('blip');S.fx.push({x:tp.x,y:tp.y,t:0});}}
     for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<.8);},
