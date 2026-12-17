@@ -1011,6 +1011,8 @@ NAMECLS[DN]='y';
   document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});})();
 // крупный план не должен закрывать текст диалога внизу (телефон)
 (()=>{const st=document.createElement('style');st.textContent='#cu .fr{width:min(78vw,560px,calc((100vh - 150px)*1.42))}';document.head.appendChild(st);})();
+// тап по окну диалога / карточке портрета тоже листает текст (телефон)
+(()=>{const go=e=>{if(G.dlgNext){e.preventDefault();G.dlgNext();}};for(const id of ['dlg','cu']){const el=document.getElementById(id);if(el)el.addEventListener('pointerdown',go);}})();
 const SM='mend',SD='diora';
 if(typeof FACE!=='undefined'){FACE.mend={crop:[58,34,76,56]};FACE.diora={crop:[58,30,76,56]};FACE.girl={crop:[58,30,76,56]};FACE.drunk={crop:[58,30,76,56]};}
 const P=()=>G.scene.pts;const CSK=()=>(G.scene&&G.scene.cs||1);
@@ -1044,7 +1046,7 @@ async function freeWalk(c,x,y,q,d=50){quest(q);goal(x,y);G.lock=0;await waitNear
 async function follow(m,d,gap=70){if(Math.hypot(m.x-d.x,m.y-d.y)>gap+40){G.cutMove=1;await walkTo(m,d.x+(m.x<d.x?-gap:gap),d.y+3,150);G.cutMove=0;}face(d,m);face(m,d);}
 
 // ---------- картинка-сцена на весь экран (кабинка, лавочка) ----------
-(()=>{const st=document.createElement('style');st.textContent=`#cutimg{position:absolute;inset:0;z-index:6;display:none;background:#000;opacity:0;transition:opacity .7s}#cutimg.on{opacity:1}
+(()=>{const st=document.createElement('style');st.textContent=`#cutimg{position:absolute;inset:0;z-index:6;display:none;pointer-events:none;background:#000;opacity:0;transition:opacity .7s}#cutimg.on{opacity:1}
 #cutimg img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;animation:kb 18s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}`;document.head.appendChild(st);})();
 async function showCut(key){let e=$('#cutimg');if(!e){e=document.createElement('div');e.id='cutimg';e.innerHTML='<img>';($('#screen')||document.body).appendChild(e);}
   if(!A.img[key])return false;e.querySelector('img').src=A.img[key];e.style.display='block';await wait(30);e.classList.add('on');await wait(750);return true;}
