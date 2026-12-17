@@ -1334,7 +1334,7 @@ function sulifaGame(){return mini({state:{me:0,him:0,ph:'pick',pt:0,a:-1,b:-1,ms
     hand(W*.3,ai,'Диора','#f9a8d4');hand(W*.7,bi,'Мендыбай','#93c5fd');ctx.textBaseline='alphabetic';ctx.textAlign='left';
     if(S.ph==='show'||S.ph==='end')mText(S.msg,W/2,H*.68,22,S.ph==='end'?'#ef4444':'#fff4dc');
     if(S.ph==='pick'){for(let i=0;i<3;i++){const [bx,by,bw,bh]=sulBtn(W,H,i);mPanel(bx,by,bw,bh);ctx.font=`${bh*.5}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(SUL[i],bx+bw*.28,by+bh/2);
-        ctx.textBaseline='alphabetic';mText(SULN[i],bx+bw*.64,by+bh/2+PX(6),16,'#2a1626');}
+        ctx.font=`700 ${PX(16)}px 'Pixelify Sans',sans-serif`;ctx.fillStyle='#2a1626';ctx.fillText(SULN[i],bx+bw*.64,by+bh/2);ctx.textBaseline='alphabetic';}
       mText(TOUCH?'Выбери, что показать':'Выбери: ← камень · ↑ ножницы · → бумага (или кликни)',W/2,H*.68,15);}}});}
 function sulBtn(W,H,i){const bw=Math.min(W*.26,PX(220)),bh=PX(64),gap=PX(18),x0=W/2-(bw*3+gap*2)/2;return [x0+i*(bw+gap),H-bh-PX(34),bw,bh];}
 
