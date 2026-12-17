@@ -1175,3 +1175,8 @@ async function partYard(){const {d,m}=enterMD('md_yard','dstart','mstart','diora
 boot(ch3,{ch3,partPark,partRide,partYard},s=>{});
 
 </script>
+<style>/*cufit*/#cu .fr{width:var(--cuw,min(78vw,560px))!important}.cuon #cap{top:calc(3% + var(--cuw,min(78vw,560px))*52/74 + 26px)!important}</style>
+<script>/*cufit*/(()=>{function fit(){const s=document.getElementById('screen')||document.body,W=s.clientWidth||innerWidth,H=s.clientHeight||innerHeight;
+  const d=document.querySelector('#dlg .box');const dh=Math.max(120,(d&&d.offsetHeight?d.offsetHeight+34:0));
+  const avail=Math.min(H-H*.03-dh-30,H*.42);const w=Math.max(150,Math.min(W*.78,560,avail*74/52));document.documentElement.style.setProperty('--cuw',Math.round(w)+'px');}
+  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));setInterval(fit,700);fit();})();</script>
