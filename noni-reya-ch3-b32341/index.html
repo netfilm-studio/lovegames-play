@@ -1154,7 +1154,8 @@ async function playPose(c,key,fps=8,k=1){const m=PM[key];if(!m)return;c.pose={ke
 #phn .ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px}
 #phn .m{max-width:80%;padding:7px 10px;border-radius:14px;color:#2a1626;background:#fff4dc;align-self:flex-start;animation:pin .25s}
 #phn .m.me{align-self:flex-end;background:#f9a8d4}#phn .m.sys{align-self:center;background:transparent;color:#fff9;font-size:12px}
-@keyframes pin{from{transform:scale(.6);opacity:0}}`;document.head.appendChild(st);})();
+@keyframes pin{from{transform:scale(.6);opacity:0}}
+@media (max-height:520px){#phn{top:6px;right:62px;transform:scale(.9);height:calc(50% - 12px);width:min(260px,38vw);border-radius:18px;padding:8px;font-size:12px}#phn.on{transform:none}#phn .hd{font-size:13px;padding:2px 0 5px}#phn .m{padding:5px 8px}}`;document.head.appendChild(st);})();
 async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
   p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
   for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');
@@ -1191,7 +1192,7 @@ async function ch3(){if(!startGuard())return;music(null);G.lock++;await fade(1,1
   await letter(['31 декабря. Астана в снегу.','Они решили встретить Новый год вдвоём — в маленьком уютном кафе.',
     'Нони пришёл к её дому заранее. Как всегда.','Рея… как всегда, собиралась 💄'],'📜 ПРЕДИСЛОВИЕ','','Начать');
   unlock();setTimeout(partLate,0);}
-async function partLate(){G.lock++;music('snow');
+async function partLate(){G.lock++;music('snow');enterSc('nr_wyard');{const no=put('no','noniW',NN,'noni','south');G.ctrl=no;camTo(no.x,no.y-60,1.6);camSnap();}await fade(0,700);
   await phoneChat(NN,[{t:'Доблое утлооо ☀️'},{t:'Я у подъезда 😊'},{sys:'20 минут спустя'},{t:'Жаным, ты где?'},{t:'Тут минус тридцать 🥶'},
     {opts:[['Ещё пять минуточек! 💄','Ты так говорила час назад 😅'],['Почти выхожу!','«Почти» — это сколько? 😂']]}]);
   unlock();setTimeout(lateChoice,0);}

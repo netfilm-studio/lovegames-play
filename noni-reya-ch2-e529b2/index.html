@@ -1115,7 +1115,7 @@ capTap=function(text){caption(text,1e9);const c=$('#cap');return new Promise(r=>
 function enterSc(id){loadScene(id);G.follower=null;G.trail=[];SFX.splats=[];G.hots=[];LT[id]&&LT[id]();}
 function put(id,spr,name,at,dir){const p=Array.isArray(at)?at:P()[at];const c=mkChar(id,spr,{name});Object.assign(c,{x:p[0],y:p[1],dir:dir||'south'});return c;}
 // ---------- общее ----------
-function waitNear(c,x,y,d=50){return new Promise(r=>{const iv=setInterval(()=>{if(Math.hypot(c.x-x,c.y-y)<d){clearInterval(iv);r();}},100);if(BOT)setTimeout(async()=>{G.cutMove=1;await walkTo(c,x,y,260);G.cutMove=0;},400);});}
+function waitNear(c,x,y,d=50){return new Promise(r=>{const iv=setInterval(()=>{if(Math.hypot(c.x-x,c.y-y)<d){clearInterval(iv);r();}},100);if(BOT)setTimeout(async()=>{await (c.__bw||0);c.__bw=(async()=>{G.cutMove=1;await walkTo(c,x,y,260);G.cutMove=0;})();},400);});}
 function goal(x,y){G.flags.goal=[x,y];}
 {const _ad=ambDraw;ambDraw=function(){_ad();const g=G.flags.goal;if(g&&!G.lock){const k=Z*DPR;ctx.save();ctx.setTransform(1,0,0,1,0,0);const sx=(g[0]-G.cam.vx)*k,sy=(g[1]-G.cam.vy)*k;
     const p=.5+.5*Math.sin(G.t*4);ctx.fillStyle=`rgba(255,209,102,${.18+.22*p})`;ctx.beginPath();ctx.ellipse(sx,sy,(16+6*p)*k,(6+2*p)*k,0,0,7);ctx.fill();
@@ -1139,7 +1139,7 @@ async function notify(from,text,ms=2600){let n=$('#ntf3');if(!n){n=document.crea
 
 // ---------- Нони & Рея: общее ----------
 const NN='Нони',RN='Рея',NS='noni',RS='reya';
-if(typeof FACE!=='undefined'){FACE.noni={crop:[64,33,64,52]};FACE.reya={crop:[64,34,64,52]};}
+if(typeof FACE!=='undefined'){FACE.noni={crop:[64,33,64,52]};FACE.reya={crop:[64,34,64,52]};FACE.noniW={crop:[64,33,64,52]};FACE.reyaW={crop:[64,34,64,52]};}
 const noC=()=>G.chars.no,reC=()=>G.chars.re;
 function put(id,spr,name,at,dir){const p=Array.isArray(at)?at:P()[at];const c=mkChar(id,spr,{name});Object.assign(c,{x:p[0],y:p[1],dir:dir||'south'});return c;}
 function heroes(nAt,rAt,nd,rd){const no=put('no',NS,NN,nAt,nd),re=put('re',RS,RN,rAt,rd);G.ctrl=re;return {no,re};}
@@ -1155,7 +1155,8 @@ async function playPose(c,key,fps=8,k=1){const m=PM[key];if(!m)return;c.pose={ke
 #phn .ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px}
 #phn .m{max-width:80%;padding:7px 10px;border-radius:14px;color:#2a1626;background:#fff4dc;align-self:flex-start;animation:pin .25s}
 #phn .m.me{align-self:flex-end;background:#f9a8d4}#phn .m.sys{align-self:center;background:transparent;color:#fff9;font-size:12px}
-@keyframes pin{from{transform:scale(.6);opacity:0}}`;document.head.appendChild(st);})();
+@keyframes pin{from{transform:scale(.6);opacity:0}}
+@media (max-height:520px){#phn{top:6px;right:62px;transform:scale(.9);height:calc(50% - 12px);width:min(260px,38vw);border-radius:18px;padding:8px;font-size:12px}#phn.on{transform:none}#phn .hd{font-size:13px;padding:2px 0 5px}#phn .m{padding:5px 8px}}`;document.head.appendChild(st);})();
 async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
   p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
   for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');

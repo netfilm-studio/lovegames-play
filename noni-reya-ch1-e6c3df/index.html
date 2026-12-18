@@ -1155,7 +1155,8 @@ async function playPose(c,key,fps=8,k=1){const m=PM[key];if(!m)return;c.pose={ke
 #phn .ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px}
 #phn .m{max-width:80%;padding:7px 10px;border-radius:14px;color:#2a1626;background:#fff4dc;align-self:flex-start;animation:pin .25s}
 #phn .m.me{align-self:flex-end;background:#f9a8d4}#phn .m.sys{align-self:center;background:transparent;color:#fff9;font-size:12px}
-@keyframes pin{from{transform:scale(.6);opacity:0}}`;document.head.appendChild(st);})();
+@keyframes pin{from{transform:scale(.6);opacity:0}}
+@media (max-height:520px){#phn{top:6px;right:62px;transform:scale(.9);height:calc(50% - 12px);width:min(260px,38vw);border-radius:18px;padding:8px;font-size:12px}#phn.on{transform:none}#phn .hd{font-size:13px;padding:2px 0 5px}#phn .m{padding:5px 8px}}`;document.head.appendChild(st);})();
 async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
   p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
   for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');
@@ -1196,7 +1197,7 @@ function selfieGame(){const poses=['😘','✌️','🤪','🥺','💋','😎'];
     ctx.font=`${PX(34)}px sans-serif`;ctx.textAlign='center';ctx.fillText(S.pose,px+pw*.8,py+ph*.3);
     const bx=px-pw*.2,by=py+ph+PX(18),bw=pw*1.4;ctx.fillStyle='#2a1626';ctx.fillRect(bx,by,bw,PX(16));ctx.fillStyle='#22c55e';ctx.fillRect(bx+bw*.39,by,bw*.22,PX(16));
     ctx.fillStyle='#fff';ctx.fillRect(bx+bw*S.m-PX(3),by-PX(6),PX(6),PX(28));
-    mText('Селфи на его телефон! Тапни / Пробел, когда белая полоска в зелёной зоне',W/2,PX(30),17);
+    mText('Тапни, когда полоска в зелёной зоне 📸',W/2,PX(30),17);
     mText('Фото: '+S.shots.map(g=>g?'💖':'🙈').join(' '),W/2,Math.min(H-PX(8),by+PX(48)),18);
     if(S.mt>0)mText(S.msg,W/2,py+ph*.12,26,'#ffd166');
     if(S.flash>0){ctx.fillStyle=`rgba(255,255,255,${S.flash})`;ctx.fillRect(0,0,W,H);}
@@ -1210,7 +1211,7 @@ function dialGame(){const num='87012345678'.split('');return mini({state:{i:0,tl
     for(const d of '0123456789')if(S.keys[d]){S.keys[d]=0;press(d);}
     if(BOT&&S.t>1&&Math.random()<dt*6)press(num[S.i]);
     if(S.tl<=0&&!S.end){S.end=1;S.et=0;S.ok=0;}},
-  draw(W,H,S){ctx.fillStyle='#24162e';ctx.fillRect(0,0,W,H);const ph=Math.min(H*.9,W*.52),pw=ph*.56,px=(W-pw)/2+(S.shake?Math.sin(S.t*80)*PX(6):0),py=(H-ph)/2;
+  draw(W,H,S){ctx.fillStyle='#24162e';ctx.fillRect(0,0,W,H);const ph=Math.min(H-PX(96),W*.52),pw=ph*.56,px=(W-pw)/2+(S.shake?Math.sin(S.t*80)*PX(6):0),py=PX(50);
     ctx.fillStyle='#0b0b10';ctx.fillRect(px-PX(10),py-PX(10),pw+PX(20),ph+PX(20));ctx.fillStyle='#fff4dc';ctx.fillRect(px,py,pw,ph);
     ctx.font=`700 ${PX(22)}px 'Pixelify Sans',sans-serif`;ctx.textAlign='center';ctx.fillStyle='#2a1626';
     const typed=num.slice(0,S.i).join('');ctx.fillText(typed+(Math.floor(S.t*3)%2?'|':' '),px+pw/2,py+ph*.13);
@@ -1218,7 +1219,7 @@ function dialGame(){const num='87012345678'.split('');return mini({state:{i:0,tl
     S.kb=[];const keys=['1','2','3','4','5','6','7','8','9','','0',''];const kw=pw/3,kh=ph*.17;
     keys.forEach((d,j)=>{if(!d)return;const x=px+(j%3)*kw,y=py+ph*.2+Math.floor(j/3)*kh;S.kb.push({x,y,w:kw,h:kh,d});const nx=d===num[S.i]&&!S.end;
       ctx.fillStyle=nx?'#f9a8d4':'#f1e4d0';ctx.fillRect(x+PX(4),y+PX(4),kw-PX(8),kh-PX(8));ctx.fillStyle='#2a1626';ctx.font=`700 ${PX(26)}px 'Pixelify Sans',sans-serif`;ctx.fillText(d,x+kw/2,y+kh*.64);});
-    mText('Он ждёт! Набери свой номер — жми подсвеченные цифры',W/2,PX(26),17);mBar(W*.3,H-PX(26),W*.4,PX(12),S.tl/14,'#f472b6');
+    mText('Набери свой номер — жми подсвеченные цифры',W/2,PX(26),17);mBar(W*.3,H-PX(26),W*.4,PX(12),S.tl/14,'#f472b6');
     if(S.end)mText(S.ok?'Записал! 📱💗':'Пальцы дрожат… ещё раз',W/2,H/2,30,'#ffd166');ctx.textAlign='left';}});}
 
 // ================= СЮЖЕТ =================
@@ -1250,7 +1251,7 @@ async function smokeChoice(){G.lock++;const no=noC(),re=reC();
   const k=await choose3(RN,'(Что сказать?)',['А ты курил, да? Сильно пахнет сигаретами 😤','Привет, ангел 😇 Дай инсту'],1,'angel');
   if(k===1){await closeUp([[NS,NN,'shock','…Чего? 😳',{bg:'#e6f0ff',fx:'shake'}]]);
     await blackText('Стоп. Рея так не умеет — она же стесняется! 🙈<br>То была не она, а её смелость из параллельной вселенной.',3800);
-    unlock();await gameOver('Концовка №1: «СЛИШКОМ СМЕЛО»','angel');trainSet(820);const n=put('no',NS,NN,[880,505],'west');face(n,reC());await fade(0,300);return smokeChoice();}
+    unlock();await gameOver('Концовка №1: «СЛИШКОМ СМЕЛО»','angel');trainSet(640);const n=put('no',NS,NN,[880,505],'west');face(n,reC());await fade(0,300);return smokeChoice();}
   await conv([[RN,'А ты курил, да? Сильно пахнет сигаретами 😤'],[NN,'А… да, извини…']]);
   caption('Рея гордо прошла мимо. Он, кажется, даже не успел её разглядеть.',3000);
   re.x=640;G.cutMove=1;await walkTo(no,330,505,120);no.visible=false;G.cutMove=0;
