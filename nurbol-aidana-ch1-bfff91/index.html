@@ -802,7 +802,7 @@ async function embrace(a,b){const cx=(a.x+b.x)/2,cy=Math.max(a.y,b.y);G.cutMove=
 let recT=null;function rec(on){const r=$('#rec')||(()=>{const d=document.createElement('div');d.id='rec';d.innerHTML='<i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><b>REC 00:00</b>';($('#screen')||document.body).appendChild(d);return d;})();
   clearInterval(recT);r.style.display=on?'block':'none';if(on){let s=0;const b=r.querySelector('b');recT=setInterval(()=>{s++;b.textContent='REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);}}
 async function chapterEnd(n,t1,t2){await fade(1,900);await titleCard(t1,t2,3000);
-  const c=$('#card');try{localStorage.setItem('rn_done_'+n,'1')}catch(e){}camTo(null,null,1);
+  const c=$('#card');try{localStorage.setItem('rn_done_'+n,'1');localStorage.setItem('an_done_'+n,'1')}catch(e){}camTo(null,null,1);
   if(window.NEXT_CH&&n<6){c.innerHTML=`<h1>Конец главы ${n}</h1><h2>Дальше — глава ${n+1} 💛</h2><button id="nxch" style="margin-top:18px;font:700 22px Pixelify Sans,sans-serif;padding:12px 26px;border:0;border-radius:12px;background:#ffd166;color:#2a1626;cursor:pointer">Глава ${n+1} →</button>`;c.style.display='flex';$('#nxch').onclick=()=>{location.href=window.NEXT_CH;};return;}
   c.innerHTML=n<6?`<h1>Конец главы ${n}</h1><h2>Продолжение следует… 💛</h2>`:'<h1>Конец 💛</h1><h2>…но это только первая игра. Впереди ещё столько уровней.</h2>';c.style.display='flex';await wait(4000);c.style.display='none';showLobby();}
 // старт: parts — {имя:функция}; prep(имя) готовит сцену для ?sc=
@@ -1249,4 +1249,4 @@ boot(ch1,{ch1,partHall,partBump,partPiano,partViolin,partEnd,pianoGame},s=>{
   addEventListener('click',e=>{if(free(e))return;const n=performance.now();if(n-lc<GAP)return kill(e);lc=n;},true);
   addEventListener('keydown',e=>{if(window.__miniOn>0)return;if(![' ','Enter'].includes(e.key))return;const n=performance.now();if(e.repeat||n-lk<GAP)return kill(e);lk=n;},true);
   addEventListener('dblclick',e=>e.preventDefault(),true);})();
-</script>
+window.NEXT_CH="https://netfilm-studio.github.io/lovegames-play/nurbol-aidana-ch2-6c61eb/";</script>
