@@ -1127,14 +1127,14 @@ const LT={
 function enter3(id){loadScene(id);G.follower=null;G.trail=[];SFX.splats=[];G.hots=[];LT[id]&&LT[id]();}
 function put(id,spr,name,at,dir){const p=Array.isArray(at)?at:P()[at];const c=mkChar(id,spr,{name});Object.assign(c,{x:p[0],y:p[1],dir:dir||'south'});return c;}
 // ---------- сидят в кинозале: видно голову и плечи над креслом ----------
-{const _dc3=drawChar;const CUT=[[380,392],[493,392],[495,386],[498,381],[503,378],[588,378],[593,381],[596,386],[598,392],[621,392],[623,386],[626,381],[631,378],[708,378],[713,381],[716,386],[718,392],[820,392]];
+{const _dc3=drawChar;const CUT=[[380,392],[493,392],[495,386],[498,381],[503,378],[588,378],[593,381],[596,386],[598,392],[601,399],[620,399],[621,392],[623,386],[626,381],[631,378],[708,378],[713,381],[716,386],[718,392],[820,392]];
   drawChar=function(c){if(c.seat){const im=IM[`s_${c.spr}_idle_north`];if(!im)return;const q=c.seat,k=q.k,br=Math.sin(G.t*1.3+c.x)*.6;
     ctx.save();ctx.beginPath();ctx.moveTo(380,0);ctx.lineTo(820,0);for(let i=CUT.length-1;i>=0;i--)ctx.lineTo(CUT[i][0],CUT[i][1]);ctx.closePath();ctx.clip();
-    ctx.translate(c.x+(q.lx||0),q.oy-192*k+q.neck*k+(q.dy||0)+br);ctx.rotate(q.lean||0);ctx.drawImage(im,-96*k,-q.neck*k,192*k,192*k);ctx.restore();return;}return _dc3(c);};}
+    const hy=q.oy-30;ctx.translate(c.x+(q.lx||0),hy+(q.dy||0)+br);ctx.rotate(q.lean||0);ctx.drawImage(im,-96*k,q.oy-192*k-hy,192*k,192*k);ctx.restore();return;}return _dc3(c);};}
 function seatChar(id,spr,x){const c=mkChar(id,spr,{x,y:466,solid:0,noShadow:1});c.seat={k:1.65,oy:id==='al'?604:610,neck:70,lx:0,dy:0,lean:0};return c;}
 function leanHead(m,a){const q=m.seat,p=a.seat,T=BOT?300:1800,t0=performance.now();const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
   return new Promise(r=>{const iv=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/T),e=ease(u),e2=ease(Math.max(0,(u-.45)/.55));
-    q.lx=58*e;q.dy=4*e;q.lean=.48*e;p.lx=-9*e2;p.dy=3*e2;p.lean=-.13*e2;if(u>=1){clearInterval(iv);r();}},16);});}
+    q.lx=8*e;q.dy=2*e;q.lean=.3*e;p.lx=-4*e2;p.dy=0;p.lean=-.07*e2;if(u>=1){clearInterval(iv);r();}},16);});}
 // ---------- общее ----------
 function waitNear(c,x,y,d=50){return new Promise(r=>{const iv=setInterval(()=>{if(Math.hypot(c.x-x,c.y-y)<d){clearInterval(iv);r();}},100);if(BOT)setTimeout(async()=>{G.cutMove=1;await walkTo(c,x,y,260);G.cutMove=0;},400);});}
 function goal(x,y){G.flags.goal=[x,y];}

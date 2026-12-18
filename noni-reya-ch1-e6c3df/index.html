@@ -450,7 +450,7 @@ $('#bCont').onclick=async()=>{if(!LB.on)return;await leaveLobby();startGame(SAVE
 function mini(setup){return new Promise(res=>{G.lock++;$('#controls').classList.add('hid');const S=Object.assign({t:0,hold:false,taps:[],keys:{},done:null},setup.state||{});window.__mini=S;
   const kd=e=>{S.keys[e.key.toLowerCase()]=1;if(e.key===' '){S.hold=true;S.taps.push('space');}if(e.key.startsWith('Arrow'))S.taps.push(e.key.slice(5).toLowerCase());if(['a','ф'].includes(e.key.toLowerCase()))S.taps.push('left');if(['d','в'].includes(e.key.toLowerCase()))S.taps.push('right');if(['w','ц'].includes(e.key.toLowerCase()))S.taps.push('up');if(['s','ы'].includes(e.key.toLowerCase()))S.taps.push('down');e.preventDefault();e.stopImmediatePropagation();};
   const ku=e=>{S.keys[e.key.toLowerCase()]=0;if(e.key===' ')S.hold=false;e.stopImmediatePropagation();};
-  const pd=e=>{const r=cv.getBoundingClientRect();S.hold=true;S.taps.push({x:(e.clientX-r.left)*DPR,y:(e.clientY-r.top)*DPR});};const pu=()=>S.hold=false;
+  const pd=e=>{const r=cv.getBoundingClientRect();S.hold=true;S.taps.push({x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height});};const pu=()=>S.hold=false;
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);cv.addEventListener('pointerdown',pd);addEventListener('pointerup',pu);
   const prevU=G.update;G.update=dt=>{S.t+=dt;setup.upd(dt,S);S.taps=[];if(S.done!==null&&S.done!==undefined){fin();}};
   const prevO=G.overlay;G.overlay=()=>{const W=cv.width,H=cv.height;ctx.setTransform(1,0,0,1,0,0);setup.draw(W,H,S);};
@@ -1102,6 +1102,8 @@ async function psa(){let e=$('#psa');if(!e){e=document.createElement('div');e.id
 // тап по окну диалога / карточке портрета тоже листает текст (телефон)
 (()=>{const go=e=>{if(G.dlgNext){e.preventDefault();G.dlgNext();}};for(const id of ['dlg','cu']){const el=document.getElementById(id);if(el)el.addEventListener('pointerdown',go);}})();
 
+// портрет не должен закрывать окно диалога (iPhone, альбомная ориентация)
+setInterval(()=>{const cu=document.getElementById('cu'),d=document.getElementById('dlg');if(!cu||!d)return;const fr=cu.querySelector('.fr');if(!fr)return;if(cu.style.display==='none'||getComputedStyle(cu).display==='none'||d.style.display!=='block'){fr.style.maxWidth='';return;}const ct=cu.getBoundingClientRect().top,dt=d.getBoundingClientRect().top;const mh=dt-ct-12;if(mh>60)fr.style.maxWidth=Math.floor(mh*74/52)+'px';},150);
 window.POSEMETA={"nr_hug": {"n": 9, "cx": 66, "by": 124}, "nr_bench": {"n": 1, "cx": 64.0, "by": 124}};
 window.NEXT_CH="https://netfilm-studio.github.io/lovegames-play/noni-reya-ch2-e529b2/";
 // ---------- общие помощники lovegames ----------
@@ -1161,8 +1163,8 @@ async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.
   p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
   for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');
       if(o[1]){await wait(BOT?300:900);const r=document.createElement('div');r.className='m';r.textContent=o[1];box.appendChild(r);sfx('pick');}await wait(BOT?300:900);continue;}
-    const e=document.createElement('div');e.className='m'+(m.me?' me':'')+(m.sys?' sys':'');e.textContent=m.t;box.appendChild(e);sfx(m.me?'blip':'pick');
-    while(box.children.length>7)box.firstChild.remove();await wait(BOT?350:(m.ms||Math.min(2600,700+m.t.length*35)));}
+    const e=document.createElement('div');e.className='m'+(m.me?' me':'')+(m.sys?' sys':'');const tt=m.t||m.sys||'';e.textContent=tt;box.appendChild(e);sfx(m.me?'blip':'pick');
+    while(box.children.length>7)box.firstChild.remove();await wait(BOT?350:(m.ms||Math.min(2600,700+tt.length*35)));}
   await wait(BOT?300:700);p.classList.remove('on');await wait(400);G.lock=Math.max(0,G.lock-1);}
 const delay=ms=>wait(BOT?Math.min(ms,400):ms);
 
