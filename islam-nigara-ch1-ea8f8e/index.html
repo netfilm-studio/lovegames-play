@@ -1194,7 +1194,7 @@ function planeGame(){return mini({state:{m:0,md:1,hits:0,miss:0,caught:0,tch:0,t
     // парты
     const dy=py+ph*.62;ctx.fillStyle='#c9965a';for(let i=0;i<5;i++)ctx.fillRect(px+pw*(.06+i*.19),dy,pw*.15,ph*.08);
     const tx=px+pw*(.06+.62*.9),ty=dy;ctx.fillStyle='rgba(47,191,113,.35)';ctx.fillRect(tx-pw*.07,ty-PX(4),pw*.14,ph*.08+PX(8));
-    ctx.font=`${Math.round(ph*.16)}px sans-serif`;ctx.fillText('👩🏻',tx,ty-ph*.06);mText('Нигара',tx,ty+ph*.16,12,'#2a1626');
+    ctx.font=`${Math.round(ph*.16)}px sans-serif`;ctx.fillText('👩🏻',tx,ty-ph*.06);mText('Нигара',tx,ty+ph*.16,12,'#fff');
     ctx.fillText('🙋🏻‍♂️',px+pw*.1,py+ph*.92);
     // самолётик
     const pxy=f=>{const x0=px+pw*.1,y0=py+ph*.86,x1=px+pw*(.06+S.fv*.9),y1=dy;return [x0+(x1-x0)*f,y0+(y1-y0)*f-Math.sin(f*Math.PI)*ph*.45];};
@@ -1205,7 +1205,7 @@ function planeGame(){return mini({state:{m:0,md:1,hits:0,miss:0,caught:0,tch:0,t
     const bx=px+pw*.06,bw=pw*.88,by=py+ph+PX(16),bh=PX(16);ctx.fillStyle='#2a1626';ctx.fillRect(bx-PX(3),by-PX(3),bw+PX(6),bh+PX(6));
     ctx.fillStyle='#fff4dc';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle='#2fbf71';ctx.fillRect(bx+bw*(.62-.075),by,bw*.15,bh);
     ctx.fillStyle='#ef4444';ctx.fillRect(bx+bw*S.m-PX(3),by-PX(6),PX(6),bh+PX(12));
-    mText('Записок: '+S.hits+' / 3',px+pw*.2,py+ph*.36,15,'#2a1626');mText('Промахи: '+S.miss+' / 4   Замечания: '+S.caught+' / 2',px+pw*.25,py+ph*.46,12,'#7a2a2a');
+    mText('Записок: '+S.hits+' / 3',px+pw*.2,py+ph*.36,15,'#fff');mText('Промахи: '+S.miss+' / 4   Замечания: '+S.caught+' / 2',px+pw*.25,py+ph*.46,12,'#ffb0a8');
     if(S.mt>0)mText(S.msg,W/2,by+bh+PX(30),17,S.msg.startsWith('Прямо')?'#7ee2a8':'#ffb3b3');
     mText(TOUCH?'Тапни, когда красная метка в зелёной зоне. Не кидай, когда преподаватель смотрит!':'Пробел или клик — когда метка в зелёной зоне. Не кидай, когда преподаватель смотрит!',W/2,H-PX(14),13,'#fff4dc');}});}
 

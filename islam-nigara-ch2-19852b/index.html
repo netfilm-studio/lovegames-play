@@ -1193,7 +1193,7 @@ function cashGame(){return mini({state:{it:[],t:0,next:.4,ok:0,miss:0,spawned:0,
     for(const o of S.it){ctx.globalAlpha=o.done===1?.35:1;ctx.fillText(o.g,px+o.x*pw,by+bh/2);ctx.globalAlpha=1;if(o.done===1)mText('✓',px+o.x*pw,by-PX(4),16,'#2fbf71');}
     ctx.font=`${Math.round(ph*.22)}px sans-serif`;ctx.fillText('👩🏻',px+pw*.5,py+ph*.25);ctx.fillText('🧔🏻',px+pw*.62,py+ph*.27);
     ctx.textBaseline='alphabetic';
-    mText('Пробито: '+S.ok+' / 10',px+pw*.16,py+ph*.18,16,'#2a1626');mText('Ошибки: '+S.miss+' / 5',px+pw*.16,py+ph*.34,14,'#a33');
+    mText('Пробито: '+S.ok+' / 10',px+pw*.16,py+ph*.18,16,'#fff');mText('Ошибки: '+S.miss+' / 5',px+pw*.16,py+ph*.34,14,'#ffb0a8');
     if(S.mt>0)mText(S.msg,W/2,py+ph+PX(30),18,S.msg.startsWith('Пик')||S.msg.startsWith('Есть')||S.msg.startsWith('Чек')?'#7ee2a8':'#ffb3b3');
     mText(TOUCH?'Тапни, когда товар под красной линией сканера':'Пробел или клик — когда товар под красной линией сканера',W/2,H-PX(16),14,'#fff4dc');}});}
 
