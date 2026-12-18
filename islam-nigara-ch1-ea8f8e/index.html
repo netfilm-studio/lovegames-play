@@ -296,8 +296,8 @@ async function play(c,name,o={}){c.anim=Object.assign({name,t:0,fps:9,loop:false
 let last=performance.now();
 function loop(n){let dt=Math.min(.05,(n-last)/1000);last=n;G.t+=dt;
   if(G.scene){const p=G.ctrl;
-    if(p&&!G.lock&&!ED.on)step(p,keys.r-keys.l+joy.x,keys.d-keys.u+joy.y,dt,G.speed||140);else if(p&&!G.cutMove)p.moving=false;
-    const F=G.follower;if(F&&p&&!G.cutMove){if(p.moving){const lt=G.trail[G.trail.length-1];if(!lt||Math.hypot(lt.x-p.x,lt.y-p.y)>3)G.trail.push({x:p.x,y:p.y});if(G.trail.length>400)G.trail.shift();}
+    if(p&&!G.lock&&!ED.on)step(p,keys.r-keys.l+joy.x,keys.d-keys.u+joy.y,dt,G.speed||140);else if(p&&!G.cutMove&&!p._wk)p.moving=false;
+    const F=G.follower;if(F&&p&&!G.cutMove&&!F._wk){if(p.moving){const lt=G.trail[G.trail.length-1];if(!lt||Math.hypot(lt.x-p.x,lt.y-p.y)>3)G.trail.push({x:p.x,y:p.y});if(G.trail.length>400)G.trail.shift();}
       const d=Math.hypot(p.x-F.x,(p.y-F.y)*1.3);F.moving=false;
       if(d>56&&G.trail.length){while(G.trail.length>1&&Math.hypot(G.trail[0].x-F.x,G.trail[0].y-F.y)<4)G.trail.shift();const tg=G.trail[0];const dx=tg.x-F.x,dy=tg.y-F.y,l=Math.hypot(dx,dy);
         if(l>.5){const sp=Math.min(1.3,(d-46)/40+.7)*140*dt;F.x+=dx/l*Math.min(l,sp);F.y+=dy/l*Math.min(l,sp*.85);F.moving=true;F.dir=dir4(dx,dy);F.t+=dt;}}}
@@ -1111,7 +1111,7 @@ function crowd(){const PP=P();
 const IS1=SP('islam1',LV0),NG1=SP('nigara1',MK);
 if(typeof FACE!=='undefined'){for(const k of [IS1,NG1])if(!FACE[k])FACE[k]={crop:[58,30,76,56]};}
 const ISN='Ислам',NGN='Нигара',TH='Мысли',TCH='Преподаватель';
-{const _wt=walkTo;walkTo=async function(c,...r){const k=G.ctrl===c;if(k)G.cutMove=(G.cutMove||0)+1;try{return await _wt(c,...r);}finally{if(k)G.cutMove=Math.max(0,G.cutMove-1);}};}
+{const _wt=walkTo;walkTo=async function(c,...r){c._wk=(c._wk||0)+1;try{return await _wt(c,...r);}finally{c._wk--;}};}
 const BI='#e0ecff',BN='#ffe0ec',BT='#ece3ff';
 
 function lightYard(ev){LUX.set({mode:ev?'evening':'day',lights:[

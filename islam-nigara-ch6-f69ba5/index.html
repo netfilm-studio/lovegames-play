@@ -296,8 +296,8 @@ async function play(c,name,o={}){c.anim=Object.assign({name,t:0,fps:9,loop:false
 let last=performance.now();
 function loop(n){let dt=Math.min(.05,(n-last)/1000);last=n;G.t+=dt;
   if(G.scene){const p=G.ctrl;
-    if(p&&!G.lock&&!ED.on)step(p,keys.r-keys.l+joy.x,keys.d-keys.u+joy.y,dt,G.speed||140);else if(p&&!G.cutMove)p.moving=false;
-    const F=G.follower;if(F&&p&&!G.cutMove){if(p.moving){const lt=G.trail[G.trail.length-1];if(!lt||Math.hypot(lt.x-p.x,lt.y-p.y)>3)G.trail.push({x:p.x,y:p.y});if(G.trail.length>400)G.trail.shift();}
+    if(p&&!G.lock&&!ED.on)step(p,keys.r-keys.l+joy.x,keys.d-keys.u+joy.y,dt,G.speed||140);else if(p&&!G.cutMove&&!p._wk)p.moving=false;
+    const F=G.follower;if(F&&p&&!G.cutMove&&!F._wk){if(p.moving){const lt=G.trail[G.trail.length-1];if(!lt||Math.hypot(lt.x-p.x,lt.y-p.y)>3)G.trail.push({x:p.x,y:p.y});if(G.trail.length>400)G.trail.shift();}
       const d=Math.hypot(p.x-F.x,(p.y-F.y)*1.3);F.moving=false;
       if(d>56&&G.trail.length){while(G.trail.length>1&&Math.hypot(G.trail[0].x-F.x,G.trail[0].y-F.y)<4)G.trail.shift();const tg=G.trail[0];const dx=tg.x-F.x,dy=tg.y-F.y,l=Math.hypot(dx,dy);
         if(l>.5){const sp=Math.min(1.3,(d-46)/40+.7)*140*dt;F.x+=dx/l*Math.min(l,sp);F.y+=dy/l*Math.min(l,sp*.85);F.moving=true;F.dir=dir4(dx,dy);F.t+=dt;}}}
@@ -1111,6 +1111,7 @@ function crowd(){const PP=P();
 const IS=LV0,NG=MK;
 if(typeof FACE!=='undefined'){for(const k of [IS,NG])if(!FACE[k])FACE[k]={crop:[58,30,76,56]};}
 const ISN='Ислам',NGN='Нигара',TH='Мысли',REG='Регистратор',AR='Арман',DN='Дана';
+{const _wt=walkTo;walkTo=async function(c,...r){c._wk=(c._wk||0)+1;try{return await _wt(c,...r);}finally{c._wk--;}};}
 const BI='#e0ecff',BN='#ffe0ec',BT='#ece3ff';
 
 function lightHall(){LUX.set({mode:'interior',sun:[0,.4],lights:[
@@ -1204,7 +1205,7 @@ async function partDance(){const is=G.chars.leva,ng=G.chars.malika;
   await closeUp([[IS,TH,'','Она моя жена. Теперь — навсегда. Осталось одно: увезти её туда, где тепло и море.',{bg:BI}]]);
   caption('А через неделю их ждал самолёт. В Тайланд.',3400);await wait(3400);
   await fade(1,1000);
-  await letter(['Нигара, когда ты шла ко мне по этому белому проходу, я забыл, как дышать.','Я обещаю беречь тебя, смешить тебя, носить твои сумки и никогда не говорить «я же говорил».','Ты — моя жена. И это лучшее слово, которое я когда-либо произносил.'],'💌 ОТ ИСЛАМА','— Твой муж Ислам 💙','Дальше');
+  await letter(['Ислам, когда я шла к тебе по этому белому проходу, у меня дрожали колени, а ты смотрел так, будто вокруг никого нет.','Я обещаю беречь тебя, смеяться над твоими шутками и только иногда говорить «я же говорила».','Ты — мой муж. И это самое тёплое слово, которое я знаю.'],'💌 ОТ НИГАРЫ','— Твоя жена Нигара 💗','Дальше');
   await fade(1,900);await titleCard('Глава 6','Официальный брак',3000);
   const c=$('#card');try{localStorage.setItem('rn_done_6','1')}catch(e){}camTo(null,null,1);
   c.innerHTML='<h1>Конец главы 6</h1><h2>Продолжение следует… 💛</h2>';c.style.display='flex';await wait(4000);c.style.display='none';showLobby();}
