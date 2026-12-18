@@ -1121,6 +1121,7 @@ function lightBrk(){LUX.set({mode:'interior',lights:[
   LAMP(880,6,300,{r:260,c:'#ffd79a'}),{kind:'window',x:205,y:180,w:40,h:80,c:'#cfe6ff',r:90},
   {kind:'lamp',x:830,y:110,r:110,c:'#ffb86b',core:8,flick:.08}]});}
 
+async function comeTo(a,b){if(Math.hypot(a.x-b.x,a.y-b.y)>90){G.cutMove=1;await walkTo(a,b.x-60,b.y+8,110);G.cutMove=0;if(Math.hypot(a.x-b.x,a.y-b.y)>90){a.x=b.x-60;a.y=b.y+8;}}face(a,b);face(b,a);}
 async function gameOver(t){music(null);sfx('hit');fxShake(.6);G.lock++;const c=$('#card');
   c.innerHTML=`<h1 style="color:#ff6b6b">GAME OVER</h1><h2 style="max-width:640px;margin:0 auto;padding:0 20px;line-height:1.45">${t}</h2><button id="goR" style="margin-top:20px;font:700 22px Pixelify Sans,sans-serif;padding:12px 26px;border:0;border-radius:12px;background:#ffd166;color:#2a1626;cursor:pointer">Попробовать снова</button>`;
   c.style.background='';c.style.display='flex';c.style.opacity=1;await new Promise(r=>{$('#goR').onclick=r;if(BOT)setTimeout(r,600);});c.style.display='none';G.lock=Math.max(0,G.lock-1);music('love');}
@@ -1153,13 +1154,13 @@ async function partShift(){const {is,ng}=enterStore();ng.visible=false;G.lock++;
   await closeUp([[NG,TH,'','Какой-то он… знакомый? Да нет, показалось.',{bg:BT}]]);
   G.follower=ng;camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(is,P().tv[0],P().tv[1],'Покажи Нигаре стену телевизоров',50);
-  G.lock++;face(ng,is);face(is,ng);camTo(is.x,is.y-70,1.6);
+  G.lock++;await comeTo(ng,is);face(ng,is);face(is,ng);camTo(is.x,is.y-70,1.6);
   await say(ISN,'Это телевизоры. Главное правило: если покупатель спрашивает «а какой лучше» — тот, что дороже. Шучу.');
   await say(NGN,'Ха-ха. А если серьёзно?');
   await say(ISN,'А если серьёзно — тот, на котором его любимый футбол смотрится красивее.');
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(is,P().cash[0],P().cash[1],'Отведи Нигару к кассе',50);
-  G.lock++;face(ng,is);face(is,ng);camTo(is.x+60,is.y-70,1.6);
+  G.lock++;await comeTo(ng,is);face(ng,is);face(is,ng);camTo(is.x+60,is.y-70,1.6);
   await say(BOSS,'Вы как раз вовремя! Час пик, на кассе очередь до самых телефонов!');
   await say(ISN,'Нигара, становись на кассу. Я рядом, помогу.');
   await say(NGN,'Первый день — и сразу час пик?! Ладно. Я справлюсь.');
