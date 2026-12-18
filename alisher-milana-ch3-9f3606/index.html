@@ -1127,9 +1127,14 @@ const LT={
 function enter3(id){loadScene(id);G.follower=null;G.trail=[];SFX.splats=[];G.hots=[];LT[id]&&LT[id]();}
 function put(id,spr,name,at,dir){const p=Array.isArray(at)?at:P()[at];const c=mkChar(id,spr,{name});Object.assign(c,{x:p[0],y:p[1],dir:dir||'south'});return c;}
 // ---------- сидят в кинозале: видно голову и плечи над креслом ----------
-{const _dc3=drawChar;drawChar=function(c){if(c.seat){const im=IM[`s_${c.spr}_idle_north`];if(!im)return;const q=c.seat,k=q.k,dy=Math.sin(G.t*1.3+c.x)*.8;
-    ctx.save();ctx.beginPath();ctx.rect(c.x-300,c.y-1200,600,1200);ctx.clip();ctx.translate(c.x+(q.lx||0),c.y+(q.dy||0)+dy);ctx.rotate(q.lean||0);ctx.drawImage(im,-96*k,-192*k,192*k,192*k);ctx.restore();return;}return _dc3(c);};}
-function seatChar(id,spr,x){const c=mkChar(id,spr,{x,y:466,solid:0,noShadow:1});c.seat={k:1.65,dy:140};return c;}
+{const _dc3=drawChar;const CUT=[[380,392],[493,392],[495,386],[498,381],[503,378],[588,378],[593,381],[596,386],[598,392],[621,392],[623,386],[626,381],[631,378],[708,378],[713,381],[716,386],[718,392],[820,392]];
+  drawChar=function(c){if(c.seat){const im=IM[`s_${c.spr}_idle_north`];if(!im)return;const q=c.seat,k=q.k,br=Math.sin(G.t*1.3+c.x)*.6;
+    ctx.save();ctx.beginPath();ctx.moveTo(380,0);ctx.lineTo(820,0);for(let i=CUT.length-1;i>=0;i--)ctx.lineTo(CUT[i][0],CUT[i][1]);ctx.closePath();ctx.clip();
+    ctx.translate(c.x+(q.lx||0),q.oy-192*k+q.neck*k+(q.dy||0)+br);ctx.rotate(q.lean||0);ctx.drawImage(im,-96*k,-q.neck*k,192*k,192*k);ctx.restore();return;}return _dc3(c);};}
+function seatChar(id,spr,x){const c=mkChar(id,spr,{x,y:466,solid:0,noShadow:1});c.seat={k:1.65,oy:id==='al'?604:610,neck:70,lx:0,dy:0,lean:0};return c;}
+function leanHead(m,a){const q=m.seat,p=a.seat,T=BOT?300:1800,t0=performance.now();const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  return new Promise(r=>{const iv=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/T),e=ease(u),e2=ease(Math.max(0,(u-.45)/.55));
+    q.lx=58*e;q.dy=4*e;q.lean=.48*e;p.lx=-9*e2;p.dy=3*e2;p.lean=-.13*e2;if(u>=1){clearInterval(iv);r();}},16);});}
 // ---------- общее ----------
 function waitNear(c,x,y,d=50){return new Promise(r=>{const iv=setInterval(()=>{if(Math.hypot(c.x-x,c.y-y)<d){clearInterval(iv);r();}},100);if(BOT)setTimeout(async()=>{G.cutMove=1;await walkTo(c,x,y,260);G.cutMove=0;},400);});}
 function goal(x,y){G.flags.goal=[x,y];}
@@ -1175,29 +1180,53 @@ function clawGame(){const toys=['🧸','🐰','🦄','🐱','🐻','🐸'];retur
     if(S.end)mText(S.got?`Есть! ${S.got}`:'Ну васе… пусто 😅',W/2,H*.45,38,S.got?'#86efac':'#fca5a5');ctx.textAlign='left';}});}
 
 // ---------- мини-игра 2: аэрохоккей с Алишером (двигай биту, до 3 голов) ----------
-function hockeyGame(){return mini({state:{px:.5,ax:.5,bx:.5,by:.5,vx:.35,vy:.55,me:0,al:0,pause:1.2,msg:''},
-  upd(dt,S){if(S.end){S.et+=dt;if(S.et>1.8)S.done=S.me>=3?'win':'lose';return;}
-    for(const t of S.taps){if(typeof t==='object'){const r=cv.getBoundingClientRect();S.px=Math.max(.08,Math.min(.92,(t.x/DPR)/r.width*1.0));}}
-    if(S.keys.arrowleft||S.keys.a||S.keys['ф'])S.px-=dt*1.1;if(S.keys.arrowright||S.keys.d||S.keys['в'])S.px+=dt*1.1;
-    if(window.__hm!=null){S.px=window.__hm;}
-    if(BOT)S.px+=(S.bx-S.px)*Math.min(1,dt*8);
-    S.px=Math.max(.08,Math.min(.92,S.px));
-    S.ax+=Math.sign(S.bx-S.ax)*Math.min(Math.abs(S.bx-S.ax),dt*(window.__hkLost?.26:.34));
-    if(S.pause>0){S.pause-=dt;return;}
-    S.bx+=S.vx*dt;S.by+=S.vy*dt;if(S.bx<.04||S.bx>.96){S.vx*=-1;S.bx=Math.max(.04,Math.min(.96,S.bx));sfx('blip');}
-    if(S.by>.86&&S.vy>0&&Math.abs(S.bx-S.px)<.11){S.vy=-Math.abs(S.vy)*1.06;S.vx+=(S.bx-S.px)*2.2;sfx('pick');}
-    if(S.by<.14&&S.vy<0&&Math.abs(S.bx-S.ax)<.09){S.vy=Math.abs(S.vy)*1.04;S.vx+=(S.bx-S.ax)*1.8;sfx('pick');}
-    const goal=(who)=>{S[who]++;S.msg=who==='me'?'ГОЛ! 🎉':'Гол Алишеру 😏';S.mt=1.1;S.bx=.5;S.by=.5;S.vx=(Math.random()-.5)*.6;S.vy=who==='me'?-.55:.55;S.pause=1;sfx(who==='me'?'win':'hit');
+function hockeyGame(){const R=1.42,PR=.085,BR=.042,GL=.33,GR=.67,MAXV=2.7;
+  const st={px:.5,py:R-.16,pvx:0,pvy:0,ax:.5,ay:.16,bx:.5,by:R/2,vx:(Math.random()-.5)*.3,vy:.25,me:0,al:0,pause:1.2,msg:'',f:null};let ptr=null;
+  const mv=e=>{const r=cv.getBoundingClientRect();ptr={x:(e.clientX-r.left)*DPR,y:(e.clientY-r.top)*DPR};};
+  addEventListener('pointermove',mv);addEventListener('pointerdown',mv);const ta=cv.style.touchAction;cv.style.touchAction='none';
+  let offd=0;const off=()=>{if(offd)return;offd=1;removeEventListener('pointermove',mv);removeEventListener('pointerdown',mv);cv.style.touchAction=ta;};
+  return mini({state:st,
+  upd(dt,S){if(S.end){S.et+=dt;if(S.et>1.8){off();S.done=S.me>=3?'win':'lose';}return;}
+    let T=Math.min(dt,.12);while(T>1e-6&&!S.end){const h=Math.min(T,.02);this.step(h,S);T-=h;}},
+  step(dt,S){
+    // бита Миланы: за пальцем / мышью, стрелками — по всей своей половине
+    let tx=S.px,ty=S.py;if(ptr&&S.f){tx=(ptr.x-S.f.x)/S.f.w;ty=(ptr.y-S.f.y)/S.f.w;}
+    const K=S.keys,kx=(K.arrowright||K.d||K['в']?1:0)-(K.arrowleft||K.a||K['ф']?1:0),ky=(K.arrowdown||K.s||K['ы']?1:0)-(K.arrowup||K.w||K['ц']?1:0);
+    if(kx||ky){ptr=null;tx=S.px+kx*1.5*dt;ty=S.py+ky*1.5*dt;}
+    if(BOT){if(S.by>R/2-.02){const dx=S.bx-(S.bx<.5?.6:.4),dy=S.by+.1,d=Math.hypot(dx,dy)||1;tx=S.bx+dx/d*.06;ty=S.by+dy/d*.06;}else{tx=.5;ty=R-.2;}}
+    tx=Math.max(PR,Math.min(1-PR,tx));ty=Math.max(R/2+PR*.6,Math.min(R-PR,ty));
+    let ddx=tx-S.px,ddy=ty-S.py;const dm=Math.hypot(ddx,ddy),lim=3.4*dt;if(dm>lim){ddx*=lim/dm;ddy*=lim/dm;}
+    S.pvx=ddx/dt;S.pvy=ddy/dt;S.px+=ddx;S.py+=ddy;
+    // бита Алишера: защищает ворота, атакует шайбу на своей половине
+    const sp=window.__hkLost?.42:.52;let atx,aty;
+    if((S.by<R*.42||(S.by<R/2+.03&&Math.hypot(S.vx,S.vy)<.4))&&!(S.pause>0)){atx=S.bx+(S.aj||0);aty=S.by-.05;}else{atx=.5+(S.bx-.5)*.45;aty=.15;}
+    if(S.ajam>0){S.ajam-=dt;atx=.5;aty=.15;}atx=Math.max(PR,Math.min(1-PR,atx));aty=Math.max(PR,Math.min(R/2-PR*.6,aty));
+    let adx=atx-S.ax,ady=aty-S.ay;const am=Math.hypot(adx,ady),al=sp*dt;if(am>al){adx*=al/am;ady*=al/am;}
+    const avx=adx/dt,avy=ady/dt;S.ax+=adx;S.ay+=ady;
+    S.mt=Math.max(0,(S.mt||0)-dt);if(S.pause>0){S.pause-=dt;return;}
+    // шайба
+    S.bx+=S.vx*dt;S.by+=S.vy*dt;const fr=Math.pow(.88,dt);S.vx*=fr;S.vy*=fr;
+    const hit=(mx,my,mvx,mvy,cap)=>{const dx=S.bx-mx,dy=S.by-my,d=Math.hypot(dx,dy),m=PR+BR;if(d>=m||d===0)return;const nx=dx/d,ny=dy/d;S.bx=mx+nx*m;S.by=my+ny*m;
+      const vn=(S.vx-mvx)*nx+(S.vy-mvy)*ny;if(vn<0){S.vx-=1.9*vn*nx;S.vy-=1.9*vn*ny;sfx('pick');}const v=Math.hypot(S.vx,S.vy),c=cap||MAXV;if(v>c){S.vx*=c/v;S.vy*=c/v;}return vn<0;};
+    hit(S.px,S.py,S.pvx,S.pvy);if(hit(S.ax,S.ay,avx,avy,window.__hkLost?1:1.2))S.aj=(Math.random()-.5)*.09;
+    if(S.bx<BR){S.bx=BR;S.vx=Math.abs(S.vx)*.9;sfx('blip');}if(S.bx>1-BR){S.bx=1-BR;S.vx=-Math.abs(S.vx)*.9;sfx('blip');}
+    const mouth=S.bx>GL&&S.bx<GR;
+    const goal=(who)=>{S[who]++;S.msg=who==='me'?'ГОЛ! 🎉':'Гол Алишеру 😏';S.mt=1.1;S.bx=.5+(Math.random()-.5)*.3;S.by=who==='me'?R*.32:R*.68;S.vx=0;S.vy=0;S.pause=1;sfx(who==='me'?'win':'hit');
       if(S.me>=3||S.al>=3){S.end=1;S.et=0;}};
-    if(S.by<0)goal('me');if(S.by>1)goal('al');S.mt=Math.max(0,(S.mt||0)-dt);},
-  draw(W,H,S){ctx.fillStyle='#120c24';ctx.fillRect(0,0,W,H);const fw=Math.min(W*.5,H*.62),fx=(W-fw)/2,fy=H*.06,fh=H*.88;
+    if(mouth&&S.by<0){goal('me');return;}if(mouth&&S.by>R){goal('al');return;}
+    if(!mouth&&S.by<BR){S.by=BR;S.vy=Math.abs(S.vy)*.9;sfx('blip');}if(!mouth&&S.by>R-BR){S.by=R-BR;S.vy=-Math.abs(S.vy)*.9;sfx('blip');}
+    for(const [kx,ky] of [['px','py'],['ax','ay']]){const dx=S[kx]-S.bx,dy=S[ky]-S.by,d=Math.hypot(dx,dy)||1e-3,mm=PR+BR;if(d<mm){S[kx]=S.bx+dx/d*mm;S[ky]=S.by+dy/d*mm;}}
+    if(!S.anc||Math.hypot(S.bx-S.anc[0],S.by-S.anc[1])>.05){S.anc=[S.bx,S.by];S.st=0;}else S.st+=dt;
+    if(S.st>1.2){S.st=0;S.anc=null;const dx=.5-S.bx,dy=R/2-S.by,d=Math.hypot(dx,dy)||1;S.bx+=dx/d*.03;S.by+=dy/d*.03;S.vx=dx/d*1.1;S.vy=dy/d*1.1;S.ajam=.8;}},
+  draw(W,H,S){ctx.fillStyle='#120c24';ctx.fillRect(0,0,W,H);const fw=Math.min(W*.6,H*.84/R),fh=fw*R,fx=(W-fw)/2,fy=(H-fh)/2-PX(6);S.f={x:fx,y:fy,w:fw};
     ctx.fillStyle='#e43f5a';ctx.fillRect(fx-PX(8),fy-PX(8),fw+PX(16),fh+PX(16));ctx.fillStyle='#1d4ed8';ctx.fillRect(fx,fy,fw,fh);
     ctx.strokeStyle='#93c5fd';ctx.lineWidth=PX(3);ctx.beginPath();ctx.moveTo(fx,fy+fh/2);ctx.lineTo(fx+fw,fy+fh/2);ctx.stroke();ctx.beginPath();ctx.arc(fx+fw/2,fy+fh/2,fw*.15,0,7);ctx.stroke();
-    ctx.fillStyle='#0b1020';ctx.fillRect(fx+fw*.3,fy-PX(8),fw*.4,PX(8));ctx.fillRect(fx+fw*.3,fy+fh,fw*.4,PX(8));
-    const disc=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(fx+fw*x,fy+fh*y,r,0,7);ctx.fill();};
-    disc(S.ax,.1,fw*.08,'#f59e0b');disc(S.px,.9,fw*.08,'#ec4899');disc(S.bx,S.by,fw*.04,'#111');
+    ctx.beginPath();ctx.arc(fx+fw/2,fy,fw*.2,0,Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(fx+fw/2,fy+fh,fw*.2,Math.PI,0);ctx.stroke();
+    ctx.fillStyle='#0b1020';ctx.fillRect(fx+fw*GL,fy-PX(8),fw*(GR-GL),PX(9));ctx.fillRect(fx+fw*GL,fy+fh-PX(1),fw*(GR-GL),PX(9));
+    const disc=(x,y,r,c,c2)=>{const X=fx+fw*x,Y=fy+fw*y;ctx.fillStyle=c;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill();if(c2){ctx.fillStyle=c2;ctx.beginPath();ctx.arc(X,Y,r*.45,0,7);ctx.fill();}};
+    disc(S.ax,S.ay,fw*PR,'#f59e0b','#b45309');disc(S.px,S.py,fw*PR,'#ec4899','#9d174d');disc(S.bx,S.by,fw*BR,'#111','#374151');
     mText(`${LN}: ${S.al}`,fx+fw+PX(70),fy+PX(40),20,'#fde68a');mText(`${MN}: ${S.me}`,fx+fw+PX(70),fy+fh-PX(20),20,'#fbcfe8');
-    mText('Аэрохоккей до 3 голов! Двигай биту: тап / ← →',W/2,H-PX(6),16);
+    mText('Аэрохоккей до 3 голов! Води битой пальцем / мышью или стрелками',W/2,H-PX(6),16);
     if(S.mt>0)mText(S.msg,W/2,H*.45,32,'#ffd166');
     if(S.end)mText(S.me>=3?'ПОБЕДА! Улёт! 🏆':'Алишер выиграл… 😤',W/2,H*.5,36,S.me>=3?'#86efac':'#fca5a5');}});}
 
@@ -1266,7 +1295,7 @@ async function partCall(){G.lock++;const mi=miC();
   const al=alC();unlock();followOn(al,mi);await freeWalk(mi,P().door[0],P().door[1],'Иди в кинозал 🎬',50);followOff();
   G.lock++;await fade(1,700);unlock();setTimeout(partCinema,0);}
 
-function cinSet(){enter3('am_cin');const m=seatChar('mi',MS,518),a=seatChar('al',AS,674);G.ctrl=null;camTo(587,430,1.05);camSnap();return {a,m};}
+function cinSet(){enter3('am_cin');const m=seatChar('mi',MS,546),a=seatChar('al',AS,670);G.ctrl=null;camTo(608,430,1.05);camSnap();return {a,m};}
 async function partCinema(){G.lock++;cinSet();music(null);await fade(0,1200);
   caption('Свет гаснет. На экране — «Дэдпул и Росомаха».',3000);await wait(BOT?600:2600);
   unlock();setTimeout(cinChoice,0);}
@@ -1277,7 +1306,7 @@ async function cinChoice(){G.lock++;const a=alC(),m=miC();
   if(k===1){await conv([[MN,'ООО, СМОТРИ, СЕЙЧАС ОН ЕГО КАК…'],['Зритель сзади','Тсс!!!'],[MN,'НУ ВАСЕ, ЭТО ЖЕ ЛУЧШИЙ МОМЕНТ!!!'],['Охранник','Девушка, пройдёмте.']]);
     await blackText('Остаток фильма они досмотрели в фойе<br>по трейлеру на телевизоре.',3600);
     unlock();await gameOver('Концовка №4: «ВЫГНАЛИ ИЗ ЗАЛА»','loud');cinSet();await fade(0,300);return cinChoice();}
-  m.x+=52;m.seat.lean=.2;whearts(m.x+40,m.y-120,8);await wait(BOT?400:1400);
+  await wait(BOT?200:500);await leanHead(m,a);whearts(612,340,8);await wait(BOT?400:1400);
   await capTap('Милана кладёт голову ему на плечо. Алишер, кажется, перестаёт дышать.');
   await conv([[LN,'(шёпотом) Зопи…'],[MN,'(шёпотом) Что?'],[LN,'Ты — Зопи. Не знаю почему. Просто… Зопи.'],[MN,'Тогда ты — Зопалек 😏'],[LN,'Зопи и Зопалек… Улёт.']]);
   for(let i=0;i<8;i++){fxText(['💗','✨','⚡','🍿','💛','💗','💕','⚡'][i],540+Math.random()*160,380-Math.random()*80,'#fff',30);await wait(220);}
