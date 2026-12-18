@@ -1135,21 +1135,16 @@ async function partArrive(){const {nb,ad}=enterWed();G.lock++;music('love');camT
   caption('Свадьба Думана и Алуа.',2400);await wait(2400);
   caption('Халал-той. Ни капли алкоголя. Официально.',2800);await wait(2800);
   await closeUp([[AD4,TH,'','Платье — то самое. Причёска — час у зеркала. Каблуки — пытка.',{bg:'#ece3ff'}],
-    [AD4,TH,'','Так. Где мой оперный певец?',{bg:'#ece3ff'}]]);
+    [AD4,TH,'','Так. Где мой мужчинка?',{bg:'#ece3ff'}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(ad,nb.x-70,nb.y+10,'Найди Нурбола',45);
   G.lock++;face(ad,nb);face(nb,ad);camTo((ad.x+nb.x)/2,nb.y-90,1.6);
-  await closeUp([[NB4,LN,'','Ботам… ты сегодня… У меня вся ария из головы вылетела.',{bg:'#e0ecff',fx:'sweat'}],
-    [AD4,MN,'happy','Ха-ха-ха-ха! Жани, ты бы видел своё лицо!',{bg:'#ffe0ec'}]]);
+  await closeUp([[NB4,LN,'','Жаным… ты сегодня… У меня все партии из головы вылетели',{bg:'#e0ecff',fx:'sweat'}],
+    [AD4,MN,'happy','🥰🥰🥰',{bg:'#ffe0ec'}]]);
   fxShake(.2);caption('Айданка смеётся так громко, что оборачивается полстола.',3000);await wait(2800);
-  await closeUp([[AD4,MN,'','Что? Я просто радуюсь за Думана!',{bg:'#ffe0ec'}],
-    [NB4,LN,'happy','За Думана так не радуются.',{bg:'#e0ecff'}]]);
-  fxText('👊',ad.x,ad.y-150,'#fff',28);boing();await wait(200);nb.y-=8;fxShake(.25);
-  await closeUp([[NB4,LN,'','Ай! Опять?! Тут же свадьба, кругом свидетели!',{bg:'#e0ecff',fx:'sweat'}],
-    [AD4,MN,'happy','Свидетели — Думан и Алуа. Они за меня 😌',{bg:'#ffe0ec'}],
-    [NB4,LN,'','Слушай… тут, конечно, халал. Но у нашего стола есть… особый чайник.',{bg:'#e0ecff'}],
-    [AD4,MN,'','Чайник?',{bg:'#ffe0ec'}],
-    [NB4,LN,'happy','С очень особым чаем 😏 Главное — чтобы апа Сауле не увидела.',{bg:'#e0ecff'}]]);
+  await closeUp([[NB4,LN,'happy','Жаным, я принес мартини асти 😏',{bg:'#e0ecff'}],
+    [AD4,MN,'','В чайник?',{bg:'#ffe0ec'}],
+    [NB4,LN,'happy','С очень особым чаем 😏',{bg:'#e0ecff'}]]);
   G.lock=Math.max(0,G.lock-1);setTimeout(partTea,0);}
 
 // сцена 2: мини-игра «Чай под столом»
@@ -1201,8 +1196,8 @@ async function partSong(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;
   for(let i=0;i<10;i++){fxText(['♪','♫','♬','💗'][i%4],nb.x+rnd(-50,50),nb.y-160-rnd(0,40),'#fff1c4',24);
     G.particles.push({x:P().smoke[0]+rnd(-20,20),y:P().smoke[1],vx:rnd(10,90),vy:rnd(-30,5),life:2.6,s:rnd(8,16),c:'#eeeeee',g:-4});await wait(380);}
   camTo(ad.x,ad.y-90,1.7);
-  await closeUp([[AD4,TH,'','Он поёт это… мне? При всех? При апа Сауле?!',{bg:'#ffe0ec',fx:'shake'}],
-    [AD4,TH,'','Всё. Я пропала.',{bg:'#ffe0ec'}]]);
+  await closeUp([[AD4,TH,'','Он поёт это… мне? Ах какой засранец 😍',{bg:'#ffe0ec',fx:'shake'}],
+    [AD4,TH,'','Всё 😭 это слишком сладко',{bg:'#ffe0ec'}]]);
   caption('Даже тамада перестал жевать.',2600);await wait(2600);
   sfx('win');for(let i=0;i<6;i++){fxText(['Браво!','👏','Ещё!'][i%3],420+i*60,260-(i%2)*30,'#ffd166',22);await wait(140);}
   G.lock=Math.max(0,G.lock-1);setTimeout(partDance,0);}
@@ -1216,7 +1211,7 @@ async function partDance(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;ligh
   G.lock=Math.max(0,G.lock-1);
   await freeWalk(ad,P().adD[0],P().adD[1],'Пригласи Жани на танец',36);
   G.lock++;ad.dir='east';nb.dir='west';lightWed(1);camTo(672,P().nbD[1]-90,1.9);
-  await closeUp([[AD4,MN,'happy','Потанцуешь со мной, оперный?',{bg:'#ffe0ec'}],[NB4,LN,'happy','Я весь вечер ждал, когда ты спросишь.',{bg:'#e0ecff'}]]);
+  await closeUp([[AD4,MN,'happy','Потанцуешь со мной, ёперный?',{bg:'#ffe0ec'}],[NB4,LN,'happy','Я весь вечер ждал, когда ты спросишь.',{bg:'#e0ecff'}]]);
   const x0=ad.x,x1=nb.x;ad.x=x0+14;nb.x=x1-14;
   for(let i=0;i<70;i++){const s=Math.sin(i/7);ad.x=x0+14+s*5;nb.x=x1-14+s*5;if(i%10===0)whearts(672,ad.y-70,3);await wait(60);}
   caption('Они танцевали, пока не кончилась музыка. И потом ещё немного.',3200);await wait(3000);
@@ -1225,7 +1220,7 @@ async function partDance(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;ligh
 // сцена 5: викторина Айданки
 const QUIZ=[['Кого трогал Бахытжан ага?',['Аскара','Думана','Тамаду'],0],
   ['Как мы назовём дочь?',['Алуа','Аскар','Сауле'],1],
-  ['Когда дрочишь, что бормочешь?',['«Ботам…»','Арию','Аскар'],2],
+  ['Когда дрочишь, что бормочешь?',['«Баука»','Арию','Аскар'],2],
   ['Кто делал мне массаж сердца?',['Ты, Жани','Бахытжан ага','Аскар'],1]];
 async function partQuiz(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;camTo(672,ad.y-90,1.7);
   await closeUp([[AD4,MN,'happy','Так, Жани. Перерыв. Викторина. Проверим, хорошо ли ты меня знаешь.',{bg:'#ffe0ec'}],
@@ -1234,13 +1229,15 @@ async function partQuiz(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;camTo
     for(;;){let k=await choose(MN,'Вопрос '+(qi+1)+': '+q,opts);if(BOT)k=ok;
       if(k===ok){sfx('pick');fxText('✔',nb.x,nb.y-160,'#7ee2a8',28);break;}
       await gameOver('Неправильно! Айданка обиделась и ушла танцевать с тамадой. Апа Сауле уже идёт к тебе.');}}
-  await closeUp([[AD4,MN,'happy','Четыре из четырёх. Ладно, знаешь. Аскар бы гордился.',{bg:'#ffe0ec'}],[NB4,LN,'happy','Кто вообще такой этот Аскар?!',{bg:'#e0ecff',fx:'sweat'}],[AD4,MN,'happy','Узнаешь в следующей жизни 😌',{bg:'#ffe0ec'}]]);
+  await closeUp([[AD4,MN,'happy','Четыре из четырёх. Ладно, знаешь. Аскар бы гордился.',{bg:'#ffe0ec'}],[NB4,LN,'happy','Когда вырасту, стану Аскаром',{bg:'#e0ecff'}]]);
   G.lock=Math.max(0,G.lock-1);setTimeout(partKiss,0);}
 
 // сцена 6: первый поцелуй
 async function partKiss(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;lightWed(1);face(ad,nb);face(nb,ad);
-  caption('Музыка стихла. Гости потихоньку расходятся.',3000);camTo((ad.x+nb.x)/2,nb.y-90,2.0);await wait(2800);
-  await closeUp([[NB4,LN,'','Ботам…',{bg:'#e0ecff'}],[AD4,MN,'','Молчи, Жани.',{bg:'#ffe0ec'}]]);
+  camTo((ad.x+nb.x)/2,nb.y-90,2.0);
+  caption('Нурбол подставляет щёку…',2600);await wait(2600);
+  {const sx=Math.sign(nb.x-ad.x)||1;G.cutMove=1;await walkTo(ad,ad.x+sx*10,ad.y,40);G.cutMove=0;face(ad,nb);}
+  caption('Айданка тянется, он поворачивается и тянется к губам 💗💗💗',3200);await wait(3000);
   whearts((ad.x+nb.x)/2,nb.y-70,20);sfx('win');await wait(900);await fade(1,1200);
   caption('И случился их первый поцелуй.',3200);await wait(3200);
   await letter(['Милый, с твоим днем!','Я дарю тебе свое сердце ♥️'],'💌 АЙДАНКА','','Дальше');

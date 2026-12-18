@@ -1142,8 +1142,8 @@ function enterStage(){const {lv:nb,m:ad}=enter('an_stage','wing','aisle','malika
 // сцена 1: зал, первый ряд
 async function partHall(){const {nb,ad}=enterStage();nb.visible=false;G.lock++;music('love');camTo(ad.x,ad.y-90,1.5);await fade(0,900);
   caption('Пятница. Театр оперы и балета имени Абая.',2800);await wait(2800);
-  await closeUp([[AD3,TH,'','Первый ряд, как он и обещал. Так, Айданка, спокойно.',{bg:'#ece3ff'}],
-    [AD3,TH,'','Ты просто пришла поддержать друга. С букетом белых роз. Просто друга. Ага.',{bg:'#ece3ff'}]]);
+  await closeUp([[AD3,TH,'','Первый ряд, базару нет.',{bg:'#ece3ff'}],
+    [AD3,TH,'','Надо в инсте повыеживаться 😍',{bg:'#ece3ff'}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(ad,P().seat[0],P().seat[1],'Займи своё место в первом ряду',32);
   G.lock++;ad.dir='north';lightStage(1);sfx('blip2');
@@ -1151,9 +1151,8 @@ async function partHall(){const {nb,ad}=enterStage();nb.visible=false;G.lock++;m
   nb.visible=true;nb.x=P().wing[0];nb.y=P().wing[1];await walkTo(nb,P().solo[0],P().solo[1],70);nb.dir='south';
   fxFlash('#fff1c4',.4);await wait(400);
   await closeUp([[AD3,TH,'','Вот он. Среди всех этих артистов он… как будто светится.',{bg:'#ffe0ec'}],
-    [AD3,TH,'','Тот самый малой из музыкалки. В костюме. На главной сцене. Ну надо же.',{bg:'#ffe0ec'}],
-    [NB3,TH,'','Первый ряд. Она пришла. Так, Нурбол, только не смотри туда весь спектакль.',{bg:'#e0ecff'}],
-    [NB3,TH,'','…Смотрю.',{bg:'#e0ecff',fx:'sweat'}]]);
+    [AD3,TH,'','Тот самый малой из музыкалки. В костюме. На главной сцене. Мужчина 😏',{bg:'#ffe0ec'}],
+    [NB3,TH,'','Зашла ли она? Все ли в порядке??',{bg:'#e0ecff',fx:'sweat'}]]);
   G.lock=Math.max(0,G.lock-1);setTimeout(partAria,0);}
 
 // сцена 2: мини-игра «Ария»
@@ -1176,7 +1175,7 @@ function ariaGame(){const sched=[];let t=2.6;for(let i=0;i<ARIA_N;i++){sched.pus
       ctx.globalAlpha=n.st===2?.35:1;ctx.fillStyle=n.st===2?'#888':'#fff4dc';ctx.beginPath();ctx.arc(x,y,r*.62,0,7);ctx.fill();mText('♪',x,y+r*.35,Math.round(r*.9/(PX(1)||1)),n.st===2?'#555':'#2a1626');ctx.globalAlpha=1;}
     mText('Ноты: '+S.hits+' / '+ARIA_N,bx+PX(10),by-PX(10),17,'#ffd166','left');
     mText('Кхм: '+S.miss+' / '+ARIA_MISS,bx+bw-PX(10),by-PX(10),17,S.miss>=ARIA_MISS-2?'#ff6b6b':'#fff4dc','right');
-    if(T<2.4)mText(T<.8?'Ария Жани!':(T<1.6?'Приготовься…':'Сейчас!'),W/2,cy+PX(8),24,'#fff4dc');
+    if(T<2.4)mText(T<.8?'Ария!':(T<1.6?'Приготовься…':'Сейчас!'),W/2,cy+PX(8),24,'#fff4dc');
     mText(TOUCH?'Тапай по экрану, когда нота в кружке':'Пробел или клик, когда нота в кружке',W/2,H-PX(20),15,'#fff4dc');
     S.fb.forEach((f,i)=>mText(f.t,tx,by-PX(14)-i*PX(18),16,f.c));}});}
 
@@ -1190,39 +1189,38 @@ async function partAria(){const nb=G.chars.leva;
 async function partBravo(){const nb=G.chars.leva,ad=G.chars.malika;G.lock++;
   sfx('win');fxFlash('#fff1c4',.5);for(let i=0;i<10;i++){fxText(['Браво!','👏','Бис!','👏','💐'][i%5],nb.x-220+i*48,nb.y-200-(i%3)*26,'#ffd166',i%5===0?26:22);await wait(120);}
   caption('Зал встаёт. Аплодисменты не стихают.',2600);await wait(2400);
-  await closeUp([[AD3,TH,'','Ну всё. Иду. С букетом. Прямо на сцену. Айданка, ты сумасшедшая.',{bg:'#ffe0ec',fx:'sweat'}]]);
+  await closeUp([[AD3,TH,'','Ну всё. Иду. С букетом. Прямо на сцену. Надо собрать шоколад.',{bg:'#ffe0ec',fx:'sweat'}]]);
   await fade(1,600);ad.x=P().give[0];ad.y=P().give[1];ad.dir='west';nb.dir='east';camTo((nb.x+ad.x)/2,nb.y-80,1.7);await fade(0,600);
   for(let i=0;i<14;i++)G.particles.push({x:ad.x-30+rnd(-20,20),y:ad.y-90,vx:rnd(-40,40),vy:rnd(-80,-30),life:1.8,s:4,c:pick(['#ffffff','#fff4dc','#e8f5e0']),g:30});
   fxText('💐',(nb.x+ad.x)/2,nb.y-130,'#fff',30);sfx('pick');await wait(600);
-  await closeUp([[AD3,MN,'happy','Держи. Белые розы. Ты был… ну… нормально.',{bg:'#ffe0ec'}],
-    [NB3,LN,'','Нормально?',{bg:'#e0ecff'}]]);
-  const k=await choose(MN,'Что ответить?',['Ладно. Ты был потрясающий, Жани','Петуха почти не было 😏']);
+  await closeUp([[AD3,MN,'happy','…',{bg:'#ffe0ec'}],
+    [NB3,LN,'happy','ОООО КАЛАЙСЫН',{bg:'#e0ecff'}]]);
+  const k=await choose(MN,'… (шоколад во рту был огромный)',['Ты был потрясающий 😍','Петуха почти не было 😏']);
   if(k===1)await closeUp([[NB3,LN,'happy','Ха! Сказала та, что снимала на телефон каждую ноту.',{bg:'#e0ecff'}],[AD3,MN,'happy','Я? Не было такого. Ладно. Ты был потрясающий.',{bg:'#ffe0ec'}]]);
-  await closeUp([[NB3,LN,'happy','Ты правда пришла, Ботам.',{bg:'#e0ecff'}]]);
+  await closeUp([[NB3,LN,'happy','спасибо что пришла 💗',{bg:'#e0ecff'}]]);
   caption('Он смотрел на неё так, как не смотрел ни на один зал.',3000);whearts((nb.x+ad.x)/2,nb.y-60,14);await wait(2800);
-  await closeUp([[AD3,TH,'','Почему он так смотрит… У меня сейчас розы из рук выпадут.',{bg:'#ffe0ec'}],
-    [NB3,LN,'','Подождёшь меня у входа? Я быстро. Честно.',{bg:'#e0ecff'}]]);
+  await closeUp([[AD3,TH,'','ээээээ че он так смотрит, хочет меня 10000%',{bg:'#ffe0ec'}],
+    [NB3,LN,'','Подождёшь меня? Я быстро. Честно.',{bg:'#e0ecff'}]]);
   await fade(1,900);G.lock=Math.max(0,G.lock-1);setTimeout(partStreet,0);}
 
 // сцена 4: улица у театра, снег
 function enterStreet(){const {lv:nb,m:ad}=enter('an_street','door','wait','leva',NB3);ad.spr=AD3;ad.dir='north';nb.dir='south';G.follower=null;lightStreet();W3.snow=1;return {nb,ad};}
 async function partStreet(){const {nb,ad}=enterStreet();G.lock++;music('love');camTo(672,420,1.15);await fade(0,900);
   caption('После спектакля. На Алматы падает снег.',2800);await wait(2600);
-  await closeUp([[AD3,TH,'','Быстро, говорит. Честно, говорит. Уже сорок минут прошло.',{bg:'#ece3ff'}]]);
+  await closeUp([[AD3,TH,'','Ладно, покурю айкос, получается',{bg:'#ece3ff'}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(nb,ad.x+80,ad.y,'Спустись к Айданке',40);
   G.lock++;face(nb,ad);face(ad,nb);camTo((nb.x+ad.x)/2,ad.y-90,1.6);
   await closeUp([[NB3,LN,'','Замёрзла? Прости, грим смывал. Он очень стойкий.',{bg:'#e0ecff'}],
-    [AD3,MN,'angry','Сорок минут, Жани. Сорок.',{bg:'#ffe0ec',fx:'anger'}]]);
+    [AD3,MN,'angry','э кайда журсин еееемае',{bg:'#ffe0ec',fx:'anger'}]]);
   fxText('👊',ad.x,ad.y-150,'#fff',30);boing();await wait(250);fxShake(.35);nb.y-=10;fxText('!!',nb.x,nb.y-160,'#ff6b6b',26);
   await closeUp([[NB3,LN,'','Ай! Не бей! Я солист, мне лицо нужно для афиш!',{bg:'#e0ecff',fx:'sweat'}],
-    [AD3,MN,'happy','Да я же не по-настоящему. Ладно, живи 😌',{bg:'#ffe0ec'}],
-    [NB3,TH,'','Каждый раз ведусь. Каждый.',{bg:'#e0ecff'}]]);
+    [AD3,MN,'happy','Да ладно жыламаш',{bg:'#ffe0ec'}]]);
   for(;;){const k=await choose(LN,'Снег, вечер, она рядом…',['Протянуть ей руку','Сунуть руки в карманы — холодно же']);
-    if(k===0)break;await gameOver('Ты сунул руки в карманы. Айданка ушла пить чай с баритоном из хора. Он, между прочим, руку протянул.');}
+    if(k===0)break;await gameOver('Ты сунул руки в карманы. Айданка ушла пить чай с артистом балета. Он, между прочим, руку протянул.');}
   sfx('pick');caption('Он протянул ей руку. Она улыбнулась — и взяла.',3000);whearts((nb.x+ad.x)/2,ad.y-70,10);await wait(2800);
   await closeUp([[AD3,MN,'happy','Ну что, оперный певец, куда ведёшь?',{bg:'#ffe0ec'}],
-    [NB3,LN,'happy','Туда, где есть карбонара. И, может быть, беш.',{bg:'#e0ecff'}]]);
+    [NB3,LN,'happy','Пойдем курить кальян.',{bg:'#e0ecff'}]]);
   G.follower=ad;camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(nb,P().exit[0],P().exit[1],'Веди Айданку в кафе',45);
   G.lock++;await fade(1,900);G.lock=Math.max(0,G.lock-1);setTimeout(partCafe,0);}
@@ -1234,23 +1232,15 @@ async function partCafe(){const {nb,ad}=enterCafe();G.lock++;camTo(672,520,1.1);
   G.lock=Math.max(0,G.lock-1);
   await freeWalk(nb,P().nbT[0],P().nbT[1],'Пройдите к столику',40);
   G.lock++;G.follower=null;await walkTo(ad,P().adT[0],P().adT[1],80);nb.dir='west';ad.dir='east';camTo(672,480,1.5);
-  await closeUp([[NB3,LN,'','Карбонара с беконом. Как я и говорил.',{bg:'#e0ecff'}],
-    [AD3,MN,'','А у меня беш. Как я и говорила.',{bg:'#ffe0ec'}],
-    [NB3,LN,'','Мы же договорились: у нас не про еду.',{bg:'#e0ecff'}],
-    [AD3,MN,'','А про что тогда?',{bg:'#ffe0ec'}],
-    [NB3,LN,'','Про то, что я тебя в музыкалке не заметил. Самая большая ошибка в моей жизни.',{bg:'#e0ecff'}],
-    [AD3,MN,'happy','Ну, вторую не совершай 😌',{bg:'#ffe0ec'}]]);
+  await closeUp([[NB3,LN,'','Как же я не заметил тебя в байсе? Самая большая ошибка в моей жизни.',{bg:'#e0ecff'}],
+    [AD3,MN,'happy','Согласна, я же смотрящий Байсы, Мен Байсаны устап тургам братишка',{bg:'#ffe0ec'}]]);
   whearts(672,420,10);
   const k=await choose(LN,'Десерт?',['Один чизкейк на двоих','Каждому по своему']);
-  if(k===1)await closeUp([[AD3,MN,'happy','Каждому свой — и я всё равно съем половину твоего. Ты же знаешь.',{bg:'#ffe0ec'}],[NB3,LN,'happy','Знаю. Поэтому и взял большой.',{bg:'#e0ecff'}]]);
-  else await closeUp([[AD3,MN,'happy','Только чур, последний кусочек мой.',{bg:'#ffe0ec'}],[NB3,LN,'happy','Он и так был твой.',{bg:'#e0ecff'}]]);
-  await closeUp([[NB3,LN,'','Спой что-нибудь, говоришь? Здесь? При официанте?',{bg:'#e0ecff',fx:'sweat'}],
-    [AD3,MN,'happy','Ты же солист. Мне лицо твоё для афиш, а голос — для меня.',{bg:'#ffe0ec'}]]);
-  sfx('pick');fxText('♪ ♫ ♪',nb.x,nb.y-170,'#fff1c4',26);await wait(900);
+  await closeUp([[AD3,MN,'happy','не, я сладкое не ем, только если твою попку.',{bg:'#ffe0ec'}],[NB3,LN,'happy','😂😂',{bg:'#e0ecff'}]]);
   caption('Они смеялись до глубокой ночи.',2800);await wait(2600);
   caption('Официант трижды спросил, будут ли они что-то ещё. И трижды сдался.',3200);whearts(672,440,14);await wait(3000);
   await fade(1,900);
-  await letter(['Он пел для всего зала,','а смотрел только на меня.','А потом мы смеялись до глубокой ночи ☺️'],'💌 АЙДАНКА','','Дальше');
+  await letter(['Он пел для всего зала,','но думал обо мне, даже во время выступления.','А потом мы смеялись до глубокой ночи ☺️'],'💌 АЙДАНКА','','Дальше');
   await chapterEnd(3,'Глава 3','Театр Абая');}
 
 boot(ch3,{ch3,partHall,partAria,partBravo,partStreet,partCafe,ariaGame},s=>{
