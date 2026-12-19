@@ -1199,8 +1199,8 @@ async function partDishes(){const is=G.chars.leva,ng=G.chars.malika;
 // сцена 3: вечер вдвоём
 async function partNight(){const {is,ng}=enterFlat();is.x=P().rug[0]-40;is.y=P().rug[1];ng.x=is.x+65;ng.y=is.y;face(is,ng);face(ng,is);G.lock++;camTo(is.x+30,is.y-90,1.8);await fade(0,900);
   await say(NGN,'Устала… Но это лучший день. Наш первый праздник в нашем доме.');
-  await say(ISN,'Нигара, помнишь, как ты меня в Технодоме не узнала?');
-  await say(NGN,'Ты будешь мне это до старости вспоминать?');
+  await say(ISN,'Нигара, помнишь наш первый обед в Технодоме? Кофе с сахаром, без молока.');
+  await say(NGN,'Ты будешь мне этот кофе до старости вспоминать?');
   await say(ISN,'До старости — обязательно. Я как раз хотел поговорить про «до старости»…');
   await say(NGN,'Что?');
   await say(ISN,'…Потом. Всему своё время.');
