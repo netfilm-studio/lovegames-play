@@ -1035,6 +1035,7 @@ async function phoneChat(title,clock,msgs){const p=phEl();G.lock++;sfx('blip2');
 function phTap(p){return new Promise(r=>{if(BOT)return setTimeout(r,350);const go=e=>{e.preventDefault();e.stopPropagation();p.removeEventListener('pointerdown',go);removeEventListener('keydown',kd,true);r();};
   const kd=e=>{if([' ','Enter'].includes(e.key)){e.stopImmediatePropagation();go(e);}};setTimeout(()=>{p.addEventListener('pointerdown',go);addEventListener('keydown',kd,true);},250);});}
 
+window.NEXT_CH='../leva-malika-ch5-b7e21d/index.html';
 // ===== Лёва и Малика — Глава 4: Первая встреча спустя год =====
 
 // ---------- герои главы 4 ----------
