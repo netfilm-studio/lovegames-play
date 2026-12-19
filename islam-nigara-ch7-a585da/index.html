@@ -1151,7 +1151,7 @@ async function partBeach(){const {is,ng}=enterBeach();G.lock++;music('love');cam
   await say(NGN,'Ислам, давай сфотографируемся на закате! Пока солнце не село!');
   await say(ISN,'Главное — поймать момент. Я профессионал.');
   await say(NGN,'Ты в прошлый раз снял меня с закрытыми глазами, половиной головы и чайкой.');
-  await say(ISN,'Это было искусство.');
+  await say(ISN,'Вот это было искусство.');
   G.lock=Math.max(0,G.lock-1);
   await freeWalk(is,P().photo[0],P().photo[1],'Встаньте у воды для фото',50);
   G.lock++;await comeTo(ng,is);is.dir='north';ng.dir='north';G.lock=Math.max(0,G.lock-1);setTimeout(partPhoto,0);}
@@ -1182,7 +1182,7 @@ async function partPhoto(){const is=G.chars.leva,ng=G.chars.malika;
   for(;;){const r=await photoGame();if(r&&!r.fail)break;
     await gameOver('Три кадра — три провала: закрытые глаза, чайка и чей-то палец. А солнце уже село. Нигара объявила, что фотографом в семье теперь будет она. Пожизненно.');}
   G.lock++;ng.x=is.x+65;ng.y=is.y;camTo((is.x+ng.x)/2,is.y-90,1.7);face(is,ng);face(ng,is);
-  await say(NGN,'Покажи! …Ислам. Это лучшие фото в моей жизни.');
+  await say(NGN,'Покажи! …Ислам. Да это лучшие фото в моей жизни.');
   await say(ISN,'Я же говорил — профессионал.');
   await fade(1,700);setTimeout(partSunset,0);G.lock=Math.max(0,G.lock-1);}
 
