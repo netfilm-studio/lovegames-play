@@ -95,11 +95,11 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
 <div id="lb"><img alt=""><div></div></div>
 <script>
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-for(const i of [1,2,3,4])if(LS('an_done_'+i))document.getElementById('ok'+i).style.display='block';
+for(const i of [1,2,3,4])if(LS('an_done_'+i)||LS('rn_done_'+i))document.getElementById('ok'+i).style.display='block';
 const PH=[["bg_an_school", "Музыкалка им. Байсеитовой 🎻", 1], ["bg_an_home", "Переписка до трёх ночи 📱", 2], ["bg_an_stage", "Ария Жани 🎭", 3], ["bg_an_street", "Снег у театра ❄️", 3], ["bg_an_cafe", "Кафе до глубокой ночи ☕", 3], ["bg_an_wed", "Свадьба Думана и Алуа 💍", 4]];
 const gal=document.getElementById('gal'),lb=document.getElementById('lb');let got=0;
 for(const [k,cap,ch] of PH){const d=document.createElement('div');
- if(LS('an_done_'+ch)){got++;d.className='ph';d.innerHTML=`<img src="p/${k}.jpg" alt="" loading="lazy"><div class="c"></div>`;d.querySelector('.c').textContent=cap;
+ if(LS('an_done_'+ch)||LS('rn_done_'+ch)){got++;d.className='ph';d.innerHTML=`<img src="p/${k}.jpg" alt="" loading="lazy"><div class="c"></div>`;d.querySelector('.c').textContent=cap;
   d.onclick=()=>{lb.querySelector('img').src='p/'+k+'.jpg';lb.querySelector('div').textContent=cap;lb.style.display='flex';};}
  else{d.className='ph lock';d.innerHTML=`<div class="q">?</div><div class="c">Глава ${ch}</div>`;}
  gal.appendChild(d);}
