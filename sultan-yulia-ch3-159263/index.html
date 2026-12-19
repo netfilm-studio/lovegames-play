@@ -220,7 +220,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#120c14';ctx.fill
   drawWater(S);
   // персонаж СБОКУ от предмета (ноги вне его ширины) рисуется поверх — передний слой не «режет» его
   const list=[];for(const c of Object.values(G.chars)){let y=c.y;for(const f of S.fg){const fw=f.img?f.img.width:0;if(!f.solid&&c.y<f.base&&c.y>f.y&&(c.x<f.x||c.x>f.x+fw)&&c.x>f.x-60&&c.x<f.x+fw+60)y=Math.max(y,f.base+.1);}if(c.sortY!=null)y=c.sortY;list.push({y,f:()=>drawChar(c)});if(c.legs)list.push({y:c.legs.sort,f:()=>drawLegs(c)});}
-  for(const f of S.fg)list.push({y:f.base,f:()=>{let a=1;for(const c of Object.values(G.chars))if(!f.solid&&c.visible&&c.y<f.base&&c.x>f.x&&c.x<f.x+f.img.width&&c.y>f.y)a=.55;ctx.globalAlpha=a;ctx.drawImage(f.img,f.x,f.y);ctx.globalAlpha=1;}});
+  for(const f of S.fg)list.push({y:f.base,f:()=>{let a=1;for(const c of Object.values(G.chars))if(!f.solid&&c.visible&&!c.sit&&c.y<f.base&&c.x>f.x&&c.x<f.x+f.img.width&&c.y>f.y)a=.55;ctx.globalAlpha=a;ctx.drawImage(f.img,f.x,f.y);ctx.globalAlpha=1;}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
   // искорки на предметах, которые можно подобрать
   for(const h of G.hots)if(h.spark&&h.cond()){const s=(G.t*2+h.x)%2;if(s<1.2){ctx.fillStyle=`rgba(255,244,200,${1-s/1.2})`;const sx=h.x,sy=h.y-14;ctx.fillRect(sx-1,sy-6,2,12);ctx.fillRect(sx-6,sy-1,12,2);}ctx.fillStyle='rgba(255,209,102,.5)';ctx.fillRect(h.x-2,h.y-2,4,4);}
@@ -1150,20 +1150,20 @@ function startGuard(){if(Date.now()-(window.__chOn||0)<4000)return false;window.
 const PM=window.POSEMETA||{};
 async function playPose(c,key,fps=8,k=1){const m=PM[key];if(!m)return;c.pose={key,f:0,k};for(let i=0;i<m.n;i++){c.pose.f=i;await wait(1000/fps);}c.pose.sway=1;}
 // телефонная переписка поверх экрана
-(()=>{const st=document.createElement('style');st.textContent=`#phn{position:absolute;right:4%;top:50%;transform:translate(0,-50%) scale(.9);opacity:0;z-index:22;width:min(300px,42vw);height:min(520px,86vh);background:#1c1424;border-radius:28px;padding:12px;box-shadow:0 10px 0 #0007;transition:all .35s;display:flex;flex-direction:column;font:600 14px/1.3 'Pixelify Sans',sans-serif}
-#phn.on{opacity:1;transform:translate(0,-50%) scale(1)}#phn .hd{color:#fff4dc;text-align:center;padding:4px 0 8px;border-bottom:1px solid #fff2;font-size:15px}
+(()=>{const st=document.createElement('style');st.textContent=`#phn{position:absolute;right:4%;top:10px;transform:scale(.9);transform-origin:top right;opacity:0;z-index:22;width:min(300px,42vw);height:min(520px,calc(100% - 210px));background:#1c1424;border-radius:28px;padding:12px;box-shadow:0 10px 0 #0007;transition:all .35s;display:flex;flex-direction:column;font:600 14px/1.3 'Pixelify Sans',sans-serif}
+#phn.on{opacity:1;transform:none}#phn .hd{color:#fff4dc;text-align:center;padding:4px 0 8px;border-bottom:1px solid #fff2;font-size:15px}
 #phn .ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px}
 #phn .m{max-width:80%;padding:7px 10px;border-radius:14px;color:#2a1626;background:#fff4dc;align-self:flex-start;animation:pin .25s}
 #phn .m.me{align-self:flex-end;background:#f9a8d4}#phn .m.sys{align-self:center;background:transparent;color:#fff9;font-size:12px}
 @keyframes pin{from{transform:scale(.6);opacity:0}}
 @media (max-height:520px){#phn{top:6px;right:62px;transform:scale(.9);height:calc(50% - 12px);width:min(260px,38vw);border-radius:18px;padding:8px;font-size:12px}#phn.on{transform:none}#phn .hd{font-size:13px;padding:2px 0 5px}#phn .m{padding:5px 8px}}`;document.head.appendChild(st);})();
-async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
+async function phoneChat(title,msgs){G.lock++;dlg.style.zIndex=30;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
   p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
   for(const m of msgs){if(m.opts){const k=BOT?0:await choose(SUL,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');
       if(o[1]){await wait(BOT?300:900);const r=document.createElement('div');r.className='m';r.textContent=o[1];box.appendChild(r);sfx('pick');}await wait(BOT?300:900);continue;}
     const e=document.createElement('div');e.className='m'+(m.me?' me':'')+(m.sys?' sys':'');e.textContent=m.t||m.sys||'';box.appendChild(e);sfx(m.me?'blip':'pick');
     while(box.children.length>7)box.firstChild.remove();await wait(BOT?350:(m.ms||Math.min(2600,700+(m.t||m.sys||'').length*35)));}
-  await wait(BOT?300:700);p.classList.remove('on');await wait(400);G.lock=Math.max(0,G.lock-1);}
+  await wait(BOT?300:700);p.classList.remove('on');await wait(400);dlg.style.zIndex='';G.lock=Math.max(0,G.lock-1);}
 const delay=ms=>wait(BOT?Math.min(ms,400):ms);
 
 // позиции героев под позу пары (из стартового кадра 128 px: Султан слева, Юля справа)
@@ -1243,7 +1243,7 @@ LT.sy_hall=()=>LUX.set({mode:'interior',lights:[{kind:'window',x:455,y:190,w:360
   {kind:'lamp',x:1290,y:115,r:170,c:'#e9d5ff',core:10,flick:.25,fx:1150,fy:560,fr:200,fry:60},{kind:'lamp',x:425,y:330,r:90,c:'#ffb35c',core:5,flick:.2}]});
 function hallSet(){enterSc('sy_hall');const {su,yu}=heroes('start',[1070,700],'north','north');
   npcs([['papa','papa','Папа Юли',[425,374],'south'],['teta','teta','Тётя',[245,374],'south'],['dyadya','dyadya','Дядя',[610,374],'south'],['sis','sis','Сестрёнка',[700,374],'south'],
-    ['boy1','boy1','Ребята',[600,700],'east'],['boy2','boy2','Ребята',[1010,700],'west']]);camSnap();return {su,yu};}
+    ['boy1','boy1','Ребята',[250,720],'east'],['boy2','boy2','Ребята',[1250,720],'west']]);const SEAT={teta:186,papa:280,dyadya:507,sis:600};for(const k in SEAT){const c=G.chars[k];if(c){c.x=SEAT[k];c.y=480;c.clipY=378;c.sit=1;c.path=null;}}camSnap();return {su,yu};}
 async function ch3(){if(!startGuard())return;music(null);G.lock++;await fade(1,10);
   await titleCard('Глава 3','День рождения папы',3000);
   await letter(['У Юлиного папы — день рождения.','Вся родня в сборе.','И сегодня Юля впервые знакомит Султана со всеми 😳'],'📜 ПРЕДИСЛОВИЕ','','Начать');
