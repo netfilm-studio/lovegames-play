@@ -1102,7 +1102,7 @@ async function psa(){let e=$('#psa');if(!e){e=document.createElement('div');e.id
 // тап по окну диалога / карточке портрета тоже листает текст (телефон)
 (()=>{const go=e=>{if(G.dlgNext){e.preventDefault();G.dlgNext();}};for(const id of ['dlg','cu']){const el=document.getElementById(id);if(el)el.addEventListener('pointerdown',go);}})();
 
-const LN='Алишер',MN='Милана',AS='alisher',MS='milana';
+const LN='Алишер',MN='Милана',AS=Object.keys(A.spr).find(k=>/^alisher\d/.test(k))||'alisher',MS=Object.keys(A.spr).find(k=>/^milana\d/.test(k))||'milana';
 if(typeof FACE!=='undefined'){for(const k of ['alisher','alisher4','alisher5','alisher6'])FACE[k]={crop:[64,33,64,52]};for(const k of ['milana','milana4','milana5','milana6'])FACE[k]={crop:[64,34,64,52]};}
 const P=()=>G.scene.pts;
 const alC=()=>G.chars.al,miC=()=>G.chars.mi;
@@ -1194,6 +1194,45 @@ function photoGame({need=5,tries=8}={}){return mini({state:{fx:.1,fv:.42,tx:.5,t
     mText(`Кадров: ${S.shots} / ${need}   Плёнки: ${S.left}`,W/2,H-PX(16),18,'#fde68a');if(S.mt>0)mText(S.msg,W/2,H*.2,28,'#86efac');
     if(S.end)mText(S.shots>=need?'Фотограф в восторге! 📸':'Плёнка кончилась… ещё раз!',W/2,H*.85,26,S.shots>=need?'#86efac':'#fca5a5');ctx.textAlign='left';}});}
 async function untilWin(fn,again){for(;;){const r=await fn();if(r==='win')return;await say(MN,again);}}
+
+// ---------- мини-игра: танцевальный баттл прямо в сцене (стрелки ← ↑ → ↓, ошибка = Милана спотыкается) ----------
+function danceBattle({title='Танцуем! 💃',n=16,bpm=96,need=12,lives=3,balloon=false,mx,my}={}){
+  const mi=miC(),al=alC();if(mx!=null){mi.x=mx;mi.y=my;al.x=mx+95;al.y=my;}mi.dir='south';al.dir='south';mi.moving=al.moving=false;
+  const cx=(mi.x+al.x)/2,cy=mi.y-70;G.cam.tx=cx;G.cam.ty=cy;const zz=G.scene.cs>1?1.25:1.9;G.cam.tz=zz;G.cam.x=cx;G.cam.y=cy;G.cam.z=zz;
+  const D=['left','up','right','down'],AR={left:'←',up:'↑',right:'→',down:'↓'},CO={left:'#f472b6',up:'#60a5fa',right:'#facc15',down:'#4ade80'};
+  const sp=60/bpm*2,notes=[];let t=2.2,last='';for(let i=0;i<n;i++){let d;do{d=D[Math.floor(Math.random()*4)];}while(d===last&&Math.random()<.7);last=d;notes.push({t,d,res:null});t+=sp*(i%4===3?1.5:1);}
+  al.anim={name:'dance_a',t:0,fps:9,loop:true};
+  const tri=(x,y,s,d,c)=>{const a={up:-Math.PI/2,down:Math.PI/2,left:Math.PI,right:0}[d];ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=c;ctx.strokeStyle='#2a1626';ctx.lineWidth=PX(2);ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.6,-s*.8);ctx.lineTo(-s*.6,s*.8);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore();};
+  const act=(c,name,fps)=>{c.anim={name,t:0,fps,loop:false};};
+  return mini({state:{notes,hit:0,lives,combo:0,fx:[],btns:null,pr:{},end:0},
+  upd(dt,S){for(const c of [mi,al])if(c.anim){c.anim.t+=dt;if(!c.anim.loop&&c.anim.t*c.anim.fps>=9)c.anim=null;}
+    for(const k in S.pr)S.pr[k]=Math.max(0,S.pr[k]-dt);for(const f of S.fx)f.a-=dt*1.2;S.fx=S.fx.filter(f=>f.a>0);
+    if(S.end){S.et+=dt;if(S.et>2.2){S.done=S.win?'win':'lose';}return;}
+    const cur=S.notes.find(q=>q.res===null);let inp=null;
+    for(const tp of S.taps){if(typeof tp==='string'&&D.includes(tp))inp=tp;else if(typeof tp==='object'&&S.btns){for(const b of S.btns)if(Math.hypot(tp.x-b.x,tp.y-b.y)<b.r*1.25)inp=b.d;}}
+    if(BOT&&cur&&!cur.bt&&Math.abs(S.t-cur.t)<.04){cur.bt=1;inp=cur.d;}
+    const bad=(q,why)=>{q.res='x';S.lives--;S.combo=0;act(mi,'dance_f',11);sfx('hit');S.fx.push({t:why,a:1,c:'#fca5a5'});fxText('😂',al.x+10,al.y-125*(G.scene.cs||1)-14,'#fff',26);
+      if(S.lives<=0){S.end=1;S.et=0;S.win=0;}};
+    if(inp){S.pr[inp]=.18;if(cur&&Math.abs(S.t-cur.t)<.34){if(inp===cur.d){cur.res='ok';S.hit++;S.combo++;const pf=Math.abs(S.t-cur.t)<.13;
+        act(mi,(cur.d==='up'||cur.d==='down')?'dance_a':'dance_b',15);sfx('pick');S.fx.push({t:pf?'Идеально! 💙':'Хорошо!',a:1,c:'#86efac'});if(S.combo%4===0){whearts(mi.x+40,mi.y-60,5);S.fx.push({t:`Комбо ×${S.combo} 🔥`,a:1.2,c:'#fde68a'});}}
+      else bad(cur,'Не та стрелка! 💥');}}
+    for(const q of S.notes)if(q.res===null&&S.t>q.t+.34&&!S.end)bad(q,'Ой! Мимо 💥');
+    if(!S.end&&S.notes.every(q=>q.res!==null)){S.end=1;S.et=0;S.win=S.hit>=need;sfx(S.win?'win':'hit');if(S.win){act(mi,'dance_a',10);whearts(mi.x+40,mi.y-60,12);}}},
+  draw(W,H,S){const k=Z*DPR,SX=x=>(x-G.cam.vx)*k,SY=y=>(y-G.cam.vy)*k;
+    if(balloon){const bx=SX(mi.x+34),by=SY(mi.y-158)+Math.sin(G.t*2.4)*k*3;ctx.strokeStyle='#e5e7eb';ctx.lineWidth=Math.max(1,k*.8);ctx.beginPath();ctx.moveTo(SX(mi.x+26),SY(mi.y-82));ctx.quadraticCurveTo(bx+k*6,by+k*30,bx,by+k*13);ctx.stroke();
+      ctx.fillStyle='#3b82f6';ctx.beginPath();ctx.ellipse(bx,by,k*10,k*13,0,0,7);ctx.fill();ctx.fillStyle='#bfdbfe';ctx.beginPath();ctx.ellipse(bx-k*3.5,by-k*5,k*2.5,k*4,-.5,0,7);ctx.fill();}
+    const tx=W*.08,tw=W*.84,ty=PX(46),th=PX(52),x0=tx+PX(44),spd=W*.3;
+    ctx.fillStyle='#120a22b8';ctx.fillRect(tx,ty,tw,th);ctx.strokeStyle='#fff4dc';ctx.lineWidth=PX(3);ctx.strokeRect(x0-PX(24),ty+PX(2),PX(48),th-PX(4));
+    for(const q of S.notes){if(q.res==='ok')continue;const x=x0+(q.t-S.t)*spd;if(x<tx||x>tx+tw-PX(20))continue;ctx.globalAlpha=q.res==='x'?.3:1;
+      ctx.fillStyle=CO[q.d];ctx.fillRect(x-PX(20),ty+PX(6),PX(40),th-PX(12));tri(x,ty+th/2,PX(13),q.d,'#fff');ctx.globalAlpha=1;}
+    mText(title,W/2,PX(30),18);mText(`Движений: ${S.hit} / ${need}`,tx,ty+th+PX(22),15,'#fde68a','left');
+    mText('❤️'.repeat(Math.max(0,S.lives))+'🖤'.repeat(lives-Math.max(0,S.lives)),tx+tw,ty+th+PX(22),15,'#fff','right');
+    const r=Math.min(PX(30),H*.075),bx=W-r*3.4,by=H-r*3.3,P={up:[0,-1.15],down:[0,1.15],left:[-1.15,0],right:[1.15,0]};S.btns=[];
+    for(const d of D){const x=bx+P[d][0]*r*1.7,y=by+P[d][1]*r*1.7;S.btns.push({d,x,y,r});ctx.fillStyle=S.pr[d]>0?CO[d]:'#2a1626aa';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+      ctx.strokeStyle=CO[d];ctx.lineWidth=PX(3);ctx.stroke();tri(x,y,r*.5,d,S.pr[d]>0?'#fff':CO[d]);}
+    mText('Жми такую же стрелку, когда она в рамке',tx,H-PX(14),13,'#e9d5ff','left');
+    S.fx.forEach((f,i)=>{ctx.globalAlpha=Math.min(1,f.a);mText(f.t,SX(mi.x),SY(mi.y-125*(G.scene.cs||1)-14)-i*PX(22)-(1-f.a)*PX(20),20,f.c);ctx.globalAlpha=1;});
+    if(S.end)mText(S.win?'Улёт! Вот это танец! 🎉':'Сбились с ритма… ещё раз!',W/2,H*.42,28,S.win?'#86efac':'#fca5a5');}}).then(r=>{mi.anim=null;al.anim=null;return r;});}
 
 // ---------- Алишер & Милана · Глава 6: Парк Кирова (играем за Милану) ----------
 const PARK_LAMPS=[[143,545],[1200,545],[512,405],[830,405]];
