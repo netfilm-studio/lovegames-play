@@ -1152,20 +1152,23 @@ function startGuard(){if(Date.now()-(window.__chOn||0)<4000)return false;window.
 const PM=window.POSEMETA||{};
 async function playPose(c,key,fps=8,k=1){const m=PM[key];if(!m)return;c.pose={key,f:0,k};for(let i=0;i<m.n;i++){c.pose.f=i;await wait(1000/fps);}c.pose.sway=1;}
 // телефонная переписка поверх экрана
-(()=>{const st=document.createElement('style');st.textContent=`#phn{position:absolute;right:4%;top:50%;transform:translate(0,-50%) scale(.9);opacity:0;z-index:22;width:min(300px,42vw);height:min(520px,86vh);background:#1c1424;border-radius:28px;padding:12px;box-shadow:0 10px 0 #0007;transition:all .35s;display:flex;flex-direction:column;font:600 14px/1.3 'Pixelify Sans',sans-serif}
-#phn.on{opacity:1;transform:translate(0,-50%) scale(1)}#phn .hd{color:#fff4dc;text-align:center;padding:4px 0 8px;border-bottom:1px solid #fff2;font-size:15px}
+(()=>{const st=document.createElement('style');st.textContent=`#phn{position:absolute;right:12px;top:12px;transform:scale(.9);opacity:0;z-index:22;width:min(250px,30vw);height:min(420px,62vh);background:#1c1424;border-radius:28px;padding:12px;box-shadow:0 10px 0 #0007;transition:all .35s;display:flex;flex-direction:column;font:600 14px/1.3 'Pixelify Sans',sans-serif}
+#phn.on{opacity:1;transform:none}#phn .hd{color:#fff4dc;text-align:center;padding:4px 0 8px;border-bottom:1px solid #fff2;font-size:15px}
 #phn .ms{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px}
 #phn .m{max-width:80%;padding:7px 10px;border-radius:14px;color:#2a1626;background:#fff4dc;align-self:flex-start;animation:pin .25s}
 #phn .m.me{align-self:flex-end;background:#f9a8d4}#phn .m.sys{align-self:center;background:transparent;color:#fff9;font-size:12px}
 @keyframes pin{from{transform:scale(.6);opacity:0}}
-@media (max-height:520px){#phn{top:6px;right:62px;transform:scale(.9);height:calc(50% - 12px);width:min(260px,38vw);border-radius:18px;padding:8px;font-size:12px}#phn.on{transform:none}#phn .hd{font-size:13px;padding:2px 0 5px}#phn .m{padding:5px 8px}}`;document.head.appendChild(st);})();
+@media (max-height:520px){#phn{top:6px;right:58px;height:min(300px,62vh);width:min(210px,28vw);border-radius:16px;padding:7px;font-size:12px}#phn .hd{font-size:12px;padding:2px 0 4px}#phn .m{padding:4px 8px;max-width:88%}}`;document.head.appendChild(st);})();
 async function phoneChat(title,msgs){G.lock++;let p=$('#phn');if(!p){p=document.createElement('div');p.id='phn';($('#screen')||document.body).appendChild(p);}
-  p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');await wait(30);p.classList.add('on');await wait(400);
-  for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);sfx('blip');
-      if(o[1]){await wait(BOT?300:900);const r=document.createElement('div');r.className='m';r.textContent=o[1];box.appendChild(r);sfx('pick');}await wait(BOT?300:900);continue;}
+  p.innerHTML=`<div class="hd">💬 ${title}</div><div class="ms"></div>`;const box=p.querySelector('.ms');const D=$('#dlg');if(D)D.style.zIndex=30;
+  const trim=()=>{let h=0;for(const c of box.children)h+=c.offsetHeight+6;while(box.children.length>1&&h>box.clientHeight){h-=box.firstChild.offsetHeight+6;box.firstChild.remove();}};
+  const fit=()=>{const pr=p.parentElement.getBoundingClientRect();let lim=pr.height-p.offsetTop-8;if(D&&D.offsetParent&&getComputedStyle(D).opacity!=='0'&&D.getBoundingClientRect().height>4){lim=Math.min(lim,D.getBoundingClientRect().top-pr.top-p.offsetTop-8);}p.style.maxHeight=Math.max(120,lim)+'px';trim();};
+  const fiv=setInterval(fit,120);fit();await wait(30);p.classList.add('on');await wait(400);
+  for(const m of msgs){if(m.opts){const k=BOT?0:await choose(RN,m.q||'(Ответить:)',m.opts.map(o=>o[0]));const o=m.opts[k];const e=document.createElement('div');e.className='m me';e.textContent=o[0];box.appendChild(e);trim();sfx('blip');
+      if(o[1]){await wait(BOT?300:900);const r=document.createElement('div');r.className='m';r.textContent=o[1];box.appendChild(r);trim();sfx('pick');}await wait(BOT?300:900);continue;}
     const e=document.createElement('div');e.className='m'+(m.me?' me':'')+(m.sys?' sys':'');const tt=m.t||m.sys||'';e.textContent=tt;box.appendChild(e);sfx(m.me?'blip':'pick');
-    while(box.children.length>7)box.firstChild.remove();await wait(BOT?350:(m.ms||Math.min(2600,700+tt.length*35)));}
-  await wait(BOT?300:700);p.classList.remove('on');await wait(400);G.lock=Math.max(0,G.lock-1);}
+    trim();await wait(BOT?350:(m.ms||Math.min(2600,700+tt.length*35)));}
+  await wait(BOT?300:700);p.classList.remove('on');await wait(400);clearInterval(fiv);p.style.maxHeight='';if(D)D.style.zIndex='';G.lock=Math.max(0,G.lock-1);}
 const delay=ms=>wait(BOT?Math.min(ms,400):ms);
 
 // позиции героев под позу пары (из стартового кадра 128 px)
