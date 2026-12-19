@@ -1102,7 +1102,6 @@ async function psa(){let e=$('#psa');if(!e){e=document.createElement('div');e.id
 // тап по окну диалога / карточке портрета тоже листает текст (телефон)
 (()=>{const go=e=>{if(G.dlgNext){e.preventDefault();G.dlgNext();}};for(const id of ['dlg','cu']){const el=document.getElementById(id);if(el)el.addEventListener('pointerdown',go);}})();
 
-window.NEXT_CH='https://netfilm-studio.github.io/lovegames-play/alisher-milana-ch5-e62e9b/';
 const LN='Алишер',MN='Милана',AS='alisher',MS='milana';
 if(typeof FACE!=='undefined'){for(const k of ['alisher','alisher4','alisher5','alisher6'])FACE[k]={crop:[64,33,64,52]};for(const k of ['milana','milana4','milana5','milana6'])FACE[k]={crop:[64,34,64,52]};}
 const P=()=>G.scene.pts;
