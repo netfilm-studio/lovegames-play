@@ -346,6 +346,10 @@ const TRK={P:{},get(n){if(!this.P[n]){const T=window.TRACKS[n],b=atob(T.src.spli
  kick(){for(const n in window.TRACKS||{}){const a=TRK.get(n);if(a._u||a===AU.trk)continue;a._u=1;a.muted=true;const p=a.play();p&&p.then(()=>{if(a!==AU.trk){a.pause();a.currentTime=0;}TRK.set(a);}).catch(()=>{a._u=0;});}
   const t=AU.trk;if(t&&t.paused&&!t.ended&&!document.hidden)t.play().catch(()=>{});}};
 ['click','touchend','keydown'].forEach(k=>addEventListener(k,()=>TRK.kick(),{capture:true,passive:true}));
+setInterval(()=>{for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk&&!a.paused&&!a.muted){a.pause();try{a.currentTime=0}catch(e){}}}},300);
+addEventListener('pageshow',e=>{if(e.persisted)for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk)a.pause();}});
+function trkFade(to,ms){const a=AU.trk;if(!a)return Promise.resolve();const v0=a._v*(to?0:1),v1=a._v*to,t0=performance.now();return new Promise(r=>{const f=()=>{if(AU.trk!==a)return r();const k=Math.min(1,(performance.now()-t0)/ms);a.volume=AU.on?v0+(v1-v0)*k:0;if(k<1)setTimeout(f,30);else r();};f();});}
+
 document.addEventListener('visibilitychange',()=>{const t=AU.trk;if(!t)return;if(document.hidden)t.pause();else if(!t.ended)t.play().catch(()=>{});});
 function music(name){if(window.MUSMAP)name=window.MUSMAP(name);if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
   if(window.TRACKS&&window.TRACKS[name]){const a=TRK.get(name);a._u=1;a.loop=a._l;try{a.currentTime=0}catch(e){}TRK.set(a);AU.trk=a;AU.music={name,iv:0};a.play().catch(()=>{});return;}
@@ -1269,8 +1273,24 @@ async function partEnd(){G.lock++;hopAll();confetti(80);
   for(let f=1;f<=8;f++){p.pose.f=f;await wait(f===6?700:210);}p.pose.sway=1;whearts(626,470,18);sfx('pick');await wait(2200);
   caption('Малика целует Лёву в щёку.',1000);await wait(2400);
   for(let i=0;i<=70;i++){const k=i/70,e=k*k*(3-2*k);camTo(626+46*e,456-78*e,2.1-1.1*e);if(i===35)whearts(626,470,10);await wait(BOT?30:80);}
-  await wait(1200);SONGS.bday.vol=.35;await fade(1,2600);music(null);SONGS.bday.vol=1;$('#cap').style.opacity=0;unlock();
+  await quiz5();await wait(1200);SONGS.bday.vol=.35;await fade(1,2600);music(null);SONGS.bday.vol=1;$('#cap').style.opacity=0;unlock();
   await finale();}
+// ===== Викторина для именинника (из анкеты), 3 варианта; неверный вариант убирается =====
+const QZ=[['Какого числа мы впервые поцеловались?',['25 мая, на «свадьбе» в тубзике','19 ноября 2023 года, на мосте','В первый день 8-го класса, за партой'],1],
+ ['Почему мы поругались, когда я была в Малайзии?',['Потому что Лёва был не прав и не выбирает, что говорит','Потому что я опять опоздала на 30 минут','Потому что Лёва не встретил меня в аэропорту'],0],
+ ['Почему мы прервали общение в 9-м классе аж на целый год?',['Потому что я переехала в другой город','Потому что Лёва ушёл с головой в Brawl Stars','Потому что Лёва — обиженка'],2],
+ ['Что Лёва ответил, когда я предложила возобновить общение в начале 10-го класса?',['«Конечно! Я так скучал…»','«ЫЫЫЫ НАХУЙ ТЫ МНЕ НУЖНА, Я ЖМУ 80 КГ ЫЫЫЫ ПОШЛА НААААХУЙ»','«Ага, да-да… Отстань.»'],1],
+ ['Ты меня любишь?',['Скилька?','Ниче, все, расход.','О моя прекрасная, изумительная, бесподобная пленительница моего сердца — конечно же люблю всей своей душой!'],2]];
+const QBAD=['Неправильно! Лёва, ты дурак?','Ты че, ахуел? Думай ещё!','Лёвушка… подумай ещё разок 🙂','Не-а! Попробуй ещё!'];
+const QOK=['Правильно, зая! 💛','Верно, котик!','Умница! 😘','Ну хоть это помнишь! 😂','Я тоже тебя люблю, любимый! 💛'];
+async function quiz5(){
+  await closeUp([[MK,MN,'smile','А теперь, именинник, викторина! Посмотрим, как хорошо ты нас помнишь 😏',{bg:'#ffd9ec'}]]);
+  let score=0;
+  for(let q=0;q<QZ.length;q++){const [t,o,ok]=QZ[q];let left=o.map((x,i)=>i),tries=0;
+    for(;;){const pick=left[await choose(MN,'Вопрос '+(q+1)+' из '+QZ.length+'. '+t,left.map(i=>'ABC'[i]+') '+o[i]))];
+      if(pick===ok){if(!tries)score++;sfx('pick');await closeUp([[MK,MN,'happy',QOK[q],{bg:'#d9ffe0',fx:'hearts'}]]);break;}
+      tries++;slam();await closeUp([[MK,MN,'half',QBAD[(q+tries)%QBAD.length],{bg:'#ffd0d0'}]]);left=left.filter(i=>i!==pick);}}
+  await closeUp([[MK,MN,'smile blush',score===QZ.length?'Пять из пяти! Ты лучший 💛':'С первого раза: '+score+' из '+QZ.length+'. Но я всё равно тебя люблю 💛',{bg:'#ffd9ec',fx:'hearts'}]]);}
 // ===== Финал из анкеты: письмо Малики → напряжение → «jk» → фото в ритм =====
 const FIN_A=[[0,'Любимый мой Лёвушка, вот и настало твоё 18-летие!','hat'],[7,'А ведь я всё ещё помню, как мы с тобой ругались из-за какой-то фигни в 8-м классе…','class'],[14.5,'И было это аж 4 года назад!','class'],
  [19,'Помню, как заставляла тебя укутываться в свои шарфы, пропитанные духами Chanel Chance Eau Tendre, которые у меня уже закончились…','bus'],[28,'Какое было время беззаботное, правда?','bridge'],
@@ -1316,7 +1336,7 @@ async function finLetter(){finCss();const e=document.createElement('div');e.id='
   // обрыв
   music(null);e.style.transform='';e.className='';e.innerHTML='<div class="jk" style="color:#fff4dc;text-shadow:none;font-size:clamp(30px,5vw,60px)"></div>';const j=e.firstChild;
   await wait(1500);for(const d of['…','…','…']){j.textContent=d;await wait(900);j.textContent='';await wait(650);}
-  await wait(500);j.removeAttribute('style');j.textContent='jk. Luv u! XD';j.classList.add('in');sfx('pick');
+  await wait(500);j.removeAttribute('style');j.style.cssText='font-size:clamp(34px,7.5vw,100px);text-align:center;padding:0 6%;line-height:1.15';j.textContent='Шучу, люблю тебя хD';j.classList.add('in');sfx('pick');
   // фото в ритм
   let n=-1,pl=document.createElement('div');pl.style.cssText='position:absolute;inset:0;display:none';e.appendChild(pl);
   const R=[-4,3,-2,5,-3,2,4,-5];

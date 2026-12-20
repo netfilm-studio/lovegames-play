@@ -344,6 +344,10 @@ const TRK={P:{},get(n){if(!this.P[n]){const T=window.TRACKS[n],b=atob(T.src.spli
  kick(){for(const n in window.TRACKS||{}){const a=TRK.get(n);if(a._u||a===AU.trk)continue;a._u=1;a.muted=true;const p=a.play();p&&p.then(()=>{if(a!==AU.trk){a.pause();a.currentTime=0;}TRK.set(a);}).catch(()=>{a._u=0;});}
   const t=AU.trk;if(t&&t.paused&&!t.ended&&!document.hidden)t.play().catch(()=>{});}};
 ['click','touchend','keydown'].forEach(k=>addEventListener(k,()=>TRK.kick(),{capture:true,passive:true}));
+setInterval(()=>{for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk&&!a.paused&&!a.muted){a.pause();try{a.currentTime=0}catch(e){}}}},300);
+addEventListener('pageshow',e=>{if(e.persisted)for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk)a.pause();}});
+function trkFade(to,ms){const a=AU.trk;if(!a)return Promise.resolve();const v0=a._v*(to?0:1),v1=a._v*to,t0=performance.now();return new Promise(r=>{const f=()=>{if(AU.trk!==a)return r();const k=Math.min(1,(performance.now()-t0)/ms);a.volume=AU.on?v0+(v1-v0)*k:0;if(k<1)setTimeout(f,30);else r();};f();});}
+
 document.addEventListener('visibilitychange',()=>{const t=AU.trk;if(!t)return;if(document.hidden)t.pause();else if(!t.ended)t.play().catch(()=>{});});
 function music(name){if(window.MUSMAP)name=window.MUSMAP(name);if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
   if(window.TRACKS&&window.TRACKS[name]){const a=TRK.get(name);a._u=1;a.loop=a._l;try{a.currentTime=0}catch(e){}TRK.set(a);AU.trk=a;AU.music={name,iv:0};a.play().catch(()=>{});return;}
@@ -1214,14 +1218,14 @@ const RUN3={img:'lm_runstrip',gy:.8,bonus:'o3_gum',bonusTxt:'жвачка',dust:
   obst:[{k:'o3_bin',w:.95},{k:'o3_ice',w:1.8,dy:.1},{k:'o3_box',w:1.1},{k:'o3_cone',w:.8}],
   big(x,gy,u){IMGd('o3_bin',x,gy+u*.05,u*1.4);},
   rider(x,y,u,S){const fr=S.air?2:GT*14;ctx.rotate(S.air?S.vy*.015:0);hero(LVS,'walk','east',x-u*.55,y+u*.08,u*2.3,fr);hero(MK,'walk','east',x+u*.35,y+u*.08,u*2.25,fr+2);}};
-function chaseRun(){return (async()=>{G.lock++;music('chase');await fade(0,200);
+function chaseRun(){return (async()=>{G.lock++;music('chase');trkFade(1,2200);await fade(0,200);
   const r=await sideRun({title:'ПОГОНЯ',sub:'Беги от гопников до ЖК!',dur:32,skin:RUN3,maxSp:12,arcGums:1,bigTxt:'ЧЕРЕЗ КОРОБКИ!!!',hitTxt:'СПОТКНУЛИСЬ!',
     onHit:S=>{if(S.hits>=3)S.done={caught:1};},
     chase(W,H,S,gy,u){const near=Math.max(0,1.7-S.hits*.55),fr=GT*14;
       hero(SG1,'walk','east',W*.3-u*(near+1.2),gy+u*.08,u*2.35,fr);hero(SG2,'walk','east',W*.3-u*(near+2.1),gy+u*.08,u*2.35,fr+3);
       if(Math.floor(GT*.6)%2&&Math.floor(GT*.6)!==S.lastShout){S.lastShout=Math.floor(GT*.6);pop(['СТОЯТЬ!','ЭЙ, ЧУШПАНЫ!','ВЕРНИТЕСЬ СЮДА!','ДОГОНЮ — ХАНА!'][S.lastShout%4],Math.max(PX(130),W*.3-u*(near+1.5)),gy-u*3,'#fff4dc',20);}
       const left=Math.max(0,32-S.lt);mText('До ЖК: '+Math.ceil(left*9)+' м',W-PX(20),PX(86),20,'#ffd166','right');mText('❤️'.repeat(Math.max(0,3-S.hits)),W-PX(20),PX(116),20,'#fff','right');}});
-  music(null);G.lock=Math.max(0,G.lock-1);
+  await trkFade(0,700);music(null);G.lock=Math.max(0,G.lock-1);
   if(r&&r.caught){await fade(1,200);await gameOver('Гопники догнали. Попробуй ещё раз!','ДОГНАЛИ!','↺ Бежать заново');await fade(0,200);return chaseRun();}
   await fade(1,200);setTimeout(partGate,0);})();}
 
