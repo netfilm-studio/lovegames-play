@@ -92,7 +92,7 @@ body.winter #dlg .nm{background:#2563eb}body.winter #dlg .nm.y{background:#be123
 <div id="toast"></div>
 <div id="lobby">
   <div class="logo"><div class="t0">lovegames.kz представляет</div><div class="t1">Лёва <span>и</span> Малика</div></div>
-  <div class="menu"><button class="mb" id="bNew">Начать игру</button><button class="mb" id="bCont">Продолжить</button><button class="mb ghost" id="bAbout">Об игре</button></div>
+  <div class="menu"><button class="mb" id="bNew">Начать игру</button><button class="mb" id="bCont">Продолжить</button><button class="mb ghost" id="bAbout">Об игре</button><button class="mb ghost" id="bHub" onclick="location.href='../leva-malika-9d41ce/index.html'">← Все главы</button></div>
   <div class="press">Нажми, чтобы начать</div>
   <div class="foot">© lovegames.kz · 2026</div>
 </div>
@@ -319,7 +319,7 @@ function auInit(){if(AU.ctx)return;try{AU.ctx=new (window.AudioContext||window.w
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{auInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();},{passive:true}));
 try{AU.on=localStorage.getItem('summer_snd')!=='0'}catch(e){}
 $('#snd').textContent=AU.on?'🔊':'🔈';
-$('#snd').addEventListener('pointerdown',e=>{e.stopPropagation();AU.on=!AU.on;$('#snd').textContent=AU.on?'🔊':'🔈';try{localStorage.setItem('summer_snd',AU.on?'1':'0')}catch(_){}if(AU.gain)AU.gain.gain.value=AU.on?.5:0;if(AU.trk)AU.trk.volume=AU.on?.6:0;});
+$('#snd').addEventListener('pointerdown',e=>{e.stopPropagation();AU.on=!AU.on;$('#snd').textContent=AU.on?'🔊':'🔈';try{localStorage.setItem('summer_snd',AU.on?'1':'0')}catch(_){}if(AU.gain)AU.gain.gain.value=AU.on?.5:0;if(AU.trk)TRK.set(AU.trk);});
 function tone(f,t0,dur,type='square',vol=.08,slide=0){const c=AU.ctx;if(!c||!AU.on)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t0+dur);
   g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.connect(g);g.connect(AU.gain);o.start(t0);o.stop(t0+dur+.02);}
 function sfx(k){if(!AU.ctx||!AU.on)return;const t=AU.ctx.currentTime;
@@ -330,6 +330,8 @@ function sfx(k){if(!AU.ctx||!AU.on)return;const t=AU.ctx.currentTime;
   else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.18,'square',.06));}
   else if(k==='talk')tone(300+Math.random()*200,t,.035,'triangle',.03);}
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
+window.NEXT_CH='../leva-malika-ch2-366028/index.html';
+window.HUB='../leva-malika-9d41ce/index.html';
 const SONGS={
  lobby:{bpm:76,lead:[76,0,79,0,81,0,79,76,74,0,0,0,72,0,74,0,76,0,79,0,84,0,83,81,79,0,0,0,0,0,0,0],bass:[45,45,52,52,41,41,48,48],noDrum:1},
  wlobby:{bpm:70,lead:[69,0,72,0,76,0,74,72,71,0,0,0,69,0,71,72,74,0,76,0,79,0,77,76,74,0,0,0,0,0,0,0],bass:[45,45,41,41,48,48,43,43],noDrum:1},
@@ -337,8 +339,14 @@ const SONGS={
  fight:{bpm:160,lead:[64,0,64,67,0,64,62,0,64,0,67,69,0,67,64,0,64,0,64,67,0,69,71,0,72,71,69,67,0,64,0,0],bass:[40,40,43,43,45,45,47,47]},
  finale:{bpm:72,lead:[76,0,0,74,72,0,74,76,79,0,0,0,76,0,0,0,72,0,0,74,76,0,79,81,79,0,0,76,74,0,0,0],bass:[48,48,45,45,41,41,43,43],noDrum:1},
  village:{bpm:104,lead:[72,0,76,79,0,76,74,72,0,69,72,74,76,0,0,0,72,0,76,79,81,79,76,74,72,0,71,0,72,0,0,0],bass:[48,48,55,55,45,45,52,52]}};
-function music(name){if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
-  const src=window.TRACKS&&window.TRACKS[name];if(src){const a=new Audio(src);a.loop=true;a.volume=AU.on?.6:0;AU.trk=a;AU.music={name,iv:0};const go=()=>{if(AU.trk===a&&a.paused)a.play().catch(()=>{});};go();addEventListener('pointerdown',go);addEventListener('keydown',go);return;}
+const TRK={P:{},get(n){if(!this.P[n]){const T=window.TRACKS[n],b=atob(T.src.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const a=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/mp4'})));a.preload='auto';a._v=T.v;a._l=!T.once;this.P[n]=a;T.src='';}return this.P[n];},
+ set(a){a.volume=AU.on?a._v:0;a.muted=!AU.on;},
+ kick(){for(const n in window.TRACKS||{}){const a=TRK.get(n);if(a._u||a===AU.trk)continue;a._u=1;a.muted=true;const p=a.play();p&&p.then(()=>{if(a!==AU.trk){a.pause();a.currentTime=0;}TRK.set(a);}).catch(()=>{a._u=0;});}
+  const t=AU.trk;if(t&&t.paused&&!t.ended&&!document.hidden)t.play().catch(()=>{});}};
+['click','touchend','keydown'].forEach(k=>addEventListener(k,()=>TRK.kick(),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{const t=AU.trk;if(!t)return;if(document.hidden)t.pause();else if(!t.ended)t.play().catch(()=>{});});
+function music(name){if(window.MUSMAP)name=window.MUSMAP(name);if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
+  if(window.TRACKS&&window.TRACKS[name]){const a=TRK.get(name);a._u=1;a.loop=a._l;try{a.currentTime=0}catch(e){}TRK.set(a);AU.trk=a;AU.music={name,iv:0};a.play().catch(()=>{});return;}
   const s=SONGS[name];const st=60/s.bpm/2;let i=0;const m={name,iv:0};AU.music=m;
   m.iv=setInterval(()=>{if(!AU.ctx||!AU.on||document.hidden)return;const t=AU.ctx.currentTime+.05;const n=s.lead[i%s.lead.length];if(n)tone(NOTE(n),t,st*1.8,'triangle',.05);
     if(i%4===0){const b=s.bass[(i/4|0)%s.bass.length];tone(NOTE(b),t,st*3.5,'triangle',.06);}if(!s.noDrum&&i%2===0)tone(i%8===4?180:90,t,.04,'square',.01,.3);i++;},st*1000);}
@@ -783,7 +791,7 @@ async function embrace(a,b){const cx=(a.x+b.x)/2,cy=Math.max(a.y,b.y);G.cutMove=
 let recT=null;function rec(on){const r=$('#rec')||(()=>{const d=document.createElement('div');d.id='rec';d.innerHTML='<i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><b>REC 00:00</b>';($('#screen')||document.body).appendChild(d);return d;})();
   clearInterval(recT);r.style.display=on?'block':'none';if(on){let s=0;const b=r.querySelector('b');recT=setInterval(()=>{s++;b.textContent='REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);}}
 async function chapterEnd(n,t1,t2){await fade(1,900);await titleCard(t1,t2,3000);
-  const c=$('#card');try{localStorage.setItem('rn_done_'+n,'1')}catch(e){}camTo(null,null,1);
+  const c=$('#card');try{localStorage.setItem('lm_done_'+n,'1')}catch(e){}camTo(null,null,1);
   if(window.NEXT_CH&&n<6){c.innerHTML=`<h1>Конец главы ${n}</h1><h2>Дальше — глава ${n+1} 💛</h2><button id="nxch" style="margin-top:18px;font:700 22px Pixelify Sans,sans-serif;padding:12px 26px;border:0;border-radius:12px;background:#ffd166;color:#2a1626;cursor:pointer">Глава ${n+1} →</button>`;c.style.display='flex';$('#nxch').onclick=()=>{location.href=window.NEXT_CH;};return;}
   c.innerHTML=n<6?`<h1>Конец главы ${n}</h1><h2>Продолжение следует… 💛</h2>`:'<h1>Конец 💛</h1><h2>…но это только первая игра. Впереди ещё столько уровней.</h2>';c.style.display='flex';await wait(4000);c.style.display='none';showLobby();}
 // старт: parts — {имя:функция}; prep(имя) готовит сцену для ?sc=
