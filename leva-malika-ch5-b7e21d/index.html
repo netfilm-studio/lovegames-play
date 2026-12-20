@@ -344,10 +344,12 @@ const SONGS={
 // один общий плеер на все песни: две сразу играть не могут (iPhone/Telegram)
 const TRK={P:{},U:{},el:null,
  E(){if(!this.el){this.el=new Audio();this.el.preload='auto';this.el._v=1;this.el._l=false;}return this.el;},
+ sil(){if(!this.S){const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i);};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);this.S=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));}return this.S;},
  url(n){if(!this.U[n]){const T=window.TRACKS[n],b=atob(T.src.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);this.U[n]=URL.createObjectURL(new Blob([u],{type:'audio/mp4'}));T.src='';}return this.U[n];},
  get(n){const a=this.E(),T=window.TRACKS[n];if(a._n!==n){a.src=this.url(n);a._n=n;}a._v=T.v;a._l=!T.once;this.P[n]=a;return a;},
  set(a){a.volume=AU.on?a._v:0;a.muted=!AU.on;},
- kick(){const a=this.E();if(!a._u&&a!==AU.trk){a._u=1;if(!a._n){const n=Object.keys(window.TRACKS||{})[0];if(n){a.src=this.url(n);a._n=n;}}a.muted=true;const p=a.play();p&&p.then(()=>{if(a!==AU.trk||!AU.trk){a.pause();}TRK.set(a);}).catch(()=>{if(a!==AU.trk)a._u=0;});}
+ // разблокировка звука на первом касании — секундой ТИШИНЫ, а не песней
+ kick(){const a=this.E();if(!a._u&&!AU.trk){a._u=1;a._n='';a.src=this.sil();a.loop=false;const p=a.play();p&&p.then(()=>{if(a!==AU.trk)a.pause();}).catch(()=>{if(a!==AU.trk)a._u=0;});}
   const t=AU.trk;if(t&&t.paused&&!t.ended&&!document.hidden)t.play().catch(()=>{});}};
 ['click','touchend','keydown'].forEach(k=>addEventListener(k,()=>TRK.kick(),{capture:true,passive:true}));
 setInterval(()=>{for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk&&!a.paused&&!a.muted){a.pause();try{a.currentTime=0}catch(e){}}}},300);
