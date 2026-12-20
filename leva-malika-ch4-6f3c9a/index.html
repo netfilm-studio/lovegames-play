@@ -345,6 +345,9 @@ const TRK={P:{},get(n){if(!this.P[n]){const T=window.TRACKS[n],b=atob(T.src.spli
  kick(){for(const n in window.TRACKS||{}){const a=TRK.get(n);if(a._u||a===AU.trk)continue;a._u=1;a.muted=true;const p=a.play();p&&p.then(()=>{if(a!==AU.trk){a.pause();a.currentTime=0;}TRK.set(a);}).catch(()=>{a._u=0;});}
   const t=AU.trk;if(t&&t.paused&&!t.ended&&!document.hidden)t.play().catch(()=>{});}};
 ['click','touchend','keydown'].forEach(k=>addEventListener(k,()=>TRK.kick(),{capture:true,passive:true}));
+setInterval(()=>{for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk&&!a.paused&&!a.muted){a.pause();try{a.currentTime=0}catch(e){}}}},300);
+addEventListener('pageshow',e=>{if(e.persisted)for(const n in TRK.P){const a=TRK.P[n];if(a!==AU.trk)a.pause();}});
+
 document.addEventListener('visibilitychange',()=>{const t=AU.trk;if(!t)return;if(document.hidden)t.pause();else if(!t.ended)t.play().catch(()=>{});});
 function music(name){if(window.MUSMAP)name=window.MUSMAP(name);if(AU.music&&AU.music.name===name)return;if(AU.music)clearInterval(AU.music.iv);if(AU.trk){AU.trk.pause();AU.trk=null;}if(!name){AU.music=null;return;}
   if(window.TRACKS&&window.TRACKS[name]){const a=TRK.get(name);a._u=1;a.loop=a._l;try{a.currentTime=0}catch(e){}TRK.set(a);AU.trk=a;AU.music={name,iv:0};a.play().catch(()=>{});return;}
