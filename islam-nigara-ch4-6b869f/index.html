@@ -1135,12 +1135,13 @@ function enterPot(ev){const {lv:is,m:ng}=enter('in_pot','door','ngS','leva');is.
 
 // сцена 1: сюрприз на день рождения
 async function partStudio(){const {is,ng}=enterPot(0);ng.x=is.x+70;ng.y=is.y+6;ng.dir='east';G.follower=ng;G.lock++;music('love');await fade(1,10);
+  $('#dlg').style.zIndex=16;$('#cap').style.zIndex=16; // глаза закрыты: экран чёрный, но текст виден
   caption('Весна. День рождения Нигары.',2600);await wait(2600);
   await say(NGN,'Ислам, куда мы едем? Ну скажи!');
   await say(ISN,'Сюрприз.');
   await say(NGN,'Подозрительный. Можно уже открывать глаза?');
   await say(ISN,'Три, два, один… Открывай!');
-  camTo(is.x+35,is.y-90,1.5);await fade(0,900);sfx('win');whearts(ng.x,ng.y-90,10);
+  camTo(is.x+35,is.y-90,1.5);$('#dlg').style.zIndex='';$('#cap').style.zIndex='';await fade(0,900);sfx('win');whearts(ng.x,ng.y-90,10);
   await closeUp([[NG,NGN,'happy','Гончарная студия?! Настоящая?!',{bg:BN,fx:'shake'}]]);
   face(is,ng);face(ng,is);
   await say(NGN,'Как ты узнал? Я же никому не говорила!');
