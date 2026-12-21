@@ -95,7 +95,7 @@ body.winter #dlg .nm{background:#2563eb}body.winter #dlg .nm.y{background:#be123
   <div class="press">Нажми, чтобы начать</div>
   <div class="foot">© lovegames.kz · 2026</div>
 </div>
-<div id="about"><div class="bx"><h3>Ислам и Нигара · Глава 1</h3>История Ислама и Нигары. Глава 1: Академия Гражданской Авиации — он заметил её в первый же день, а она его — нет.<br><br><b>Управление:</b> WASD / стрелки — ходить, Пробел — действие. На телефоне — джойстик и кнопка.<br><br><button class="mb ghost" onclick="this.closest('#about').style.display='none'">Закрыть</button></div></div>
+<div id="about"><div class="bx"><h3>Ислам и Нигара · Глава 1</h3>История Ислама и Нигары. Глава 1: Академия Гражданской Авиации — он её заметил, а она его нет. Они даже не заговорили.<br><br><b>Управление:</b> WASD / стрелки — ходить, Пробел — действие. На телефоне — джойстик и кнопка.<br><br><button class="mb ghost" onclick="this.closest('#about').style.display='none'">Закрыть</button></div></div>
 <div id="fade"></div><div id="card"></div>
 <div id="controls"><div id="joy"><div id="knob"></div></div><button id="act">—</button></div>
 <button id="snd">🔊</button>
@@ -1136,19 +1136,19 @@ function enterYard(ev){const {lv:is,m:ng}=enter('in_yard',ev?'isE':'isW','gate',
 async function partGate(){const {is,ng}=enterYard(0);G.lock++;music('love');camTo(1040,420,1.3);await fade(0,900);
   caption('Алматы. Академия Гражданской Авиации.',2600);await wait(2600);
   caption('Сентябрь. До первой пары — пять минут.',2600);await wait(2400);
-  await closeUp([[NG1,TH,'','Первый день. Главное — не опоздать, не потеряться и не перепутать корпус.',{bg:BT}],
+  await closeUp([[NG1,TH,'','Первый день. Факультет — организация пассажирских перевозок. Главное — не перепутать корпус.',{bg:BT}],
     [NG1,TH,'','Наушники в уши — и вперёд. Я справлюсь.',{bg:BT}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(ng,P().door[0],P().door[1]+40,'Дойди до входа в академию',46);
   G.lock++;ng.dir='north';camTo(is.x+60,is.y-80,1.7);face(is,ng);
   is.dir='south';
-  await closeUp([[IS1,TH,'','Третий курс. Пара через три минуты, а курсовая до сих пор не распечатана.',{bg:BI,fx:'sweat'}],
-    [IS1,TH,'','Так, бегом. Сегодня некогда смотреть по сторонам.',{bg:BI}]]);
-  caption('Они прошли в двух шагах друг от друга. Ни он, ни она даже не обернулись.',3200);
+  await closeUp([[IS1,TH,'','Третий курс, будущий механик. Пара через три минуты, а чертёж двигателя до сих пор не распечатан.',{bg:BI,fx:'sweat'}],
+    [IS1,TH,'','О, новенькая. В наушниках, ничего вокруг не видит. …Ладно, бегом на пару.',{bg:BI}]]);
+  caption('Они прошли в двух шагах друг от друга. Он её заметил — и тут же забыл.',3200);
   await walkTo(ng,P().door[0],P().door[1],80);ng.visible=false;sfx('blip2');await wait(800);
   for(;;){const k=await choose(ISN,'Пара через три минуты! Что делать?',['Бегом на пару','Сначала сфоткаться у самолёта для сторис']);
     if(k===0)break;
-    await gameOver('Сторис набрала четырнадцать просмотров. Пятнадцатым был преподаватель: он отметил Ислама как опоздавшего и отправил переписывать курсовую.');}
+    await gameOver('Сторис набрала четырнадцать просмотров. Пятнадцатым был преподаватель: он отметил Ислама как опоздавшего и отправил перечерчивать двигатель заново.');}
   G.ctrl=is;camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(is,P().door[0],P().door[1]+40,'Беги на пару — ко входу',46);
   G.lock++;await walkTo(is,P().door[0],P().door[1],80);is.visible=false;await fade(1,700);
@@ -1159,17 +1159,17 @@ function seatIs(is){is.x=P().isSeat[0];is.y=P().isSeat[1];is.clipY=632;is.dir='n
 
 // сцена 2: аудитория
 async function partClass(){const {is,ng}=enterClass();G.lock++;camTo(is.x+150,is.y-110,1.4);await fade(0,800);
-  caption('Аудитория 214. Аэронавигация, первый курс.',2600);await wait(2400);
+  caption('Аудитория 214. Организация пассажирских перевозок, первый курс.',2600);await wait(2400);
   await closeUp([[IS1,TH,'','Преподаватель попросил занести тесты первокурсникам. Положу на парту — и бегом обратно, у меня своя пара.',{bg:BI}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(is,P().isDesk[0],P().isDesk[1],'Положи тесты на свободную парту',46);
   G.lock++;is.dir='north';sfx('pick');await wait(500);
-  await closeUp([[IS1,TH,'','Готово. Тридцать первокурсников — ни одного знакомого лица. Всё, бегу.',{bg:BI}]]);
+  await closeUp([[IS1,TH,'','Готово. …А вот и та, в наушниках. Второй раз за день. Ну, бывает. Всё, бегу к своим двигателям.',{bg:BI}]]);
   await walkTo(is,P().door[0],P().door[1],90);is.visible=false;camTo(700,450,1.1);
   caption('Звенит звонок. Преподаватель отворачивается к доске.',2800);await wait(2600);
   await say(TCH,'Так, перекличка. …Нигара?');
   await say(NGN,'Здесь.');
-  await closeUp([[NG1,TH,'','Первая пара — и сразу аэронавигация. Тихонько послушаю музыку, пока он пишет на доске.',{bg:BT}],
+  await closeUp([[NG1,TH,'','Первая пара — и сразу расписание рейсов на полдоски. Тихонько послушаю музыку, пока он пишет.',{bg:BT}],
     [NG1,TH,'','Главное, чтобы преподаватель не заметил наушники.',{bg:BT}]]);
   G.lock=Math.max(0,G.lock-1);setTimeout(partPlanes,0);}
 
@@ -1210,28 +1210,29 @@ async function partPlanes(){for(;;){const r=await planeGame();if(r&&!r.fail)brea
   const is=G.chars.leva,ng=G.chars.malika;G.lock++;camTo(ng.x,ng.y-120,1.7);
   await closeUp([[NG1,TH,'happy','Фух, не заметил!',{bg:BT}],
     [NG1,TH,'','Кстати, кто-то в начале пары заносил тесты? Даже внимания не обратила.',{bg:BT}]]);
-  caption('Она не заметила старшекурсника с тестами. А он — её.',3200);await wait(3000);
+  caption('Она не заметила старшекурсника с тестами. А он её запомнил.',3200);await wait(3000);
   await fade(1,800);G.lock=Math.max(0,G.lock-1);setTimeout(partEvening,0);}
 
 // сцена 3: вечер, двор — «завтра точно подойду»
 async function partEvening(){const {is,ng}=enterYard(1);G.lock++;ng.x=P().door[0];ng.y=P().door[1]+30;ng.dir='south';is.dir='west';camTo(700,380,1.2);await fade(0,900);
   caption('Вечер. Пары закончились.',2400);await wait(2400);
   is.dir='north';
-  await closeUp([[IS1,TH,'','Курсовая сдана. Теперь домой — и спать двое суток.',{bg:BI}]]);
+  await closeUp([[IS1,TH,'','Чертёж сдан. Теперь домой — и спать двое суток.',{bg:BI}]]);
   await closeUp([[NG1,TH,'','Первый день пережила. Наушники в уши — и домой.',{bg:BT}]]);
   camTo(null,null,1);G.lock=Math.max(0,G.lock-1);
   await freeWalk(ng,P().gate[0]-60,P().gate[1],'Иди домой — к воротам',50);
   G.lock++;
-  caption('Она прошла мимо. Он смотрел в телефон, она — под ноги. Как и каждый день.',3400);await wait(3200);
+  caption('Одни коридоры, одна столовая. Каждый день — в нескольких метрах друг от друга.',3400);await wait(3200);
   await walkTo(ng,P().gate[0],P().gate[1],80);ng.visible=false;await wait(500);
   caption('Так прошло два года.',2600);await wait(2600);
-  caption('Он был на два курса старше. Они ходили по одним коридорам — и ни разу не заметили друг друга.',3800);await wait(3800);
-  caption('Он окончил академию. Ни он, ни она так и не узнали, как близко были.',3400);await wait(3200);
+  caption('Он замечал её ещё пару раз: в коридоре, в столовой. И не придавал этому значения.',3800);await wait(3800);
+  caption('Они ни разу не заговорили. Просто он её видел — и запомнил.',3400);await wait(3400);
+  caption('Иногда люди уже находятся на одном пути, просто ещё не знают об этом.',3400);await wait(3200);
   G.lock=Math.max(0,G.lock-1);setTimeout(partLater,0);}
 
 // финал: несколько лет спустя — тизер главы 2
 async function partLater(){G.lock++;await fade(1,1000);await titleCard('Несколько лет спустя…','Жизнь всё-таки сведёт их вместе 💛',3200);
-  await letter(['Ислам, мы учились в одной академии и даже не замечали друг друга.','Ты был на два курса старше, а я и представить не могла, что самый важный человек в моей жизни ходит по тем же коридорам.','Как хорошо, что жизнь всё-таки нас познакомила. Я тебя люблю.'],'💌 ОТ НИГАРЫ','— Нигара 💗','Дальше');
+  await letter(['Ислам, ты учился на механика, а я — на организации пассажирских перевозок. Один двор, одни коридоры, одна столовая.','Ты меня видел и запомнил. А я и представить не могла, что самый важный человек в моей жизни проходит в двух шагах.','Как хорошо, что жизнь всё-таки нас познакомила. Я тебя люблю.'],'💌 ОТ НИГАРЫ','— Нигара 💗','Дальше');
   await chapterEnd(1,'Глава 1','Академия Гражданской Авиации');}
 
 boot(ch1,{ch1,partGate,partClass,partPlanes,partEvening,partLater,planeGame},s=>{
@@ -1239,6 +1240,7 @@ boot(ch1,{ch1,partGate,partClass,partPlanes,partEvening,partLater,planeGame},s=>
   if(s==='partEvening'){return;}
   if(s==='partClass'||s==='partPlanes'||s==='planeGame'){const {is}=enterClass();if(s!=='partClass')is.visible=false;return;}
   if(s==='partLater')enterYard(1);});
+
 
 </script>
 <script>/*dblguard*/// ---- защита от двойного нажатия: второй тап/клик/пробел быстрее 350 мс игнорируется (кроме джойстика и мини-игр) ----
