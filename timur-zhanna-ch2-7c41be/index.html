@@ -971,7 +971,7 @@ async function groupUp(multi,lines,o={}){const por=$('#por');if(por)por.style.vi
 
 
 // ---------- портрет говорящего + приближение камеры (как в главе 1) ----------
-(()=>{const st=document.createElement('style');st.textContent=`#por{position:absolute;left:max(16px,calc(50% - 450px));bottom:118px;z-index:9;display:none;flex-direction:column;align-items:center;transform:translateY(30px);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+(()=>{const st=document.createElement('style');st.textContent=`#por{position:absolute;left:max(16px,calc(50% - 450px));bottom:118px;z-index:9;display:none;pointer-events:none;flex-direction:column;align-items:center;transform:translateY(30px);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
 #por.on{transform:translateY(0);opacity:1}#por canvas{background:#fff4dc;border:4px solid #2a1626;border-radius:8px;box-shadow:0 4px 0 #0008;image-rendering:pixelated;width:150px;height:135px}
 #por b{margin-top:4px;background:#2a1626;color:#fff4dc;font:700 14px 'Pixelify Sans',sans-serif;padding:1px 10px;border-radius:4px}#por.talk canvas{animation:ptk .18s steps(2) infinite}@keyframes ptk{50%{transform:translateY(-3px)}}
 #gover{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000d;font-family:'Pixelify Sans',sans-serif;text-align:center}
