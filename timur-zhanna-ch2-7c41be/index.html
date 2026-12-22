@@ -1276,8 +1276,8 @@ async function partEmb(){const {t,z}=enterEmb();G.lock++;t.visible=z.visible=fal
   await wait(500);for(let i=8;i>=0;i--){CAR.on=i/8;await wait(45);}sfx('pick');await wait(300);t.x=210;t.y=568;z.x=286;z.y=570;t.dir=z.dir='south';t.visible=true;await wait(260);sfx('pick');z.visible=true;await wait(300);
   face(t,z);face(z,t);camTo(260,500,1.7);
   await closeUp([['tcas',TH,'','Она рядом. Не в телефоне, не во ВКонтакте. По-настоящему.',{bg:BI,fx:'sweat'}]]);
-  {const k=await choose(TM,'С чего начать?',['«Спасибо, что приехала»','«Заметь: сегодня я в кроссовках»']);
-   if(k===0){await say(TM,'Спасибо, что приехала. Я этого вечера всю вахту ждал.');await say(ZH,'Я тоже ждала. Только тебе не скажу. Ой, сказала.');}
+  {const k=await choose(TM,'С чего начать?',['«Спасибо, что согласилась»','«Заметь: сегодня я в кроссовках»']);
+   if(k===0){await say(TM,'Спасибо, что согласилась. Я этого вечера всю вахту ждал.');await say(ZH,'Я тоже ждала. Только тебе не скажу. Ой, сказала.');}
    else{await say(TM,'Заметь: сегодня я в кроссовках.');await say(ZH,'Заметила. А я уже думала замечание делать.');}}
   await say(TM,'Пойдём к воде? Сейчас самый закат.');
   G.follower=z;G.trail=[];camTo(null,null,1.12);unl();
@@ -1429,7 +1429,7 @@ async function partFlat(){const t=enterFlat();G.lock++;music('lobby');camTo(640,
   camTo(null,null,1.12);G.follower=z;G.trail=[];unl();
   await freeWalk(t,600,520,'Проводи Жанну к столу',60);
   G.lock++;G.follower=null;questOff();camTo(400,430,1.2);await Promise.all([(async()=>{await walkTo(t,400,560,130);await walkTo(t,226,530,130);t.dir='east';})(),(async()=>{await wait(500);await walkTo(z,592,486,100);z.dir='west';})()]);
-  await Promise.all([sitAt(t,'act_tside',270,500,{sort:620}),sitAt(z,'act_zside',524,490,{sort:619})]);t.dir='east';z.dir='west';camTo(400,410,1.75);await wait(500);
+  await Promise.all([sitAt(t,'act_tside',286,500,{sort:620}),sitAt(z,'act_zside',532,487,{sort:619})]);t.dir='east';z.dir='west';camTo(400,410,1.75);await wait(500);
   await say(ZH,'Очень вкусно. Честно!');
   await say(TM,'Я старался. Один шлёпанец чуть в сковородку не попал.');
   await say(ZH,'Хозяин шлёпанцев. Навсегда теперь.');
