@@ -1345,7 +1345,7 @@ function candleGame(){const N=CH.pts.length,LET=(()=>{const F={I:['111','010','0
       if(S.letters>0){const q=s*.3,ox=W/2-30*q,oy=H*.44-4*q;LET.forEach(([x,y],i)=>{if(x/60<=S.letters){ctx.fillStyle=`rgba(255,${200+((i*37)%50)},120,${.7+.3*Math.sin(G.t*9+i)})`;ctx.fillRect(ox+x*q-q*.7,oy+y*q-q*.7,q*1.4,q*1.4);}});}
       if(S.wind){const a=S.wind.t;ctx.strokeStyle=`rgba(190,220,255,${.5*a})`;ctx.lineWidth=PX(2);for(let i=0;i<6;i++){const y=H*(.25+i*.1),x=W*(1.1-(1-a)*1.3)-i*PX(40);ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-PX(60),y-PX(14),x-PX(120),y+PX(14),x-PX(190),y);ctx.stroke();}}
       mText('Терпение Жанны',PX(20),H*.1,16,'#fff4dc','left');mBar(PX(20),H*.1+PX(10),W*.24,PX(12),S.pat,S.pat>.35?'#f472b6':'#ef4444');
-      mText('Свечи: '+S.c.filter(v=>v).length+' / '+N,W-PX(20),H*.1,18,'#ffd166','right');
+      mText('Свечи: '+S.c.filter(v=>v).length+' / '+N,W-PX(74),H*.1,18,'#ffd166','right');
       if(S.mt>0){const w=Math.min(W*.6,PX(420));mPanel(W/2-w/2,H*.82,w,PX(40));ctx.font=`700 ${PX(17)}px 'Pixelify Sans',sans-serif`;ctx.textAlign='center';ctx.fillStyle='#4a76a8';ctx.fillText('Жанна: '+S.msg,W/2,H*.82+PX(26));ctx.textAlign='left';}
       else mText(TOUCH?'Тапай по свечам':'Кликай по свечам (или Пробел)',W/2,H*.95,16,'#ffd166');}});}
 // ---------- мини-игра 2: кольца (рука дрожит) ----------
@@ -1385,7 +1385,7 @@ function danceGame(){const LN=['left','down','up','right'],ANG={left:Math.PI/2,d
       ctx.fillStyle='rgba(255,209,102,.7)';ctx.fillRect(x0,hy,lw*4,PX(3));
       for(const n of notes){if(n.h)continue;const y=hy-(n.t-T)*sp;if(y<-PX(40)||y>H+PX(40))continue;goldArrow(x0+n.l*lw+lw/2,y+PX(16),ANG[LN[n.l]],DPR*.9);}
       mText('Восторг гостей',PX(20),H*.1,16,'#fff4dc','left');mBar(PX(20),H*.1+PX(10),W*.2,PX(12),S.mood,'#f472b6');
-      mText('Серия: '+S.cb,W-PX(20),H*.1,18,'#ffd166','right');
+      mText('Серия: '+S.cb,W-PX(74),H*.1,18,'#ffd166','right');
       mText(TOUCH?'Тапай по дорожке, когда стрелка на линии':'Стрелки на клавиатуре — в такт',W/2,H*.96,16,'#ffd166');}});}
 // ---------- подготовка к свадьбе: список дел ----------
 (()=>{const st=document.createElement('style');st.textContent=`#chk{position:absolute;inset:0;z-index:24;display:none;align-items:center;justify-content:center;background:#0b0610;font-family:'Pixelify Sans',sans-serif;opacity:0;transition:opacity .4s}
