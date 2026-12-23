@@ -1436,13 +1436,15 @@ function lullabyGame(){const N=10,MEL=[67,64,67,64,69,67,65,62,64,60];
       for(const q of S.z){const x=cx+q.x*W+(1-q.l)*30*u,y=cy-h-(1-q.l)*110*u;ctx.globalAlpha=Math.min(1,q.l*1.6);if(q.k){ctx.fillStyle='#ffd166';ctx.fillRect(x,y,10*u,8*u);ctx.fillRect(x+8*u,y-20*u,3*u,24*u);ctx.fillRect(x+8*u,y-20*u,11*u,5*u);}else mText('z',x,y,20,'#c4d0ff');ctx.globalAlpha=1;}
       mText('Рамиль засыпает',W/2,H*.09,19,'#ffd166');mBar(W/2-PX(130),H*.115,PX(260),PX(12),S.n/N,'#8fa6ff');for(let i=0;i<5;i++){ctx.fillStyle=i<S.miss?'#ef4444':'#4d4774';ctx.fillRect(W/2+PX(146)+i*PX(17),H*.115,PX(12),PX(12));}
       mText(TOUCH?'Тапни, когда огонёк на золотом краю':'Пробел или клик, когда огонёк на золотом краю',W/2,H*.975,15,'#ffd166');}});}
+// таймер прошлой надписи больше не гасит новую
+{let tm=0;caption=function(text,ms=2600){const c=$('#cap');c.querySelector('span').textContent=text;c.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>c.style.opacity=0,ms);};}
 // ===== сюжет =====
 async function ch5(){music(null);G.lock++;await fade(1,10);questOff();await titleCard('Глава 5','Рождение детей',3000);unl();setTimeout(partBus,0);}
 // ---- вахтовый автобус: видеозвонок ----
 async function partBus(){VC.show=0;const t=solo('tz_bus','tcas','in',TM,'east');t.bag=0;const pa=npc('papa','dpapw',860,618,{name:PP4,dir:'west',solid:0,lines:['Садись, сынок. Я постою, за смену насиделся.']});lightBus();t.x=360;t.y=620;
   G.lock++;wideTalk(1);music('lobby');camTo(650,400,1);await fade(0,1000);
   caption('Два года после свадьбы они ждали ребёнка. Каждый раз говорили: значит, в следующий.',4600);await wait(4500);
-  caption('Вахта. Тимур с отцом едут со смены.',2800);await wait(1500);
+  caption('Вахта. Тимур с отцом едут на автобусе со смены в свою комнату.',3800);await wait(2600);
   await say(PP4,'Садись, сынок. Я постою, за смену насиделся.');camTo(null,null,1);unl();
   await freeWalk(t,655,600,'Сядь на свободное место',50);questOff();
   G.lock++;await go(t,655,578,90);t.dir='south';sfx('blip');t.act=ACT('act_sit',0,{});for(let f=0;f<9;f++){t.act.f=f;t.y=578-22*Math.min(1,f/4);await wait(130);}
@@ -1465,7 +1467,7 @@ async function partBus(){VC.show=0;const t=solo('tz_bus','tcas','in',TM,'east');
   wideTalk(0);caption('Гудок услышала вся степь.',2400);await wait(2200);await fade(1,900);unl();setTimeout(partRoom,0);}
 // ---- вечер на вахте: отметили ----
 async function partRoom(){const t=solo('tz_room','tcas','door',TM,'west');G.dayA=0;lightRoom();const pa=npc('papa','dpapw',890,540,{name:PP4,dir:'west',solid:0,lines:['Ставь чайник, папаша.']});G.lock++;music('lobby');camTo(860,450,1.15);await fade(0,900);
-  caption('В тот же вечер отметили. Вдвоём, в вагончике.',3200);await go(t,980,610,110);await go(t,960,560,95);t.dir='west';pa.dir='east';
+  caption('До дома далеко, поэтому отметили прямо на вахте, вдвоём с отцом, у себя в комнате.',4600);await go(t,980,610,110);await go(t,960,560,95);t.dir='west';pa.dir='east';
   await say(PP4,'Из крепкого у нас только чай. Ставь чайник, папаша.');await say(TM,'Папаша… Привыкну, наверное, лет через пять.');camTo(null,null,1.2);unl();
   await freeWalk(t,790,440,'Поставь чайник на столе у окна',46);questOff();
   G.lock++;t.dir='north';sfx('blip');camTo(850,330,1.5);for(let k=0;k<7;k++){for(let j=0;j<3;j++)G.particles.push({x:822+rnd(-4,4),y:200,vx:rnd(-6,6),vy:-26,life:1.1,s:4,c:'#ffffff77',g:0});await wait(280);}sfx('coin');
