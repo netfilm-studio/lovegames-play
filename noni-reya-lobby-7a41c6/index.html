@@ -80,7 +80,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
 </div>
 <div id="lb"><img alt=""><div></div></div>
 <script>
-const PH=[["platform", "Вокзал Шымкента 🌅"], ["train", "Вагон №7. «Как ангел» 😳"], ["samovar", "«Дай свой номер» 📱"], ["park2", "Ночная Астана 🌙"], ["bench", "Наша лавочка 🍂"], ["plov", "Самый вкусный плов 🍚"], ["hughome", "16 ноября. Первые розы 💐"], ["wyard", "Минус тридцать, а он ждёт ❄️"], ["cafe", "Чай с молоком и плов ☕"], ["midnight", "С Новым годом, жаным 🎆"]];
+const PH=[["platform", "Вокзал Шымкента 🌅"], ["train", "Вагон №7. «Как ангел» 😳"], ["samovar", "«Дай свой номер» 📱"], ["park", "Астана. Папа и «Нони!» 👋"], ["bench", "Наша лавочка 🍂"], ["plov", "Самый вкусный плов 🍚"], ["hughome", "16 ноября. Первые розы 💐"], ["wyard", "Минус тридцать, а он ждёт ❄️"], ["cafe", "Чай с молоком и плов ☕"], ["midnight", "С Новым годом, жаным 🎆"]];
 const gal=document.getElementById('gal'),lb=document.getElementById('lb');
 for(const [k,cap] of PH){const d=document.createElement('div');d.className='ph';d.innerHTML=`<img src="p/${k}.jpg" alt="" loading="lazy"><div class="c"></div>`;d.querySelector('.c').textContent=cap;
  d.onclick=()=>{lb.querySelector('img').src='p/'+k+'.jpg';lb.querySelector('div').textContent=cap;lb.style.display='flex';};gal.appendChild(d);}
