@@ -6,6 +6,7 @@
 body{display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;background:radial-gradient(ellipse at top,#3a1a3a 0%,#120a16 70%)}
 h1{font-size:clamp(34px,8vw,56px);margin:6px 0 2px;letter-spacing:2px;text-shadow:0 4px 0 #0008}h1 span{color:#f472b6}
 .sub{opacity:.75;margin-bottom:26px;font-size:18px;text-align:center}
+.go{display:none;background:#ffd166;color:#2a1626;font-weight:700;font-size:clamp(18px,5.4vw,26px);border-radius:14px;padding:14px 22px;white-space:nowrap;text-decoration:none;margin:-6px 0 10px;box-shadow:0 5px 0 #a87a1a;text-align:center}.gh{opacity:.7;font-size:15px;margin-bottom:24px;text-align:center}
 .wrap{width:100%;max-width:980px}
 .list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 a.ch{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#24142a;border:3px solid #4a2a50;border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s;position:relative}
@@ -61,6 +62,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
 </style>
 <h1>Тимур <span>и</span> Жанна</h1>
 <div class="sub">Наша история в тринадцати главах 💛 <b id="gc"></b></div>
+<a class="go" id="go" href="../timur-zhanna-ch1-339fde/">Начать игру ▶</a>
+<div class="gh">Главы идут одна за другой сами. Прогресс сохраняется.</div>
 <div class="wrap">
 <div class="list">
  <a class="ch" href="../timur-zhanna-ch1-339fde/"><img src="c1.jpg" alt=""><div class="ok" id="ok1">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 1</div><div class="t">Знакомство</div><div class="d">Спортзал, с которого всё началось.</div><div class="play">Играть ▶</div></div></a>
@@ -74,7 +77,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
  <a class="ch" href="../timur-zhanna-ch9-7a4531/"><img src="c9.jpg" alt=""><div class="ok" id="ok9">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 9</div><div class="t">Милан</div><div class="d">Дуомский собор, Галерея и поезд, на который надо успеть.</div><div class="play">Играть ▶</div></div></a>
  <a class="ch" href="../timur-zhanna-ch10-f8c77a/"><img src="c10.jpg" alt=""><div class="ok" id="ok10">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 10</div><div class="t">Швейцария</div><div class="d">Озеро в Альпах, дым над долиной и дорога домой.</div><div class="play">Играть ▶</div></div></a>
  <a class="ch" href="../timur-zhanna-ch11-4ac94c/"><img src="c11.jpg" alt=""><div class="ok" id="ok11">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 11</div><div class="t">Рим</div><div class="d">Колизей, мороженое и три монетки в фонтан Треви.</div><div class="play">Играть ▶</div></div></a>
- <a class="ch" href="../timur-zhanna-ch12-6086f7/"><img src="c12.jpg" alt=""><div class="ok" id="ok12">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 12</div><div class="t">Наш дом</div><div class="d">Двор, гараж, спортзал, бассейн, сауна и блины на всех.</div><div class="play">Играть ▶</div></div></a>
+ <a class="ch" href="../timur-zhanna-ch12-6086f7/"><img src="c12.jpg" alt=""><div class="ok" id="ok12">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 12</div><div class="t">Наш дом</div><div class="d">Двор, гараж, спортзал, бассейн, сауна, блины и кино всей семьёй.</div><div class="play">Играть ▶</div></div></a>
  <a class="ch" href="../timur-zhanna-ch13-568fd1/"><img src="c13.jpg" alt=""><div class="ok" id="ok13">✓ пройдено</div><div class="b"><div class="n">ГЛАВА 13</div><div class="t">Муся и 1001 роза</div><div class="d">Котёнок, семейный совет и тысяча одна алая роза.</div><div class="play">Играть ▶</div></div></a>
 </div>
 
@@ -99,6 +102,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px
 </div>
 <script>
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const upd=()=>{let n=0;for(let i=1;i<=13;i++)if(LS('tz_done_'+i)){n++;document.getElementById('ok'+i).style.display='block';}document.getElementById('gc').textContent=n?'Пройдено '+n+' из 13':'';};
+const upd=()=>{let n=0;for(let i=1;i<=13;i++)if(LS('tz_done_'+i)){n++;document.getElementById('ok'+i).style.display='block';}document.getElementById('gc').textContent=n?'Пройдено '+n+' из 13':'';let k=1;while(k<=13&&LS('tz_done_'+k))k++;const a=document.querySelectorAll('a.ch'),g=document.getElementById('go');g.href=a[k>13?0:k-1].getAttribute('href');g.textContent=k>13?'Сыграть ещё раз ▶':n?'Продолжить: глава '+k+' ▶':'Начать игру ▶';g.style.display='block';};
 upd();addEventListener('pageshow',upd);
 </script>
