@@ -1474,7 +1474,7 @@ async function partSmoke(){BUS.on=0;BUS.x=1900;const {t,z}=await S0('smoke','Д�
   sfx('blip2');BUS.on=1;camTo(760,470,1.05);for(let i=0;i<=80;i++){BUS.x=1900-1130*(1-Math.pow(1-i/80,3));await wait(26);}sfx('hit');
   await T([GD,'Багаж в люк! Только аккуратно, мест мало.'],[TM,'Давайте помогу. Уложу всем, чтобы влезло.'],[ZH,'Мой мастер по чемоданам.']);
   await walk(t,z,[730,612],[640,626],'Подойди к автобусу',{d:'north',cam:[720,480,1.25]});t.roll=z.roll=0;
-  await until(loadGame,'Чемоданы рассыпались по дороге. Собираем и грузим заново.');
+  await until(loadGame,'Люк забит, а ряды не сложились. Выгружаем и грузим заново.');
   face2(t,z);await T([GD,'Bravo! Влезло всё. Даже лыжи той синьоры.'],[ZH,'Ты им всем помог. Я видела.'],[TM,'Все домой хотят. Поехали и мы.']);
   await Promise.all([mv(t,868,590),mv(z,820,592)]);t.dir=z.dir='north';await wait(200);t.visible=z.visible=false;sfx('blip');await wait(500);camTo(760,440,.95);
   for(let i=0;i<=70;i++){BUS.x=770+i*i*.3;await wait(26);}await fade(1,600);
@@ -1488,18 +1488,66 @@ function rideCut(){return cut((W,H,S,T)=>{const u=H/420;ctx.fillStyle='#2a2038';
     for(let k=0;k<2;k++){const x=W*(.265+k*.255);ctx.fillStyle='#1e2c50';ctx.fillRect(x-4*u,H*.83+b*1.4,W*.25+8*u,H*.3);ctx.fillStyle='#4a66ab';ctx.fillRect(x,H*.84+b*1.4,W*.25,H*.3);ctx.fillStyle='#5b79c0';ctx.fillRect(x+10*u,H*.86+b*1.4,W*.25-20*u,5*u);}
     ctx.fillStyle='rgba(255,170,90,.10)';ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(W*.53,H*.55,H*.15,W*.53,H*.55,W*.6);g.addColorStop(0,'rgba(12,6,20,0)');g.addColorStop(1,'rgba(12,6,20,.75)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     if(T<4)mText('До станции сорок минут',W/2,H*.07,17,'#ffd166');for(let i=0;i<3;i++){const p=(T*.4+i/3)%1;ctx.globalAlpha=Math.sin(p*3.14)*.8;mText('♥',W*(.55+Math.sin(T+i*2)*.03),H*(.36-p*.18),16,'#ff7a90');ctx.globalAlpha=1;}},6);}
-// ---- мини-игра: уложить чемоданы ----
-function loadGame(){const KS=['caseb','case','caseo','casew'];return stage({title:'Багаж в автобус',sub:'Отпускай чемодан ровно над стопкой. Восемь штук',state:{n:0,miss:0,st:[],t0:0,fall:null,cd:.4},
-  upd(dt,S){if(endTick(dt,S))return;S.cd=Math.max(0,S.cd-dt);S.t0+=dt*(1.25+S.n*.13);S.x=Math.sin(S.t0)*.3;const top=S.st.length?S.st[S.st.length-1].x:0;
-    if(S.fall){const f=S.fall;f.v+=dt*3.4;f.y+=f.v*dt;if(f.bad){f.r+=dt*5*f.bad;f.x+=f.bad*dt*.22;if(f.y>1.2){S.fall=null;S.cd=.35;}}else if(f.y>=1){S.fall=null;S.cd=.3;const d=f.x-top;if(!S.st.length?Math.abs(f.x)<.13:Math.abs(d)<.058){S.st.push({x:S.st.length?top+d*.6:f.x*.5,k:f.k});S.n++;good(S,Math.abs(d)<.02?'Идеально!':'Ровно!');if(S.n>=8){S.e=1.4;sfx('win');}}else{f.bad=d>0?1:-1;f.r=0;f.y=.99;f.v=-.5;S.fall=f;S.miss++;bad(S,'Соскользнул!');if(S.miss>=3)S.e=-.01;}}}
-    if(S.taps.length){S.taps.length=0;if(!S.fall&&S.cd<=0){S.fall={x:S.x,y:0,v:.2,k:KS[S.n%4]};sfx('blip');}}},
-  bot(S){const top=S.st.length?S.st[S.st.length-1].x:0;if(!S.fall&&S.cd<=0&&Math.abs(S.x-top)<.022)S.taps.push('space');},
-  draw(W,H,S){const u=H/420;BGX('smoke',200,250,860,W,H,.3);SM_('bus',W*.5,H*1.0,W*1.02);const cx=W*.5,by=H*.93,cw=62*u,ch=29*u;
-    ctx.fillStyle='#140d18';ctx.fillRect(cx-W*.17,H*.3,W*.34,by-H*.3);ctx.fillStyle='#2a2030';ctx.fillRect(cx-W*.17+6*u,H*.3+6*u,W*.34-12*u,by-H*.3-6*u);ctx.fillStyle='#6b6470';ctx.fillRect(cx-W*.19,by,W*.38,8*u);
-    const box=(k,x,y,r=0)=>{const im=IM[k];if(!im)return;ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/2+r);const h2=cw,w2=ch;ctx.imageSmoothingEnabled=true;ctx.drawImage(im,0,im.height*.28,im.width,im.height*.72,-w2/2,-h2/2,w2,h2);ctx.restore();};
-    S.st.forEach((s,i)=>box(s.k,cx+s.x*W,by-ch*(i+.5)));const y0=H*.24,y1=by-ch*(S.st.length+.5);
-    if(S.fall)box(S.fall.k,cx+S.fall.x*W,y0+(y1-y0)*Math.min(S.fall.y,1.3),S.fall.r||0);else if(!S.e){const x=cx+(S.x||0)*W;box(KS[S.n%4],x,y0);ctx.fillStyle='rgba(255,209,102,.5)';for(let y=y0+ch;y<y1;y+=14*u)ctx.fillRect(x-1.5*u,y,3*u,7*u);}
-    HERO('tcas','idle','east',0,W*.17,H*.97,190*u);HERO('zcas','idle','west',0,W*.86,H*.97,182*u);HUDB(W,H,'Уложено',S.n,8,'Упало',S.miss,3);TIP(W,H,'Тапни, чтобы отпустить чемодан','Пробел или клик, чтобы отпустить чемодан');}});}
+// ---- мини-игра: тетрис из чемоданов ----
+const TW10=8,TH10=10,TGOAL=4;
+const TSH={I:[[0,1],[1,1],[2,1],[3,1]],O:[[1,0],[2,0],[1,1],[2,1]],T:[[1,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]],J:[[0,0],[0,1],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],Z:[[0,0],[1,0],[1,1],[2,1]]};
+// цвет чемодана: основа, свет, тень, тип (p пластик с рёбрами, f ткань со строчкой, l кожа с ремнём)
+const TCL={I:['#ece4d4','#fffaf0','#c3b8a6','p'],O:['#a8622e','#cf8a4c','#7a421d','l'],T:['#3a5a97','#5c80c4','#273f70','f'],L:['#c0392f','#e5645a','#8a221c','p'],J:['#3f8a63','#66b98a','#286046','p'],S:['#d9a233','#f4cb68','#a57518','l'],Z:['#7d559c','#a57cc4','#573870','f']};
+const TCC={};
+// клетка 16×16: m — биты соседей той же фигуры (1 верх, 2 право, 4 низ, 8 лево), h — ручка
+function caseCell(k,m,h){const id=k+m+(h?'h':'');if(TCC[id])return TCC[id];const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),[b,l,d,ty]=TCL[k],P=(q,w,e,r,f)=>{x.fillStyle=f;x.fillRect(q,w,e,r);};const U=!(m&1),R1=!(m&2),D=!(m&4),L=!(m&8);
+  P(0,0,16,16,b);if(ty==='p')for(const q of [3,8,13]){P(q,0,1,16,d);P(q-1,0,1,16,l);}
+  if(ty==='f'){for(let i=1;i<16;i+=3){if(U)P(i,3,2,1,l);if(D)P(i,12,2,1,l);if(L)P(3,i,1,2,l);if(R1)P(12,i,1,2,l);}for(let i=0;i<8;i++)P((i*7+3)%14+1,(i*5+2)%14+1,1,1,d);}
+  if(ty==='l'){P(6,0,4,16,d);P(6,0,1,16,'#5a3014');P(9,0,1,16,'#5a3014');P(5,6,6,4,'#e8b84a');P(7,7,2,2,'#5a3014');}
+  if(U)P(0,1,16,1,l);if(L)P(1,0,1,16,l);if(D)P(0,13,16,2,d);if(R1)P(13,0,2,16,d);
+  const o='#1d1220';if(U)P(0,0,16,1,o);if(D)P(0,15,16,1,o);if(L)P(0,0,1,16,o);if(R1)P(15,0,1,16,o);
+  const g=ty==='l'?'#e8b84a':'#4a4656',g2=ty==='l'?'#fbe08c':'#777286';
+  const K=(q,w,sx,sy)=>{for(let i=0;i<4;i++)for(let j=0;j<4-i;j++)P(q+sx*(i+1),w+sy*(j+1),1,1,i+j===3?g2:g);P(q,w,1,1,'rgba(0,0,0,1)');x.clearRect(q,w,1,1);};
+  if(U&&L)K(0,0,1,1);if(U&&R1)K(15,0,-1,1);if(D&&L)K(0,15,1,-1);if(D&&R1)K(15,15,-1,-1);
+  if(h){P(3,5,10,6,o);P(4,6,8,4,'#39323f');P(5,8,6,2,b);P(4,6,8,1,'#8b8496');}
+  return TCC[id]=c;}
+function loadGame(){
+  const hit=(S,c,x,y)=>c.some(([a,b])=>{const X=a+x,Y=b+y;return X<0||X>=TW10||Y>=TH10||(Y>=0&&S.g[Y][X]);});
+  const rot=(c,k)=>{if(k==='O')return c;const n=k==='I'?3:2;return c.map(([a,b])=>[n-b,a]);};
+  const next=S=>{if(!S.bag.length){S.bag=Object.keys(TSH).sort(()=>Math.random()-.5);if(!S.id&&'SZ'.includes(S.bag[0]))S.bag.reverse();if(!S.id&&'SZ'.includes(S.bag[0]))S.bag.unshift(...S.bag.splice(S.bag.findIndex(q=>!'SZ'.includes(q)),1));}return S.bag.shift();};
+  const spawn=S=>{S.id++;const k=S.nx||next(S);S.nx=next(S);S.p={k,c:TSH[k].map(q=>q.slice()),x:2,y:0,id:S.id};S.gt=0;S.plan=null;if(hit(S,S.p.c,S.p.x,S.p.y)){S.p=null;S.e=-.01;bad(S,'Люк забит!');}};
+  const move=(S,d)=>{const p=S.p;if(p&&!hit(S,p.c,p.x+d,p.y)){p.x+=d;sfx('blip');}};
+  const turn=S=>{const p=S.p;if(!p)return;const c=rot(p.c,p.k);for(const [dx,dy] of [[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0]])if(!hit(S,c,p.x+dx,p.y+dy)){p.c=c;p.x+=dx;p.y+=dy;sfx('blip2');return;}};
+  const low=(S,p)=>{let y=p.y;while(!hit(S,p.c,p.x,y+1))y++;return y;};
+  const lock=S=>{const p=S.p;let out=false;p.c.forEach(([a,b],i)=>{const Y=p.y+b;if(Y<0){out=true;return;}S.g[Y][p.x+a]={k:p.k,id:p.id,h:i===2};});S.p=null;S.dt=0;sfx('hit');if(out){S.e=-.01;bad(S,'Люк забит!');return;}
+    S.fl=S.g.map((r,i)=>r.every(Boolean)?i:-1).filter(i=>i>=0);if(S.fl.length){S.ft=.42;const n=S.fl.length;S.n=Math.min(TGOAL,S.n+n);good(S,['Ряд уложен!','Два ряда!','Три ряда!','Четыре ряда!'][n-1]);}else S.ft=.12;};
+  // раскладка экрана: люк по центру, панели и кнопки по бокам
+  const lay=(W,H)=>{const c=Math.floor(Math.min(H*.088,W*.37/TW10)),w=c*TW10,h=c*TH10,x=Math.round(W/2-w/2),y=Math.round(H*.93-h),r=Math.min(PX(38),x*.155),by=H*.93-r-PX(4);return {c,w,h,x,y,r,B:TOUCH?{left:[x*.49,by],right:[x*.83,by],rot:[x+w+x*.17,by],drop:[x+w+x*.51,by]}:{}};};
+  const btn=q=>{const L=lay(cv.width,cv.height);for(const k in L.B)if(Math.hypot(q.x-L.B[k][0],q.y-L.B[k][1])<L.r*1.2)return k;return 'rot';};
+  return stage({title:'Чемоданный тетрис',sub:'Собери четыре полных ряда, и автобус поедет',state:{n:0,g:Array.from({length:TH10},()=>Array(TW10).fill(null)),bag:[],id:0,nx:null,p:null,fl:[],ft:0,gt:0},
+  upd(dt,S){if(endTick(dt,S))return;
+    if(!S.p){S.ft-=dt;if(S.ft>0)return;if(S.fl.length){for(const i of S.fl){S.g.splice(i,1);S.g.unshift(Array(TW10).fill(null));}S.fl=[];}if(S.n>=TGOAL){S.e=1.4;sfx('win');return;}spawn(S);S.taps.length=0;return;}
+    const sp=!!S.keys[' '],up=!!(S.keys.arrowup||S.keys.w||S.keys['ц']);
+    for(const q of S.taps){if(!S.p)break;let a=q;if(typeof q==='object'){a=btn(q);S.btn=a;S.bt=.26;}
+      if(a==='left')move(S,-1);else if(a==='right')move(S,1);else if(a==='rot'||(a==='up'&&!S.uh))turn(S);else if(a==='drop'||(a==='space'&&!S.sh)){S.p.y=low(S,S.p);lock(S);if(a==='space')S.sh=sp;}}
+    S.sh=sp;S.uh=up;S.taps.length=0;if(!S.p)return;
+    if(!S.hold)S.btn=null;if(S.btn==='left'||S.btn==='right'){S.bt-=dt;if(S.bt<=0){S.bt=.08;move(S,S.btn==='left'?-1:1);}}
+    const soft=S.keys.arrowdown||S.keys.s||S.keys['ы'];S.gt+=dt*(soft?9:1);if(S.gt>=.72-S.n*.06){S.gt=0;if(hit(S,S.p.c,S.p.x,S.p.y+1))lock(S);else S.p.y++;}},
+  bot(S,dt){const p=S.p;if(!p)return;if(!S.plan){let best=1e9,c=p.c;for(let r=0;r<4;r++){for(let x=-2;x<TW10;x++){if(hit(S,c,x,p.y))continue;const y=low(S,{c,x,y:p.y}),g=S.g.map(q=>q.map(Boolean));c.forEach(([a,b])=>{if(y+b>=0)g[y+b][x+a]=true;});const ln=g.filter(q=>q.every(Boolean)).length,k=g.filter(q=>!q.every(Boolean));while(k.length<TH10)k.unshift(Array(TW10).fill(false));let ho=0,ag=0,bu=0,ph=null;for(let X=0;X<TW10;X++){let t=k.findIndex(q=>q[X]);if(t<0)t=TH10;const h=TH10-t;ag+=h;for(let Y=t;Y<TH10;Y++)if(!k[Y][X])ho++;if(ph!=null)bu+=Math.abs(h-ph);ph=h;}const v=ag*.51+ho*.9+bu*.18-ln*.76;if(v<best){best=v;S.plan={r,x};}}c=rot(c,p.k);}S.bw=.15;}
+    S.bw-=dt;if(S.bw>0)return;S.bw=.13;const q=S.plan;if(q.r>0){q.r--;S.taps.push('rot');}else if(p.x!==q.x)S.taps.push(p.x<q.x?'right':'left');else S.taps.push('drop');},
+  draw(W,H,S){const u=H/420,L=lay(W,H),{c,x:x0,y:y0,w,h}=L;BGX('smoke',200,250,860,W,H,.3);SM_('bus',W*.5,H*1.0,W*1.02);
+    ctx.fillStyle='rgba(18,12,30,.28)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#120b18';ctx.fillRect(x0-8*u,y0-8*u,w+16*u,h+16*u);ctx.fillStyle='#8d8694';ctx.fillRect(x0-5*u,y0-5*u,w+10*u,h+10*u);ctx.fillStyle='#2a2030';ctx.fillRect(x0,y0,w,h);
+    ctx.fillStyle='rgba(255,255,255,.05)';for(let i=1;i<TW10;i++)ctx.fillRect(x0+i*c,y0,1*u,h);for(let j=1;j<TH10;j++)ctx.fillRect(x0,y0+j*c,w,1*u);
+    ctx.imageSmoothingEnabled=false;const D=(k,m,hh,X,Y,s=c)=>ctx.drawImage(caseCell(k,m,hh),X,Y,s,s);
+    const PC=(cs,k,X,Y,s,al=1)=>{ctx.globalAlpha=al;const at=(a,b)=>cs.some(q=>q[0]===a&&q[1]===b);cs.forEach(([a,b],i)=>{if(Y+b*s<y0-1&&s===c)return;D(k,(at(a,b-1)?1:0)|(at(a+1,b)?2:0)|(at(a,b+1)?4:0)|(at(a-1,b)?8:0),i===2,X+a*s,Y+b*s,s);});ctx.globalAlpha=1;};
+    const G2=S.g,sm=(o,X,Y)=>Y>=0&&Y<TH10&&X>=0&&X<TW10&&G2[Y][X]&&G2[Y][X].id===o.id;
+    for(let j=0;j<TH10;j++)for(let i=0;i<TW10;i++){const o=G2[j][i];if(!o)continue;D(o.k,(sm(o,i,j-1)?1:0)|(sm(o,i+1,j)?2:0)|(sm(o,i,j+1)?4:0)|(sm(o,i-1,j)?8:0),o.h,x0+i*c,y0+j*c);}
+    for(const j of S.fl){const a=Math.max(0,S.ft/.42);ctx.fillStyle=`rgba(255,236,170,${.35+.6*(1-a)})`;ctx.fillRect(x0,y0+j*c,w,c);}
+    if(S.p){const p=S.p,gy=low(S,p);if(gy>p.y){ctx.strokeStyle='rgba(255,209,102,.75)';ctx.lineWidth=2*u;for(const [a,b] of p.c)if(gy+b>=0){ctx.fillStyle='rgba(255,209,102,.13)';ctx.fillRect(x0+(p.x+a)*c,y0+(gy+b)*c,c,c);ctx.strokeRect(x0+(p.x+a)*c+2*u,y0+(gy+b)*c+2*u,c-4*u,c-4*u);}}PC(p.c,p.k,x0+p.x*c,y0+p.y*c,c);}
+    const hs=Math.min(190*u,x0*.8),hx=TOUCH?x0*.17:x0*.5;HERO('tcas','idle','east',0,hx,H*.95,hs);HERO('zcas','idle','west',0,W-hx,H*.95,hs*.96);
+    const pw=Math.min(PX(170),x0*.72),pan=(X,t,f)=>{const Y=H*.05,ph=H*.27;ctx.fillStyle='#ffd166';ctx.fillRect(X-pw/2-PX(3),Y-PX(3),pw+PX(6),ph+PX(6));ctx.fillStyle='#24172e';ctx.fillRect(X-pw/2,Y,pw,ph);mText(t,X,Y+PX(24),16,'#ffd166');f(X,Y+PX(30),ph-PX(30));};
+    pan(x0*.5,'Полных рядов',(X,Y,q)=>{mText(S.n+' из '+TGOAL,X,Y+q*.5,24,'#9effc4');const s=pw/6;for(let i=0;i<TGOAL;i++){ctx.fillStyle=i<S.n?'#9effc4':'#5a5470';ctx.fillRect(X-s*2+i*s+PX(2),Y+q*.7,s-PX(4),PX(10));}});
+    pan(x0+w+(W-x0-w)*.42,'Следующий',(X,Y,q)=>{if(!S.nx)return;const cs=TSH[S.nx],xs=cs.map(a=>a[0]),ys=cs.map(a=>a[1]),mx=Math.min(...xs),my=Math.min(...ys),nw=Math.max(...xs)-mx+1,nh=Math.max(...ys)-my+1,s=Math.floor(Math.min(pw/4.8,q/2.6));PC(cs,S.nx,Math.round(X-nw*s/2-mx*s),Math.round(Y+q/2-nh*s/2-my*s),s);});
+    for(const k in L.B){const [bx,by]=L.B[k],r=L.r,on=S.hold&&S.btn===k;EL(bx,by,r+PX(3),r+PX(3),'#ffd166');EL(bx,by,r,r,on?'#6b4a78':'#2a1626ee');ctx.save();ctx.translate(bx,by);ctx.fillStyle=ctx.strokeStyle='#fff4dc';const z=r*.42;ctx.lineWidth=r*.16;ctx.beginPath();
+      if(k==='rot'){ctx.arc(0,0,z*.95,-.4,4.4);ctx.stroke();ctx.beginPath();ctx.moveTo(z*1.45,-z*.5);ctx.lineTo(z*.4,-z*.55);ctx.lineTo(z*.95,z*.35);}else if(k==='drop'){ctx.rect(-z*.25,-z*1.1,z*.5,z*.9);ctx.rect(-z,z*.85,z*2,z*.28);ctx.moveTo(-z*.85,-z*.3);ctx.lineTo(z*.85,-z*.3);ctx.lineTo(0,z*.65);}else{const d=k==='left'?-1:1;ctx.moveTo(d*z,0);ctx.lineTo(-d*z*.7,-z);ctx.lineTo(-d*z*.7,z);}
+      ctx.closePath();ctx.fill();ctx.restore();}
+    TIP(W,H,'Стрелки двигают, круг поворачивает, вниз бросает','Стрелки влево и вправо: двигать, вверх: повернуть, вниз: быстрее, Пробел: бросить');}});}
 boot(ch10,{ch10,partAlps,partSmoke,loadGame,rideCut},s=>{if(s==='loadGame'||s==='rideCut'){duo('tz_smoke','tcas','zcas',[500,660],[440,660]);lSmo();}});
 </script>
 <script>/*dblguard*/// ---- защита от двойного нажатия: второй тап/клик/пробел быстрее 350 мс игнорируется (кроме джойстика и мини-игр) ----
