@@ -1373,9 +1373,9 @@ async function umbrella(){music('chase');for(;;){const r=await umGame();if(r.ok)
 function umGame(){const END=18;return stage({title:'Зонт против ветра',sub:TOUCH?'Держи левую или правую половину экрана — наклоняй зонт против ветра':'Стрелки ← → или мышь слева и справа — наклоняй зонт против ветра',intro:3,state:{a:0,va:0,w:0,wt:0,nx:1.2,wet:0,t2:0,side:0,x:0},
   upd(dt,S){if(S.e){S.e-=dt;S.x+=60*dt;if(S.r.ok){S.a+=dt*5;S.uy=(S.uy||0)+dt;}if(S.e<=0)S.done=S.r;return;}S.t2+=dt;S.x+=150*dt;
     for(const q of S.taps)if(q&&q.x!=null)S.side=q.x<cv.width/2?-1:1;const K=S.keys;let c=(K.arrowleft||K.a||K['ф']?-1:0)+(K.arrowright||K.d||K['в']?1:0);if(!c&&S.hold&&S.side&&!K[' '])c=S.side;if(S.botc!=null)c=S.botc;
-    S.nx-=dt;if(S.nx<=0){S.w=(Math.random()<.5?-1:1)*rnd(1.2,2+S.t2*.033);S.wt=rnd(1.1,1.8);S.wa=0;S.nx=S.wt+rnd(.8,1.4);sfx2('woosh');}S.wt-=dt;S.wa=Math.min(1,(S.wa||0)+dt*1.8);const w=S.wt>0?S.w*S.wa:0;
-    S.va+=(w+c*2.8+S.a*.7-S.va*3.4)*dt;S.a+=S.va*dt;if(Math.abs(S.a)>1.05){S.a=Math.sign(S.a)*1.05;S.va*=-.2;}
-    const bad=Math.abs(S.a)>.44;S.wet=clamp(S.wet+(bad?dt*(.11+Math.abs(S.a)*.13):-dt*.1),0,1);if(bad&&!S.bd)pop(['За шиворот!','Холодно!','Мокро!'][Math.floor(S.t2)%3],cv.width*.5,cv.height*.4,'#a9ccff',22);S.bd=bad;
+    S.nx-=dt;if(S.nx<=0){S.w=(Math.random()<.5?-1:1)*rnd(1.5,2.5+S.t2*.04);S.wt=rnd(1.1,1.8);S.wa=0;S.nx=S.wt+rnd(.5,1);sfx2('woosh');}S.wt-=dt;S.wa=Math.min(1,(S.wa||0)+dt*1.8);const w=S.wt>0?S.w*S.wa:0;
+    S.va+=(w+c*3+S.a*1.1-S.va*4)*dt;S.a+=S.va*dt;if(Math.abs(S.a)>1.05){S.a=Math.sign(S.a)*1.05;S.va*=-.2;}
+    const bad=Math.abs(S.a)>.4;S.wet=clamp(S.wet+(bad?dt*(.16+Math.abs(S.a)*.13):-dt*.06),0,1);if(bad&&!S.bd)pop(['За шиворот!','Холодно!','Мокро!'][Math.floor(S.t2)%3],cv.width*.5,cv.height*.4,'#a9ccff',22);S.bd=bad;
     if(S.wet>=1){S.r={ok:0};S.e=1;sfx('hit');}else if(S.t2>=END){S.r={ok:1};S.e=1.8;sfx('win');sfx2('woosh');flash('#dfe9ff',.6);pop('Добежали! А зонт — нет',cv.width/2,cv.height*.32,'#ffd166',28);}},
   bot(S){const p=S.a+S.va*.35;S.botc=p>.05?-1:p<-.05?1:0;},
   draw(W,H,S){const u=H/420,im=IM.bg_st_rain,k=H/756*1.05,bw=1344*k,off=S.x*u*.55;ctx.imageSmoothingEnabled=true;for(let i=Math.floor(off/bw);i*bw-off<W;i++){const x=i*bw-off;ctx.save();if(i%2){ctx.translate(x*2+bw,0);ctx.scale(-1,1);}ctx.drawImage(im,x-.5,-H*.03,bw+1,756*k);ctx.restore();}
