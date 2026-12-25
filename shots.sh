@@ -7,6 +7,7 @@ adb logcat -c; s(){ adb exec-out screencap -p > shots/$1.png; }; tap(){ adb shel
 A=kz.lovegames.timurzhanna; adb shell am start -W -n $A/.Main; sleep 14; s 1_lobby
 tap 50 43; sleep 12; s 2_ch1
 tap 50 57; sleep 9; s 3_play; for i in 1 2 3 4; do tap 50 88; sleep 2; done; s 4_play
+adb shell dumpsys window | grep -E 'mFrame=|frame=|mCurrentFocus' | sort -u | head -12
 adb shell input swipe 300 850 420 850 1800; s 5_walk
 adb shell input keyevent 4; sleep 7; s 6_back
 adb shell am force-stop $A; adb shell am start -W -n $A/.Main; sleep 9; adb shell input swipe 1200 900 1200 100 300; adb shell input swipe 1200 900 1200 100 300; sleep 2; s 7_scroll
