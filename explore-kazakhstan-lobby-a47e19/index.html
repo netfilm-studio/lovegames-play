@@ -15,9 +15,9 @@ a.ch:nth-child(n+4){grid-column:span 3}
 a.ch:hover,a.ch:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 3px #ffd166;outline:0}
 a.ch img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;image-rendering:pixelated;border-bottom:3px solid #3a2416}
 .pick{text-align:center;margin:0 0 22px}.pick h2{margin:0 0 10px}.hs{display:flex;gap:14px;justify-content:center}
-.hs button{flex:0 1 300px;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:#f6ead0;color:#2a1626;border:3px solid #3a2416;border-radius:12px;padding:0 14px 0 8px;height:104px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px #7a5230;font-family:'Pixelify Sans',Tiny5,system-ui,sans-serif}
+.hc{flex:0 1 300px;min-width:0}.sw{display:flex;gap:12px;justify-content:center;margin-top:12px}.sw:empty{display:none}.sw button{width:44px;height:44px;border:3px solid #3a2416;border-radius:9px;cursor:pointer;padding:0}.sw button.on{box-shadow:0 0 0 3px #1c0f08,0 0 0 6px #ffd166}.hs .hb{width:100%;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:#f6ead0;color:#2a1626;border:3px solid #3a2416;border-radius:12px;padding:0 14px 0 8px;height:104px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px #7a5230;font-family:'Pixelify Sans',Tiny5,system-ui,sans-serif}
 .hs img{height:96px;image-rendering:pixelated;align-self:flex-end;flex:none}.hs b{display:block;font-size:24px}.hs i{font-style:normal;font-size:16px;color:#7a5230}
-.hs button.on{background:#ffd98a;box-shadow:0 0 0 4px #ffd166}.hs .on i{color:#a8431f;font-weight:700}.hs button:focus-visible{outline:3px solid #fff}
+.hs .hb.on{background:#ffd98a;box-shadow:0 0 0 4px #ffd166}.hs .on i{color:#a8431f;font-weight:700}.hs button:focus-visible{outline:3px solid #fff}
 .b{padding:12px 16px 16px;display:flex;flex-direction:column;flex:1}.n{color:#a8431f;font-size:15px;letter-spacing:2px}.t{font-size:26px;font-weight:700;margin:2px 0 4px}.d{font-size:15px;line-height:1.45;flex:1}
 .g{font-size:14px;color:#1f5f7a;font-weight:600;margin-top:8px}
 .play{align-self:flex-start;margin-top:12px;background:#c2542e;color:#fff4dc;font-weight:700;font-size:17px;border:2px solid #3a2416;border-radius:8px;padding:7px 20px}
@@ -30,11 +30,11 @@ h2{margin:0 0 4px;font-size:24px}.hint{color:#d8c09a;font-size:15px;margin-botto
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.ctl h3{margin:0 0 4px;color:#ffd166;font-size:16px}
 .row{font-size:15px;line-height:1.7}kbd{background:#fff4dc;color:#2a1626;border-radius:5px;box-shadow:0 2px 0 #a08a70;padding:1px 7px;font-size:14px;margin-right:3px}
 @media(max-width:899px){a.ch{grid-column:span 3}a.ch:nth-child(4){grid-column:span 3}a.ch:last-child{grid-column:1/-1}a.ch:last-child img{aspect-ratio:16/6;object-position:50% 80%}.t{font-size:22px}}
-@media(max-width:560px){.hs button{flex-direction:column;height:auto;padding:8px 8px 10px;text-align:center;gap:4px;flex:1}.hs img{align-self:center}a.ch,a.ch:nth-child(4){grid-column:1/-1}.ws{grid-template-columns:1fr 1fr}.w:last-child{grid-column:1/-1}.ctl{grid-template-columns:1fr}.pre{letter-spacing:3px}}
+@media(max-width:560px){.hs .hb{flex-direction:column;height:auto;padding:8px 8px 10px;text-align:center;gap:4px;flex:1}.hs img{align-self:center}a.ch,a.ch:nth-child(4){grid-column:1/-1}.ws{grid-template-columns:1fr 1fr}.w:last-child{grid-column:1/-1}.ctl{grid-template-columns:1fr}.pre{letter-spacing:3px}}
 @media(prefers-reduced-motion:reduce){a.ch{transition:none}}
 </style>
 <header><div class="pre px">LOVEGAMES.KZ PRESENTS</div><h1>Explore <span>Kazakhstan</span></h1><div class="sub" id="sub">Two students, one old journal, five places. English B1–B2.</div></header>
-<main class="wrap"><section class="pick" aria-label="Choose your explorer"><h2>Choose your explorer</h2><div class="hs"><button data-h="girl"><img src="h_girl.png" alt=""><span><b>Aengime</b><i></i></span></button><button data-h="boy"><img src="h_boy.png" alt=""><span><b>Arman</b><i></i></span></button></div></section>
+<main class="wrap"><section class="pick" aria-label="Choose your explorer"><h2>Choose your explorer</h2><div class="hs"><div class="hc"><button class="hb" data-h="girl"><img src="h_girl.png" alt=""><span><b>Aliya</b><i></i></span></button><div class="sw" data-k="girl"></div></div><div class="hc"><button class="hb" data-h="boy"><img src="h_boy.png" alt=""><span><b>Arman</b><i></i></span></button><div class="sw" data-k="boy"></div></div></div></section>
 <div class="list">
 <a class="ch" id="ch1" href="../explore-kazakhstan-ch1-c41d7e/"><img src="c1.jpg" alt=""><div class="ok">Completed</div><div class="b"><div class="n">CHAPTER 1</div><div class="t">Charyn Canyon</div><div class="d">An old journal, red cliffs and a map that has waited for forty years.</div><div class="g">Past Simple · Present Perfect</div><div class="play">Play</div></div></a>
 <a class="ch" id="ch2" href="../explore-kazakhstan-ch2-83ba20/"><img src="c2.jpg" alt=""><div class="ok">Completed</div><div class="b"><div class="n">CHAPTER 2</div><div class="t">Rakhmanov Springs</div><div class="d">The Altai mountains, a safe expedition and the legend of a healing spring.</div><div class="g">Modal verbs</div><div class="play">Play</div></div></a>
@@ -49,7 +49,21 @@ h2{margin:0 0 4px;font-size:24px}.hint{color:#d8c09a;font-size:15px;margin-botto
 </main>
 <script>
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const HS=[...document.querySelectorAll('.hs button')];HS.forEach(b=>b.onclick=()=>{try{localStorage.setItem('ek_hero',b.dataset.h)}catch(e){}upd();});
+// ---------- одежда героев: перекраска куртки прямо в браузере ----------
+const LOOKS={girl:[['Red',0,'#b5553f'],['Blue',1,'#3f6fb0'],['Purple',2,'#8350a0'],['Yellow',3,'#cf9a2e']],boy:[['Green',0,'#66804a'],['Blue',1,'#35569a'],['Red',2,'#a8433c'],['Orange',3,'#cc7a2c']]};
+const LKC={girl:[0,[214,.95,1],[284,.72,.98],[40,1.2,1.2]],boy:[0,[216,1.7,1.08],[4,1.65,1.12],[27,1.95,1.42]]};
+const LOOK_ON=0; // выбор цвета курток: 1 — включить (в ek.js и look.js)
+const lookGet=k=>{if(!LOOK_ON)return 0;try{return Math.min(3,Math.max(0,+localStorage.getItem('ek_look_'+k)||0))}catch(e){return 0}};
+const lookPut=(k,n)=>{try{localStorage.setItem('ek_look_'+k,n)}catch(e){}};
+// im — картинка, y0..y1 — где по высоте куртка; возвращает холст
+function dye(im,who,n,y0,y1){const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const L=LKC[who][n];if(!L)return c;const D=g.getImageData(0,0,c.width,c.height),d=D.data,W=c.width;
+  for(let y=y0;y<Math.min(y1,c.height);y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<20)continue;const r=d[i]/255,gg=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),q=mx-mn;if(!q)continue;let h=mx===r?((gg-b)/q+6)%6:mx===gg?(b-r)/q+2:(r-gg)/q+4;h*=60;const s=q/mx;
+    if(who==='girl'?!((h<17||h>350)&&s>.4&&mx>.24&&mx<.8):!(h>=57&&h<110&&s>.22&&mx>.24))continue;
+    const S=Math.min(1,s*L[1]),V=Math.min(1,mx*L[2]),H=L[0]/60,f=k=>{const t=(k+H)%6;return V-V*S*Math.max(0,Math.min(t,4-t,1));};d[i]=f(5)*255;d[i+1]=f(3)*255;d[i+2]=f(1)*255;}
+  g.putImageData(D,0,0);return c;}
+
+if(LOOK_ON)for(const w of document.querySelectorAll('.sw')){const k=w.dataset.k,im=w.parentNode.querySelector('img'),src=new Image();const B=LOOKS[k].map(([t,q,c])=>{const b=document.createElement('button');b.style.background=c;b.title=t+' jacket';b.setAttribute('aria-label',t+' jacket');b.onclick=()=>{lookPut(k,q);dr();};w.appendChild(b);return b;});const dr=()=>{const n=lookGet(k);B.forEach((b,q)=>{b.classList.toggle('on',q===n);b.setAttribute('aria-pressed',q===n);});if(src.naturalWidth)im.src=n?dye(src,k,n,104,240).toDataURL():src.src;};src.onload=dr;src.src=im.getAttribute('src');dr();addEventListener('pageshow',dr);}
+const HS=[...document.querySelectorAll('.hb')];HS.forEach(b=>b.onclick=()=>{try{localStorage.setItem('ek_hero',b.dataset.h)}catch(e){}upd();});
 const upd=()=>{const h=LS('ek_hero')==='boy'?'boy':'girl';HS.forEach(b=>{const o=b.dataset.h===h;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.querySelector('i').textContent=o?'You lead':'Your partner';});let n=0;for(let i=1;i<=5;i++){const d=!!LS('ek_done_'+i),c=document.getElementById('ch'+i),w=document.getElementById('w'+i);n+=d;c.classList.toggle('done',d);c.querySelector('.play').textContent=LS('ek_save_'+i)?'Continue':d?'Play again':'Play';w.classList.toggle('on',d);w.querySelector('b').textContent=d?w.dataset.w:'???';}
 document.getElementById('sub').textContent=n?(n<5?n+' of 5 chapters completed':'All five chapters completed. Great work, explorers!'):'Two students, one old journal, five places. English B1–B2.';};
 upd();addEventListener('pageshow',upd);
